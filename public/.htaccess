@@ -7,6 +7,12 @@ Options -Indexes
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 
+# Disable LiteSpeed Server-Side Page Cache for HTML so deployments appear immediately
+<IfModule LiteSpeed>
+  CacheDisable public /
+  CacheLookup off
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
@@ -23,7 +29,7 @@ ErrorDocument 404 /404.html
 </IfModule>
 
 # ==============================================================================
-# Security Headers
+# Security & Cache Headers
 # ==============================================================================
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
@@ -31,14 +37,16 @@ ErrorDocument 404 /404.html
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
 
-  # Immutable cache for hashed Astro build assets
+  # Immutable cache for hashed Astro build assets (CSS/JS/images change hash every build)
   <FilesMatch "\.(css|js|mjs|svg|png|jpg|jpeg|webp|avif|ico|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
 
-  # Always revalidate HTML documents so updates go live immediately
+  # Never serve stale HTML from browser, CDN, or LiteSpeed after new deployments
   <FilesMatch "\.(html|htm)$">
-    Header set Cache-Control "public, max-age=0, must-revalidate"
+    Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
   </FilesMatch>
 </IfModule>
 

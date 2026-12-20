@@ -1,0 +1,78 @@
+---
+import type { Locale } from '@data/profile';
+import { showcaseContent } from '@data/showcase';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { techNotes } = showcaseContent[locale];
+---
+
+<section id="notes" class="scroll-mt-20 py-14 sm:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <!-- Section Heading -->
+    <div class="max-w-2xl" data-reveal>
+      <p class="ltr-inline inline-block font-mono text-xs font-medium tracking-[0.18em] text-emerald-400">
+        {techNotes.eyebrow}
+      </p>
+      <h2 class="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+        {techNotes.title}
+      </h2>
+      <p class="mt-3 text-sm text-slate-400 sm:text-base">
+        {techNotes.subtitle}
+      </p>
+    </div>
+
+    <!-- Expandable Runbook Accordion Cards -->
+    <div class="mt-9 space-y-4">
+      {techNotes.items.map((note, idx) => (
+        <details
+          class="noc-card group rounded-2xl p-5 sm:p-6"
+          open={idx === 0}
+          data-reveal
+          style={`--reveal-delay: ${idx * 65}ms;`}
+        >
+          <summary class="flex cursor-pointer list-none items-start justify-between gap-4 focus:outline-none">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                <span class="ltr-inline font-mono font-semibold text-emerald-400">{note.code}</span>
+                <span class="text-slate-600" aria-hidden="true">•</span>
+                <span class="ltr-inline rounded-md border border-slate-800 bg-[#080d16] px-2 py-0.5 font-mono text-cyan-300">
+                  {note.tag}
+                </span>
+                <span class="text-slate-400">{note.readTime}</span>
+              </div>
+              <h3 class="mt-2.5 text-base font-bold text-white sm:text-lg">
+                {note.title}
+              </h3>
+              <p class="mt-1 text-xs text-slate-400 sm:text-sm">
+                {note.summary}
+              </p>
+            </div>
+
+            <span class="mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-800 bg-[#080d16] text-slate-300 transition-transform duration-200 group-open:rotate-180 group-open:border-emerald-500/40 group-open:text-emerald-400">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+              </svg>
+            </span>
+          </summary>
+
+          <div class="mt-5 border-t border-slate-800/80 pt-4">
+            <ul class="space-y-2.5 text-xs leading-relaxed text-slate-300 sm:text-sm">
+              {note.checklist.map((step, sIdx) => (
+                <li class="flex items-start gap-3">
+                  <span class="ltr-inline mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-emerald-500/30 bg-emerald-500/10 font-mono text-[10px] font-bold text-emerald-400">
+                    0{sIdx + 1}
+                  </span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

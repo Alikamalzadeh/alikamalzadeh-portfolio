@@ -51,16 +51,18 @@ const targetHref = `/${targetLocale}/`;
 
     <!-- Right Controls -->
     <div class="flex items-center gap-2.5">
-      <!-- Subtle NOC status indicator -->
-      <div
-        class="hidden items-center gap-2 rounded-lg border border-slate-800 bg-[#0b111c] px-3 py-1.5 text-xs text-slate-300 lg:flex"
+      <!-- Live Real-Time Site Status & RTT Latency Probe -->
+      <a
+        href="#sla-calculator"
+        class="hidden items-center gap-2 rounded-lg border border-slate-800 bg-[#0b111c] px-3 py-1.5 text-xs text-slate-300 transition-colors hover:border-emerald-500/40 lg:flex"
       >
         <span class="relative flex h-2 w-2">
           <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"></span>
           <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
         </span>
         <span>{content.nav.statusText}</span>
-      </div>
+        <span id="live-rtt-badge" class="ltr-inline font-mono text-[10px] text-emerald-400"></span>
+      </a>
 
       <!-- Dark / Light Theme Switcher -->
       <button
@@ -185,6 +187,20 @@ const targetHref = `/${targetLocale}/`;
       } catch (_) {}
       syncThemeIcons();
     });
+
+    // Live site latency probe (real measured RTT)
+    const rttEl = document.getElementById('live-rtt-badge');
+    if (rttEl) {
+      const start = performance.now();
+      fetch(`/robots.txt?t=${Date.now()}`, { cache: 'no-store' })
+        .then((res) => {
+          if (res.ok) {
+            const ms = Math.max(1, Math.round(performance.now() - start));
+            rttEl.textContent = `• ${ms}ms`;
+          }
+        })
+        .catch(() => {});
+    }
 
     // Preserve current section hash and save preference when toggling FA <-> EN
     const langBtn = document.getElementById('lang-switch-btn');
