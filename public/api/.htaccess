@@ -1,5 +1,5 @@
-# Allow only track.php over HTTP; block direct public access to config, lib, and cron report script
-<FilesMatch "^(config|lib|send-report)\.php$">
+# Block direct HTTP access to internal PHP config, helpers, and secret dotfiles
+<FilesMatch "^((config|lib)\.php|\..*)$">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>
@@ -11,4 +11,5 @@
 
 <IfModule mod_headers.c>
   Header always set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+  Header always set X-Robots-Tag "noindex, nofollow"
 </IfModule>

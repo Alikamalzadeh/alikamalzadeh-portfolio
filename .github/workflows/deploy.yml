@@ -40,6 +40,16 @@ jobs:
       - name: Type-check and build static site
         run: npm run build
 
+      - name: Inject SHA-256 report secret hash (never stored in Git)
+        env:
+          REPORT_TOKEN: ${{ secrets.REPORT_CRON_TOKEN }}
+        run: |
+          set -e
+          if [ -n "$REPORT_TOKEN" ]; then
+            hash=$(printf '%s' "$REPORT_TOKEN" | sha256sum | awk '{print $1}')
+            printf "<?php\nreturn '%s';\n" "$hash" > ./dist/api/.report-secret.php
+          fi
+
       - name: Deploy dist/ to DirectAdmin public_html via FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
@@ -61,7 +71,7 @@ jobs:
             api/data/*.jsonl
             api/data/*.json
 
-      - name: Post-deploy live SEO, API & health smoke test
+      - name: Post-deploy live SEO, API & security smoke test
         run: |
           set -e
           for url in \
@@ -87,10 +97,23 @@ jobs:
             exit 1
           fi
 
-          # Verify internal config & report files are blocked from public HTTP access
-          cfg_code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 15 "https://alikamalzadeh.ir/api/config.php")
-          echo "GET /api/config.php -> HTTP $cfg_code"
-          if [ "$cfg_code" -ne 403 ]; then
-            echo "Expected HTTP 403 on GET /api/config.php, got $cfg_code"
+          # Verify sensitive config, secret hash, and unauthenticated report trigger are strictly blocked (HTTP 403)
+          for blocked_url in \
+            "https://alikamalzadeh.ir/api/config.php" \
+            "https://alikamalzadeh.ir/api/.report-secret.php" \
+            "https://alikamalzadeh.ir/api/send-report.php"; do
+            bcode=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 15 "$blocked_url")
+            echo "GET $blocked_url -> HTTP $bcode"
+            if [ "$bcode" -ne 403 ]; then
+              echo "Security smoke test failed for $blocked_url (expected 403, got $bcode)"
+              exit 1
+            fi
+          done
+
+          # Verify unauthenticated POST to send-report.php is also strictly blocked (HTTP 403)
+          post_code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 15 -X POST "https://alikamalzadeh.ir/api/send-report.php")
+          echo "POST (unauth) /api/send-report.php -> HTTP $post_code"
+          if [ "$post_code" -ne 403 ]; then
+            echo "Security smoke test failed for unauthenticated POST /api/send-report.php (got $post_code)"
             exit 1
           fi

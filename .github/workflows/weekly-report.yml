@@ -1,0 +1,55 @@
+name: Weekly Portfolio Analytics Report (Friday 20:00 IRST)
+
+on:
+  schedule:
+    # Every Friday at 20:00 Asia/Tehran (UTC+03:30) = Friday 16:30 UTC
+    - cron: '30 16 * * 5'
+  workflow_dispatch:
+    inputs:
+      period:
+        description: 'Report window'
+        type: choice
+        required: true
+        default: 'weekly'
+        options:
+          - weekly
+          - monthly
+      force:
+        description: 'Force send even if a report was sent within the last 30 minutes'
+        type: boolean
+        required: false
+        default: false
+
+jobs:
+  send-digest:
+    name: Dispatch Automated Executive Report
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger authenticated report dispatch on alikamalzadeh.ir
+        env:
+          REPORT_TOKEN: ${{ secrets.REPORT_CRON_TOKEN }}
+          REPORT_PERIOD: ${{ inputs.period || 'weekly' }}
+          REPORT_FORCE: ${{ inputs.force == true }}
+        run: |
+          set -e
+          if [ -z "$REPORT_TOKEN" ]; then
+            echo "ERROR: REPORT_CRON_TOKEN secret is not set."
+            exit 1
+          fi
+
+          payload="{\"period\":\"${REPORT_PERIOD}\",\"force\":${REPORT_FORCE}}"
+          response=$(curl -sS -w "\n%{http_code}" --max-time 30 \
+            -X POST "https://alikamalzadeh.ir/api/send-report.php" \
+            -H "Content-Type: application/json" \
+            -H "X-Report-Token: ${REPORT_TOKEN}" \
+            -d "$payload")
+
+          http_code=$(echo "$response" | tail -n1)
+          body=$(echo "$response" | sed '$d')
+          echo "HTTP ${http_code}: ${body}"
+
+          if [ "$http_code" -ne 200 ]; then
+            echo "Automated report dispatch failed."
+            exit 1
+          fi

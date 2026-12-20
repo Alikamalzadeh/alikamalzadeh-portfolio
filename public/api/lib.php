@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Shared mailer & storage helpers for alikamalzadeh.ir self-hosted telemetry.
+ * Shared mailer, validation, security & storage helpers for alikamalzadeh.ir telemetry.
  */
 
 function portfolio_load_config(): array
@@ -22,7 +22,7 @@ function portfolio_is_bot(string $ua): bool
     if ($ua === '') {
         return true;
     }
-    $pattern = '/bot|crawl|spider|slurp|mediapartners|bingpreview|facebookexternalhit|whatsapp|telegrambot|curl|wget|python|headless|lighthouse|uptime|monitor/i';
+    $pattern = '/bot|crawl|spider|slurp|mediapartners|bingpreview|facebookexternalhit|whatsapp|telegrambot|curl|wget|python|headless|lighthouse|uptime|monitor|scanner|nikto|sqlmap/i';
     return (bool) preg_match($pattern, $ua);
 }
 
@@ -67,15 +67,16 @@ function portfolio_parse_referrer_host(string $ref, string $siteHost): string
         return 'Direct';
     }
     $host = strtolower(preg_replace('/^www\./i', '', $host));
-    if ($host === $siteHost) {
-        return 'Internal';
+    $host = substr(preg_replace('/[^a-z0-9.\-]/', '', $host), 0, 100);
+    if ($host === '' || $host === $siteHost) {
+        return 'Direct';
     }
     return $host;
 }
 
-function portfolio_channel_label_fa(string $channel): string
+function portfolio_allowed_channels(): array
 {
-    $map = [
+    return [
         'email_primary_copy' => 'کپی ایمیل اصلی (alikamalzadeh.ir@gmail.com)',
         'email_primary_mailto' => 'کلیک ارسال ایمیل اصلی (mailto)',
         'email_secondary_copy' => 'کپی ایمیل دوم (alikamalzadeh.sky@gmail.com)',
@@ -95,12 +96,19 @@ function portfolio_channel_label_fa(string $channel): string
         'cv_print_pdf' => 'کلیک نسخه چاپی / دانلود PDF رزومه',
         'hero_quick_connect' => 'کلیک دکمه ارتباط سریع (Hero)',
     ];
+}
+
+function portfolio_channel_label_fa(string $channel): string
+{
+    $map = portfolio_allowed_channels();
     return $map[$channel] ?? $channel;
 }
 
 function portfolio_send_html_email(array $cfg, string $subject, string $htmlBody): bool
 {
-    $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
+    // Strip any CR/LF characters to prevent SMTP header injection
+    $cleanSubject = str_replace(["\r", "\n"], ' ', $subject);
+    $encodedSubject = '=?UTF-8?B?' . base64_encode($cleanSubject) . '?=';
     $fromName = '=?UTF-8?B?' . base64_encode($cfg['from_name']) . '?=';
 
     $headers = [
@@ -120,22 +128,50 @@ function portfolio_send_html_email(array $cfg, string $subject, string $htmlBody
     return @mail($cfg['to_email'], $encodedSubject, $body, implode("\r\n", $headers));
 }
 
-function portfolio_append_event(string $dataDir, array $event): void
+function portfolio_append_event(array $cfg, array $event): bool
 {
+    $dataDir = $cfg['data_dir'];
     portfolio_ensure_data_dir($dataDir);
     $month = gmdate('Y-m');
     $file = $dataDir . '/events-' . $month . '.jsonl';
+
+    // Hard disk safety cap per monthly file
+    $maxBytes = (int) ($cfg['max_monthly_log_bytes'] ?? 5242880);
+    if (is_file($file) && @filesize($file) >= $maxBytes) {
+        return false;
+    }
+
     $line = json_encode($event, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n";
-    @file_put_contents($file, $line, FILE_APPEND | LOCK_EX);
+    $ok = @file_put_contents($file, $line, FILE_APPEND | LOCK_EX) !== false;
+
+    // Occasionally prune log files older than retention_months
+    if ($ok && random_int(1, 50) === 1) {
+        portfolio_prune_old_logs($dataDir, (int) ($cfg['retention_months'] ?? 12));
+    }
+
+    return $ok;
 }
 
-function portfolio_tehran_time(int $timestamp): string
+function portfolio_prune_old_logs(string $dataDir, int $retentionMonths): void
+{
+    $cutoff = gmdate('Y-m', strtotime("-{$retentionMonths} months"));
+    $files = glob($dataDir . '/events-*.jsonl') ?: [];
+    foreach ($files as $file) {
+        if (preg_match('/events-(\d{4}-\d{2})\.jsonl$/', $file, $m)) {
+            if ($m[1] < $cutoff) {
+                @unlink($file);
+            }
+        }
+    }
+}
+
+function portfolio_tehran_time(int $timestamp, string $format = 'Y-m-d H:i:s'): string
 {
     try {
         $dt = new DateTimeImmutable('@' . $timestamp);
         $tz = new DateTimeZone('Asia/Tehran');
-        return $dt->setTimezone($tz)->format('Y-m-d H:i:s') . ' IRST';
+        return $dt->setTimezone($tz)->format($format);
     } catch (Throwable $e) {
-        return gmdate('Y-m-d H:i:s', $timestamp) . ' UTC';
+        return gmdate($format, $timestamp);
     }
 }

@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Lightweight Analytics & Instant Contact-Click Email Alert Endpoint
+ * Hardened Analytics & Instant Contact-Click Email Alert Endpoint
  * POST /api/track.php
  */
 
@@ -10,6 +10,7 @@ require_once __DIR__ . '/lib.php';
 
 header('Content-Type: application/json; charset=UTF-8');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('X-Content-Type-Options: nosniff');
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
     http_response_code(405);
@@ -20,12 +21,30 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
 $cfg = portfolio_load_config();
 date_default_timezone_set($cfg['timezone']);
 
-// Basic origin verification (allows same-origin browser requests)
+// Enforce same-origin browser request (blocks cross-site forged POSTs)
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+$refererHeader = $_SERVER['HTTP_REFERER'] ?? '';
+$secFetchSite = strtolower((string) ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? ''));
+
+if ($secFetchSite !== '' && !in_array($secFetchSite, ['same-origin', 'same-site', 'none'], true)) {
+    http_response_code(403);
+    echo json_encode(['ok' => false, 'error' => 'Cross-site request blocked']);
+    exit;
+}
+
 if ($origin !== '' && !in_array($origin, $cfg['allowed_origins'], true)) {
     http_response_code(403);
     echo json_encode(['ok' => false, 'error' => 'Forbidden Origin']);
     exit;
+}
+
+if ($origin === '' && $refererHeader !== '') {
+    $refHost = strtolower((string) parse_url($refererHeader, PHP_URL_HOST));
+    if ($refHost !== 'alikamalzadeh.ir' && $refHost !== 'www.alikamalzadeh.ir') {
+        http_response_code(403);
+        echo json_encode(['ok' => false, 'error' => 'Forbidden Referer']);
+        exit;
+    }
 }
 
 $ua = substr((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 300);
@@ -35,7 +54,7 @@ if (portfolio_is_bot($ua)) {
 }
 
 $raw = file_get_contents('php://input');
-if ($raw === false || strlen($raw) > 4096) {
+if ($raw === false || strlen($raw) > 2048) {
     http_response_code(400);
     echo json_encode(['ok' => false, 'error' => 'Invalid payload']);
     exit;
@@ -56,57 +75,119 @@ if ($type !== 'pageview' && $type !== 'contact_click') {
 }
 
 $locale = in_array(($payload['locale'] ?? 'fa'), ['fa', 'en'], true) ? (string) $payload['locale'] : 'fa';
-$path = substr(preg_replace('/[^a-zA-Z0-9\/_\-#]/', '', (string) ($payload['path'] ?? '/fa/')), 0, 120);
-$channel = substr(preg_replace('/[^a-zA-Z0-9_\-]/', '', (string) ($payload['channel'] ?? '')), 0, 64);
+
+// Normalize path strictly
+$rawPath = (string) ($payload['path'] ?? '/' . $locale . '/');
+$path = '/' . trim(preg_replace('/[^a-zA-Z0-9\/_\-]/', '', $rawPath), '/') . '/';
+if ($path === '//') {
+    $path = '/';
+}
+$path = substr($path, 0, 80);
+
+// Strict allowlist validation for contact channels (prevents arbitrary text injection)
+$channel = (string) ($payload['channel'] ?? '');
+$allowedChannels = portfolio_allowed_channels();
+if ($type === 'contact_click') {
+    if (!isset($allowedChannels[$channel])) {
+        http_response_code(400);
+        echo json_encode(['ok' => false, 'error' => 'Unknown contact channel']);
+        exit;
+    }
+} else {
+    $channel = '';
+}
+
 $referrer = portfolio_parse_referrer_host((string) ($payload['referrer'] ?? ''), 'alikamalzadeh.ir');
 $device = portfolio_detect_device($ua);
 $now = time();
 
-// Privacy-preserving daily visitor hash (never writes raw IP to analytics archive)
+// Privacy-preserving hashes (raw IP is never stored on disk)
 $ip = portfolio_client_ip();
+$ipHash = substr(hash('sha256', 'ip|' . gmdate('Y-m-d') . '|' . $ip), 0, 16);
 $visitorHash = substr(hash('sha256', gmdate('Y-m-d') . '|' . $ip . '|' . $ua), 0, 16);
+
+// Load & enforce rate limits (disk-flood & email-bombing protection)
+portfolio_ensure_data_dir($cfg['data_dir']);
+$rateFile = $cfg['data_dir'] . '/rate-limit.json';
+$state = [
+    'hour_window' => [],
+    'cooldowns' => [],
+    'ip_events' => [],
+    'ip_alerts' => [],
+    'blocked_count' => 0,
+];
+
+if (is_file($rateFile)) {
+    $decoded = json_decode((string) @file_get_contents($rateFile), true);
+    if (is_array($decoded)) {
+        $state = array_merge($state, $decoded);
+    }
+}
+
+$pruneHour = static fn(array $list): array => array_values(array_filter(
+    $list,
+    static fn($t): bool => is_int($t) && ($now - $t) < 3600
+));
+
+$state['hour_window'] = $pruneHour($state['hour_window'] ?? []);
+foreach ($state['cooldowns'] as $k => $t) {
+    if (!is_int($t) || ($now - $t) > (int) $cfg['cooldown_seconds_per_visitor_channel']) {
+        unset($state['cooldowns'][$k]);
+    }
+}
+foreach ($state['ip_events'] as $k => $list) {
+    $pruned = is_array($list) ? $pruneHour($list) : [];
+    if (empty($pruned)) {
+        unset($state['ip_events'][$k]);
+    } else {
+        $state['ip_events'][$k] = $pruned;
+    }
+}
+foreach ($state['ip_alerts'] as $k => $list) {
+    $pruned = is_array($list) ? $pruneHour($list) : [];
+    if (empty($pruned)) {
+        unset($state['ip_alerts'][$k]);
+    } else {
+        $state['ip_alerts'][$k] = $pruned;
+    }
+}
+
+$ipEvents = $state['ip_events'][$ipHash] ?? [];
+if (count($ipEvents) >= (int) ($cfg['max_events_per_ip_per_hour'] ?? 60)) {
+    $state['blocked_count'] = (int) ($state['blocked_count'] ?? 0) + 1;
+    @file_put_contents($rateFile, json_encode($state), LOCK_EX);
+    http_response_code(429);
+    echo json_encode(['ok' => false, 'error' => 'Rate limit exceeded']);
+    exit;
+}
+
+$ipEvents[] = $now;
+$state['ip_events'][$ipHash] = $ipEvents;
 
 $event = [
     'ts' => $now,
     'type' => $type,
     'locale' => $locale,
     'path' => $path,
-    'channel' => $type === 'contact_click' ? $channel : '',
+    'channel' => $channel,
     'device' => $device,
     'referrer' => $referrer,
     'visitor' => $visitorHash,
 ];
 
-portfolio_append_event($cfg['data_dir'], $event);
+portfolio_append_event($cfg, $event);
 
 $emailed = false;
 
 if ($type === 'contact_click' && $channel !== '' && !empty($cfg['enable_instant_alerts'])) {
     $shouldSend = true;
-    $rateFile = $cfg['data_dir'] . '/rate-limit.json';
-    portfolio_ensure_data_dir($cfg['data_dir']);
-
-    $state = ['hour_window' => [], 'cooldowns' => []];
-    if (is_file($rateFile)) {
-        $decoded = json_decode((string) @file_get_contents($rateFile), true);
-        if (is_array($decoded)) {
-            $state = array_merge($state, $decoded);
-        }
-    }
-
-    // Prune timestamps older than 1 hour
-    $state['hour_window'] = array_values(array_filter(
-        $state['hour_window'],
-        static fn($t): bool => is_int($t) && ($now - $t) < 3600
-    ));
-    foreach ($state['cooldowns'] as $k => $t) {
-        if (!is_int($t) || ($now - $t) > (int) $cfg['cooldown_seconds_per_visitor_channel']) {
-            unset($state['cooldowns'][$k]);
-        }
-    }
-
     $cooldownKey = $visitorHash . ':' . $channel;
+    $ipAlerts = $state['ip_alerts'][$ipHash] ?? [];
+
     if (isset($state['cooldowns'][$cooldownKey])) {
+        $shouldSend = false;
+    }
+    if (count($ipAlerts) >= (int) ($cfg['max_alerts_per_ip_per_hour'] ?? 5)) {
         $shouldSend = false;
     }
     if (count($state['hour_window']) >= (int) $cfg['max_alerts_per_hour']) {
@@ -115,7 +196,7 @@ if ($type === 'contact_click' && $channel !== '' && !empty($cfg['enable_instant_
 
     if ($shouldSend) {
         $labelFa = portfolio_channel_label_fa($channel);
-        $timeStr = portfolio_tehran_time($now);
+        $timeStr = portfolio_tehran_time($now) . ' IRST';
         $langLabel = $locale === 'fa' ? 'فارسی (/fa/)' : 'English (/en/)';
 
         $subject = "🔔 تعامل جدید در سایت: {$labelFa}";
@@ -150,7 +231,7 @@ if ($type === 'contact_click' && $channel !== '' && !empty($cfg['enable_instant_
             <td style="font-family:monospace;direction:ltr;text-align:left;border-bottom:1px solid #1e293b;">{$timeStr}</td>
           </tr>
           <tr>
-            <td style="color:#94a3b8;border-bottom:1px solid #1e293b;">زبان و صفحه:</td>
+            <td style="color:#94a3b8;border-bottom:1px solid #1e293b;">زبان و مسیر:</td>
             <td style="border-bottom:1px solid #1e293b;">{$langLabel} — <span style="font-family:monospace;direction:ltr;">{$safePath}</span></td>
           </tr>
           <tr>
@@ -178,9 +259,11 @@ HTML;
         if ($emailed) {
             $state['cooldowns'][$cooldownKey] = $now;
             $state['hour_window'][] = $now;
-            @file_put_contents($rateFile, json_encode($state), LOCK_EX);
+            $ipAlerts[] = $now;
+            $state['ip_alerts'][$ipHash] = $ipAlerts;
         }
     }
 }
 
+@file_put_contents($rateFile, json_encode($state), LOCK_EX);
 echo json_encode(['ok' => true, 'notified' => $emailed]);
