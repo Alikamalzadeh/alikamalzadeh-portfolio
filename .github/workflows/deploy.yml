@@ -58,8 +58,10 @@ jobs:
             **/node_modules/**
             .well-known/**
             cgi-bin/**
+            api/data/*.jsonl
+            api/data/*.json
 
-      - name: Post-deploy live SEO & health smoke test
+      - name: Post-deploy live SEO, API & health smoke test
         run: |
           set -e
           for url in \
@@ -76,3 +78,19 @@ jobs:
               exit 1
             fi
           done
+
+          # Verify PHP beacon endpoint is live (GET returns 405 Method Not Allowed)
+          track_code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 15 "https://alikamalzadeh.ir/api/track.php")
+          echo "GET /api/track.php -> HTTP $track_code"
+          if [ "$track_code" -ne 405 ]; then
+            echo "Expected HTTP 405 on GET /api/track.php, got $track_code"
+            exit 1
+          fi
+
+          # Verify internal config & report files are blocked from public HTTP access
+          cfg_code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 15 "https://alikamalzadeh.ir/api/config.php")
+          echo "GET /api/config.php -> HTTP $cfg_code"
+          if [ "$cfg_code" -ne 403 ]; then
+            echo "Expected HTTP 403 on GET /api/config.php, got $cfg_code"
+            exit 1
+          fi

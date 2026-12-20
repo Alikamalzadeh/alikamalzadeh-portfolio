@@ -33,7 +33,7 @@ const { contact } = content;
         </div>
       </div>
 
-      <!-- Direct Contact Grid (Email + Phone + Location) -->
+      <!-- Direct Contact Grid (Email + Phone + Collaboration) -->
       <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         <!-- Email Card -->
         <div class="flex flex-col justify-between rounded-2xl border border-slate-800/90 bg-[#080d16]/85 p-5 backdrop-blur-md">
@@ -51,6 +51,7 @@ const { contact } = content;
             <div class="mt-2.5 flex items-center justify-between gap-2 rounded-lg border border-slate-800/90 bg-[#0b111c] px-2.5 py-1.5">
               <a
                 href={`mailto:${siteConfig.secondaryEmail}`}
+                data-track-channel="email_secondary_mailto"
                 class="ltr-inline truncate font-mono text-xs text-slate-300 transition-colors hover:text-cyan-300"
               >
                 {siteConfig.secondaryEmail}
@@ -58,6 +59,7 @@ const { contact } = content;
               <button
                 id="copy-secondary-email-btn"
                 type="button"
+                data-track-channel="email_secondary_copy"
                 data-copy-value={siteConfig.secondaryEmail}
                 data-copy-toast={contact.emailCopiedToast}
                 data-copied-label={contact.copiedFeedback}
@@ -72,6 +74,7 @@ const { contact } = content;
             <button
               id="copy-email-btn"
               type="button"
+              data-track-channel="email_primary_copy"
               data-copy-value={siteConfig.email}
               data-copy-toast={contact.emailCopiedToast}
               data-copied-label={contact.copiedFeedback}
@@ -86,6 +89,7 @@ const { contact } = content;
 
             <a
               href={`mailto:${siteConfig.email}`}
+              data-track-channel="email_primary_mailto"
               class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-700/80 bg-[#0d1524] px-3.5 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-white"
             >
               <span>{contact.sendEmailAction}</span>
@@ -114,6 +118,7 @@ const { contact } = content;
             <button
               id="copy-phone-btn"
               type="button"
+              data-track-channel="phone_copy"
               data-copy-value={siteConfig.phoneDisplay}
               data-copy-toast={contact.phoneCopiedToast}
               data-copied-label={contact.copiedFeedback}
@@ -128,6 +133,7 @@ const { contact } = content;
 
             <a
               href={siteConfig.phoneHref}
+              data-track-channel="phone_call"
               class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-cyan-500/15 px-3.5 py-2 text-xs font-semibold text-cyan-300 ring-1 ring-inset ring-cyan-400/35 transition-colors hover:bg-cyan-500/25 hover:text-white"
             >
               <span>{contact.callAction}</span>
@@ -175,6 +181,7 @@ const { contact } = content;
               href={social.url}
               target="_blank"
               rel="noopener noreferrer"
+              data-track-channel={`social_${social.id}`}
               class="group flex items-center justify-between gap-3 rounded-2xl border border-slate-800/90 bg-[#080d16]/85 p-4 backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-cyan-400/45 hover:bg-[#0c1424]"
             >
               <div class="flex min-w-0 items-center gap-3.5">
@@ -237,6 +244,7 @@ const { contact } = content;
               <div class="flex items-center gap-2">
                 <button
                   type="button"
+                  data-track-channel={`messenger_${app.id}_copy`}
                   data-copy-value={siteConfig.phoneDisplay}
                   data-copy-toast={`${app.label[locale]} — ${contact.phoneCopiedToast}`}
                   data-copied-label={contact.copiedFeedback}
@@ -253,6 +261,7 @@ const { contact } = content;
                   href={app.webUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-track-channel={`messenger_${app.id}_web`}
                   class="inline-flex items-center justify-center gap-1 rounded-lg bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:bg-slate-700 hover:text-white"
                 >
                   <span>{contact.openWebAppAction}</span>

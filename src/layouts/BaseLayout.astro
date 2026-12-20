@@ -316,6 +316,48 @@ const jsonLd = {
             });
           });
         }
+
+        // Self-hosted lightweight telemetry (pageview + instant contact click alerts)
+        const sendPortfolioEvent = (type, channel = '') => {
+          if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+          const payload = JSON.stringify({
+            type,
+            channel,
+            locale: document.documentElement.getAttribute('lang') || 'fa',
+            path: location.pathname,
+            referrer: document.referrer || '',
+          });
+          try {
+            if (navigator.sendBeacon) {
+              const blob = new Blob([payload], { type: 'application/json' });
+              navigator.sendBeacon('/api/track.php', blob);
+            } else {
+              fetch('/api/track.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: payload,
+                keepalive: true,
+              }).catch(() => {});
+            }
+          } catch (_) {}
+        };
+
+        // Fire pageview once per page load (skip 404)
+        if (!document.querySelector('meta[name="robots"][content*="noindex"]')) {
+          sendPortfolioEvent('pageview');
+        }
+
+        // Track every contact interaction across emails, phone, socials, Iranian apps & CV PDF
+        document.addEventListener('click', (event) => {
+          const target = event.target instanceof Element
+            ? event.target.closest('[data-track-channel]')
+            : null;
+          if (!target) return;
+          const channel = target.getAttribute('data-track-channel');
+          if (channel) {
+            sendPortfolioEvent('contact_click', channel);
+          }
+        });
       })();
     </script>
   </body>
