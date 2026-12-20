@@ -712,7 +712,7 @@ export const profileContent: Record<Locale, LocaleContent> = {
     },
     contact: {
       eyebrow: 'QUICK CONNECT // DIRECT CHANNELS',
-      title: 'ارتباط سریع و شبکه‌های حرفه‌ای',
+      title: 'راه‌های ارتباط با من',
       subtitle:
         'برای مشاوره و طراحی معماری زیرساخت سازمانی، مجازی‌سازی و دیتاسنتر، پیاده‌سازی اکوسیستم مشاهده‌پذیری و NOC، سخت‌سازی امنیت و بکاپ، یا همکاری‌های ریموت و پروژه‌ای در دسترس هستم.',
       emailLabel: 'پست الکترونیک',
