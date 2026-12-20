@@ -1,0 +1,38 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  locale="fa"
+  title="404 — صفحه پیدا نشد | Page Not Found"
+  description="صفحه مورد نظر در alikamalzadeh.ir یافت نشد."
+>
+  <main class="flex min-h-screen items-center justify-center px-4 py-20">
+    <div class="noc-card w-full max-w-lg rounded-2xl p-8 text-center">
+      <p class="ltr-inline font-mono text-xs font-semibold tracking-[0.2em] text-amber-400">
+        HTTP 404 // ROUTE NOT FOUND
+      </p>
+      <h1 class="mt-4 text-3xl font-extrabold text-white">صفحه مورد نظر پیدا نشد</h1>
+      <p class="mt-3 text-sm text-slate-400">
+        نشانی واردشده وجود ندارد یا جابه‌جا شده است. می‌توانید به صفحه اصلی فارسی یا انگلیسی بازگردید.
+      </p>
+      <p class="ltr-inline mt-2 font-mono text-xs text-slate-500">
+        The requested route could not be located on alikamalzadeh.ir.
+      </p>
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="/fa/"
+          class="rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-emerald-400"
+        >
+          صفحه اصلی (فارسی)
+        </a>
+        <a
+          href="/en/"
+          class="rounded-xl border border-slate-700 bg-[#0d1524] px-5 py-2.5 text-sm font-semibold text-slate-100 transition-colors hover:border-cyan-400/50"
+        >
+          English Home
+        </a>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,203 @@
+---
+import '@styles/global.css';
+import { profileContent, siteConfig, type Locale } from '@data/profile';
+import Toast from '@components/Toast.astro';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+}
+
+const { locale, title, description } = Astro.props;
+const content = profileContent[locale];
+const isRtl = locale === 'fa';
+const dir = isRtl ? 'rtl' : 'ltr';
+
+const pageTitle = title ?? content.meta.title;
+const pageDescription = description ?? content.meta.description;
+const canonicalUrl = `${siteConfig.domain}/${locale}/`;
+const faUrl = `${siteConfig.domain}/fa/`;
+const enUrl = `${siteConfig.domain}/en/`;
+const ogImageUrl = `${siteConfig.domain}${siteConfig.ogImage}`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: locale === 'fa' ? 'علی کمال‌زاده' : 'Ali Kamalzadeh',
+  alternateName: locale === 'fa' ? 'Ali Kamalzadeh' : 'علی کمال‌زاده',
+  url: canonicalUrl,
+  email: `mailto:${siteConfig.email}`,
+  telephone: siteConfig.phoneDisplay,
+  jobTitle: content.hero.headline,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Neyshabur',
+    addressRegion: 'Razavi Khorasan',
+    addressCountry: 'IR',
+  },
+  sameAs: siteConfig.socials
+    .filter((s) => !s.isPlaceholder)
+    .map((s) => s.url),
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Esfarayen University of Technology',
+  },
+};
+---
+
+<!doctype html>
+<html lang={locale} dir={dir} class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#060a10" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="author" content="Ali Kamalzadeh" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Canonical & Bilingual Hreflang -->
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="fa-IR" href={faUrl} />
+    <link rel="alternate" hreflang="en-US" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={faUrl} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.displayDomain} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={content.meta.ogLocale} />
+    <meta property="og:locale:alternate" content={locale === 'fa' ? 'en_US' : 'fa_IR'} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={pageTitle} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Typography: Vazirmatn (FA), Inter (EN), JetBrains Mono (Telemetry) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+
+  <body class="bg-[#060a10] text-slate-200 antialiased selection:bg-emerald-500/30 selection:text-white">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:start-4 focus:z-50 focus:rounded-lg focus:bg-emerald-500 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-950"
+    >
+      {locale === 'fa' ? 'رفتن به محتوای اصلی' : 'Skip to main content'}
+    </a>
+
+    <slot />
+
+    <Toast />
+
+    <script is:inline>
+      (() => {
+        // Persist current locale preference for root '/' smart routing
+        const currentLang = document.documentElement.getAttribute('lang');
+        if (currentLang === 'fa' || currentLang === 'en') {
+          try {
+            localStorage.setItem('preferred-locale', currentLang);
+          } catch (_) {
+            // Ignore storage errors in restricted environments
+          }
+        }
+
+        // Reveal-on-scroll observer
+        const revealEls = document.querySelectorAll('[data-reveal]');
+        if ('IntersectionObserver' in window && revealEls.length > 0) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.setAttribute('data-reveal', 'visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.02, rootMargin: '0px 0px -12px 0px' }
+          );
+          revealEls.forEach((el) => observer.observe(el));
+        } else {
+          revealEls.forEach((el) => el.setAttribute('data-reveal', 'visible'));
+        }
+
+        // Global Toast helper
+        let toastTimer = null;
+        window.showNocToast = (message) => {
+          const toast = document.getElementById('noc-toast');
+          const textEl = document.getElementById('noc-toast-message');
+          if (!toast || !textEl) return;
+          textEl.textContent = message;
+          toast.setAttribute('data-open', 'true');
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            toast.setAttribute('data-open', 'false');
+          }, 3200);
+        };
+
+        // Clipboard helper with fallback for older browsers
+        window.copyNocText = async (value, toastMessage, buttonEl, copiedLabel) => {
+          let copied = false;
+          if (navigator.clipboard && window.isSecureContext) {
+            try {
+              await navigator.clipboard.writeText(value);
+              copied = true;
+            } catch (_) {
+              copied = false;
+            }
+          }
+          if (!copied) {
+            const textarea = document.createElement('textarea');
+            textarea.value = value;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+              document.execCommand('copy');
+              copied = true;
+            } catch (_) {
+              copied = false;
+            }
+            document.body.removeChild(textarea);
+          }
+          if (copied) {
+            if (window.showNocToast && toastMessage) {
+              window.showNocToast(toastMessage);
+            }
+            if (buttonEl && copiedLabel) {
+              const labelSpan = buttonEl.querySelector('[data-copy-label]');
+              if (labelSpan) {
+                const original = labelSpan.getAttribute('data-original-label') || labelSpan.textContent;
+                labelSpan.setAttribute('data-original-label', original);
+                labelSpan.textContent = copiedLabel;
+                buttonEl.setAttribute('data-copied', 'true');
+                setTimeout(() => {
+                  labelSpan.textContent = original;
+                  buttonEl.setAttribute('data-copied', 'false');
+                }, 2000);
+              }
+            }
+          }
+        };
+      })();
+    </script>
+  </body>
+</html>

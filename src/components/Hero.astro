@@ -1,0 +1,389 @@
+---
+import { profileContent, type Locale } from '@data/profile';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const content = profileContent[locale];
+const { hero } = content;
+const initialNode = hero.nocPanel.nodes[0];
+
+function buildSparklinePoints(values: number[]): string {
+  const width = 320;
+  const height = 74;
+  const padX = 4;
+  const padY = 8;
+  const min = Math.min(...values) - 6;
+  const max = Math.max(...values) + 6;
+  const span = Math.max(max - min, 1);
+
+  return values
+    .map((val, idx) => {
+      const x = padX + (idx / Math.max(values.length - 1, 1)) * (width - padX * 2);
+      const y = height - padY - ((val - min) / span) * (height - padY * 2);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    })
+    .join(' ');
+}
+
+function buildSparklineArea(values: number[]): string {
+  const pts = buildSparklinePoints(values);
+  return `4,74 ${pts} 316,74`;
+}
+---
+
+<section class="relative overflow-hidden pb-16 pt-12 sm:pb-24 sm:pt-16 lg:pt-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <!-- Intro Column -->
+      <div class="lg:col-span-6" data-reveal>
+        <p class="ltr-inline inline-block font-mono text-xs font-medium tracking-[0.18em] text-emerald-400">
+          {hero.eyebrow}
+        </p>
+
+        <h1
+          class="mt-4 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] lg:leading-[1.15]"
+        >
+          {hero.name}
+        </h1>
+
+        <p class="mt-4 text-base font-semibold leading-relaxed text-cyan-300 sm:text-lg">
+          {hero.headline}
+        </p>
+
+        <p class="mt-5 max-w-xl text-sm text-slate-300 sm:text-base">
+          {hero.bio}
+        </p>
+
+        <!-- Location & Availability Row -->
+        <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs text-slate-400 sm:text-sm">
+          <div class="inline-flex items-center gap-2">
+            <svg class="h-4 w-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+              <circle cx="12" cy="11" r="2.5" />
+            </svg>
+            <span class="text-slate-200">{hero.location}</span>
+          </div>
+          <span class="hidden text-slate-700 sm:inline" aria-hidden="true">•</span>
+          <div class="inline-flex items-center gap-2">
+            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+            <span>{hero.availability}</span>
+          </div>
+        </div>
+
+        <!-- Primary CTAs -->
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          <a
+            href="#contact"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 transition-all hover:-translate-y-0.5 hover:bg-emerald-400"
+          >
+            <span>{hero.primaryCta}</span>
+            <svg
+              class:list={['h-4 w-4', locale === 'fa' ? 'rotate-180' : '']}
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+
+          <a
+            href="#specializations"
+            class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-[#0d1524] px-5 py-3 text-sm font-semibold text-slate-100 transition-all hover:border-cyan-400/50 hover:bg-slate-800/80 hover:text-white"
+          >
+            <span>{hero.secondaryCta}</span>
+          </a>
+        </div>
+
+        <!-- Compact Telemetry KPI Strip -->
+        <div class="mt-10 grid grid-cols-3 gap-3 border-t border-slate-800/80 pt-7">
+          {hero.quickStats.map((stat) => (
+            <div>
+              <div class="ltr-inline font-mono text-xl font-bold text-white sm:text-2xl">
+                {stat.value}
+              </div>
+              <div class="mt-1 text-xs leading-snug text-slate-400">
+                {stat.label}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Interactive NOC Telemetry Panel -->
+      <div class="lg:col-span-6" data-reveal style="--reveal-delay: 120ms;">
+        <div class="noc-card noc-console-surface overflow-hidden rounded-2xl">
+          <!-- Console Window Chrome -->
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/90 bg-[#0b1220]/90 px-4 py-3">
+            <div class="flex items-center gap-2.5">
+              <div class="flex items-center gap-1.5" aria-hidden="true">
+                <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/90"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-cyan-400/80"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-slate-600"></span>
+              </div>
+              <span class="text-xs font-semibold text-slate-200">{hero.nocPanel.title}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="ltr-inline font-mono text-[11px] text-slate-400">
+                {hero.nocPanel.environment}
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-400">
+                <span class="h-1.5 w-1.5 animate-pulse-soft rounded-full bg-emerald-400"></span>
+                {hero.nocPanel.liveLabel}
+              </span>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5">
+            <!-- Interactive Node Selector -->
+            <div class="grid grid-cols-3 gap-2" role="tablist" aria-label="Infrastructure nodes">
+              {hero.nocPanel.nodes.map((node, idx) => (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === 0 ? 'true' : 'false'}
+                  data-noc-node-tab={node.id}
+                  class:list={[
+                    'rounded-xl border px-3 py-2.5 text-start transition-all focus:outline-none',
+                    idx === 0
+                      ? 'border-emerald-500/45 bg-emerald-500/10 text-white'
+                      : 'border-slate-800 bg-[#0b111c]/80 text-slate-400 hover:border-slate-700 hover:text-slate-200',
+                  ]}
+                >
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="ltr-inline truncate font-mono text-[11px] font-semibold">
+                      {node.name}
+                    </span>
+                    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
+                  </div>
+                  <div class="mt-1 truncate text-[11px] text-slate-400">
+                    {node.role}
+                  </div>
+                </button>
+              ))}
+            </div>
+
+            <!-- Selected Node Primary Metrics -->
+            <div class="mt-4 grid grid-cols-3 gap-2.5">
+              <div class="rounded-xl border border-slate-800/90 bg-[#0b111c]/90 p-3">
+                <div class="text-[11px] text-slate-400">{hero.nocPanel.uptimeLabel}</div>
+                <div
+                  id="noc-uptime-value"
+                  class="ltr-inline mt-1 font-mono text-base font-bold text-emerald-400 sm:text-lg"
+                >
+                  {initialNode.uptime}
+                </div>
+              </div>
+              <div class="rounded-xl border border-slate-800/90 bg-[#0b111c]/90 p-3">
+                <div class="text-[11px] text-slate-400">{hero.nocPanel.latencyLabel}</div>
+                <div
+                  id="noc-latency-value"
+                  class="ltr-inline mt-1 font-mono text-base font-bold text-cyan-300 sm:text-lg"
+                >
+                  {initialNode.latency}
+                </div>
+              </div>
+              <div class="rounded-xl border border-slate-800/90 bg-[#0b111c]/90 p-3">
+                <div class="text-[11px] text-slate-400">{hero.nocPanel.loadLabel}</div>
+                <div
+                  id="noc-load-value"
+                  class="ltr-inline mt-1 font-mono text-base font-bold text-slate-100 sm:text-lg"
+                >
+                  {initialNode.load}
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Sparkline Chart (Grafana-inspired) -->
+            <div class="mt-4 rounded-xl border border-slate-800/90 bg-[#090f19] p-3.5">
+              <div class="flex items-center justify-between text-[11px]">
+                <span id="noc-active-node-label" class="ltr-inline font-mono font-medium text-slate-300">
+                  {initialNode.name} // {initialNode.status}
+                </span>
+                <span id="noc-clock" class="ltr-inline font-mono text-slate-500">UTC+03:30</span>
+              </div>
+              <div class="mt-2.5 overflow-hidden">
+                <svg
+                  viewBox="0 0 320 74"
+                  class="h-20 w-full"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient id="nocSparkFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#10b981" stop-opacity="0.32" />
+                      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.0" />
+                    </linearGradient>
+                  </defs>
+                  <line x1="0" y1="22" x2="320" y2="22" stroke="rgba(148,163,184,0.08)" stroke-dasharray="3 4" />
+                  <line x1="0" y1="48" x2="320" y2="48" stroke="rgba(148,163,184,0.08)" stroke-dasharray="3 4" />
+                  <polygon
+                    id="noc-spark-area"
+                    fill="url(#nocSparkFill)"
+                    points={buildSparklineArea(initialNode.sparkline)}
+                  />
+                  <polyline
+                    id="noc-spark-line"
+                    fill="none"
+                    stroke="#10b981"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    points={buildSparklinePoints(initialNode.sparkline)}
+                  />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Sub-metrics bars -->
+            <div id="noc-metrics-bars" class="mt-4 space-y-2.5">
+              {initialNode.metrics.map((metric) => (
+                <div>
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="ltr-inline font-mono text-slate-300">{metric.label}</span>
+                    <span class="ltr-inline font-mono text-emerald-400">{metric.value}</span>
+                  </div>
+                  <div class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-800/90">
+                    <div
+                      class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-500"
+                      style={`width: ${metric.percent}%`}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <!-- Compact Telemetry Event Stream -->
+            <div class="mt-4 rounded-xl border border-slate-800/80 bg-[#070b13] p-3">
+              <div class="mb-2 flex items-center justify-between">
+                <span class="text-[11px] font-medium text-slate-400">{hero.nocPanel.logTitle}</span>
+                <span class="ltr-inline font-mono text-[10px] text-emerald-400/90">vSphere • Zabbix • Grafana</span>
+              </div>
+              <ul class="ltr-inline space-y-1.5 font-mono text-[11px] text-slate-400">
+                {hero.nocPanel.logs.map((log) => (
+                  <li class="flex items-start gap-2">
+                    <span class="text-slate-600">{log.time}</span>
+                    <span
+                      class:list={[
+                        'shrink-0 font-semibold',
+                        log.level === 'OK' ? 'text-emerald-400' : 'text-cyan-400',
+                      ]}
+                    >
+                      [{log.level}]
+                    </span>
+                    <span class="truncate text-slate-300">{log.message}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ nodesData: hero.nocPanel.nodes }}>
+  (() => {
+    const tabs = document.querySelectorAll('[data-noc-node-tab]');
+    const uptimeEl = document.getElementById('noc-uptime-value');
+    const latencyEl = document.getElementById('noc-latency-value');
+    const loadEl = document.getElementById('noc-load-value');
+    const nodeLabelEl = document.getElementById('noc-active-node-label');
+    const sparkLine = document.getElementById('noc-spark-line');
+    const sparkArea = document.getElementById('noc-spark-area');
+    const metricsContainer = document.getElementById('noc-metrics-bars');
+    const clockEl = document.getElementById('noc-clock');
+
+    const computePoints = (values) => {
+      const width = 320;
+      const height = 74;
+      const padX = 4;
+      const padY = 8;
+      const min = Math.min(...values) - 6;
+      const max = Math.max(...values) + 6;
+      const span = Math.max(max - min, 1);
+      return values
+        .map((val, idx) => {
+          const x = padX + (idx / Math.max(values.length - 1, 1)) * (width - padX * 2);
+          const y = height - padY - ((val - min) / span) * (height - padY * 2);
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        })
+        .join(' ');
+    };
+
+    const renderNode = (nodeId) => {
+      const node = nodesData.find((n) => n.id === nodeId);
+      if (!node) return;
+
+      tabs.forEach((tab) => {
+        const isActive = tab.getAttribute('data-noc-node-tab') === nodeId;
+        tab.setAttribute('aria-selected', String(isActive));
+        tab.classList.toggle('border-emerald-500/45', isActive);
+        tab.classList.toggle('bg-emerald-500/10', isActive);
+        tab.classList.toggle('text-white', isActive);
+        tab.classList.toggle('border-slate-800', !isActive);
+        tab.classList.toggle('bg-[#0b111c]/80', !isActive);
+        tab.classList.toggle('text-slate-400', !isActive);
+      });
+
+      if (uptimeEl) uptimeEl.textContent = node.uptime;
+      if (latencyEl) latencyEl.textContent = node.latency;
+      if (loadEl) loadEl.textContent = node.load;
+      if (nodeLabelEl) nodeLabelEl.textContent = `${node.name} // ${node.status}`;
+
+      const pts = computePoints(node.sparkline);
+      if (sparkLine) sparkLine.setAttribute('points', pts);
+      if (sparkArea) sparkArea.setAttribute('points', `4,74 ${pts} 316,74`);
+
+      if (metricsContainer) {
+        metricsContainer.innerHTML = node.metrics
+          .map(
+            (m) => `
+          <div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="ltr-inline font-mono text-slate-300">${m.label}</span>
+              <span class="ltr-inline font-mono text-emerald-400">${m.value}</span>
+            </div>
+            <div class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-800/90">
+              <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-500" style="width: ${m.percent}%"></div>
+            </div>
+          </div>`
+          )
+          .join('');
+      }
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const id = tab.getAttribute('data-noc-node-tab');
+        if (id) renderNode(id);
+      });
+    });
+
+    // Subtle live Tehran/Neyshabur UTC+03:30 telemetry clock
+    const updateClock = () => {
+      if (!clockEl) return;
+      try {
+        const now = new Date();
+        const formatted = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Tehran',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false,
+        }).format(now);
+        clockEl.textContent = `${formatted} IRST`;
+      } catch (_) {
+        clockEl.textContent = 'UTC+03:30';
+      }
+    };
+    updateClock();
+    setInterval(updateClock, 1000);
+  })();
+</script>

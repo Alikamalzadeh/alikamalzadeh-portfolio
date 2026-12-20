@@ -1,0 +1,223 @@
+---
+import { profileContent, skillTags, type Locale, type SpecializationIcon } from '@data/profile';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const content = profileContent[locale];
+const { specializations, skills } = content;
+
+function renderIconPath(icon: SpecializationIcon): string {
+  switch (icon) {
+    case 'monitoring':
+      return 'M3 12h4l2.5-6 4 12 2.5-6H21';
+    case 'infrastructure':
+      return 'M4 6h16M4 12h16M4 18h16M7 6v0M7 12v0M7 18v0';
+    case 'virtualization':
+      return 'M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zm0 9l8-4.5M12 12v9M12 12L4 7.5';
+    case 'networking':
+      return 'M12 5v4m0 6v4M5 12h4m6 0h4M6.5 6.5l2.8 2.8m5.4 5.4l2.8 2.8M17.5 6.5l-2.8 2.8m-5.4 5.4l-2.8 2.8';
+    case 'sysadmin':
+      return 'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm3 5l3 2.5L7 15m5 0h5';
+    case 'devops':
+      return 'M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5';
+  }
+}
+---
+
+<section id="specializations" class="scroll-mt-20 py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <!-- Section Heading -->
+    <div class="max-w-2xl" data-reveal>
+      <p class="ltr-inline inline-block font-mono text-xs font-medium tracking-[0.18em] text-emerald-400">
+        {specializations.eyebrow}
+      </p>
+      <h2 class="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+        {specializations.title}
+      </h2>
+      <p class="mt-3 text-sm text-slate-400 sm:text-base">
+        {specializations.subtitle}
+      </p>
+    </div>
+
+    <!-- 6 Core Specializations Interactive Bento Grid -->
+    <div class="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-12">
+      {specializations.items.map((item, idx) => {
+        const spanClasses = [
+          'lg:col-span-7',
+          'lg:col-span-5',
+          'lg:col-span-5',
+          'lg:col-span-7',
+          'lg:col-span-6',
+          'lg:col-span-6',
+        ][idx] ?? 'lg:col-span-6';
+        return (
+        <article
+          data-bento-card
+          data-reveal
+          style={`--reveal-delay: ${idx * 60}ms;`}
+          class:list={[
+            'noc-card bento-card group flex flex-col justify-between rounded-2xl p-6',
+            spanClasses,
+          ]}
+        >
+          <div>
+            <!-- Card Header -->
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-700/80 bg-[#0d1626] text-emerald-400 transition-colors group-hover:border-emerald-500/45 group-hover:text-cyan-300">
+                <svg
+                  class="h-5 w-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d={renderIconPath(item.icon)} />
+                </svg>
+              </div>
+              <div class="ltr-inline flex items-center gap-2 font-mono text-[11px]">
+                <span class="text-slate-500">{item.code}</span>
+                <span class="rounded-md border border-slate-700/80 bg-[#0b111c] px-2 py-0.5 text-[10px] font-medium text-cyan-300">
+                  {item.metricValue}
+                </span>
+              </div>
+            </div>
+
+            <!-- Title & Description -->
+            <h3 class="mt-5 text-lg font-bold text-white">
+              {item.title}
+            </h3>
+            <p class="ltr-inline mt-0.5 font-mono text-xs text-slate-400">
+              {item.subtitle}
+            </p>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">
+              {item.description}
+            </p>
+          </div>
+
+          <!-- Key Highlights Chips -->
+          <div class="mt-6 flex flex-wrap gap-1.5 border-t border-slate-800/80 pt-4">
+            {item.highlights.map((tag) => (
+              <span class="rounded-md border border-slate-800 bg-[#080d16] px-2.5 py-1 text-[11px] font-medium text-slate-300 transition-colors group-hover:border-slate-700 group-hover:text-slate-100">
+                {tag}
+              </span>
+            ))}
+          </div>
+        </article>
+        );
+      })}
+    </div>
+
+    <!-- Filterable Technical Skills Matrix -->
+    <div
+      id="skills"
+      class="noc-card mt-10 rounded-2xl p-6 sm:p-8"
+      data-reveal
+      style="--reveal-delay: 120ms;"
+    >
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <p class="ltr-inline inline-block font-mono text-xs font-medium tracking-[0.18em] text-cyan-400">
+            {skills.eyebrow}
+          </p>
+          <h3 class="mt-2 text-xl font-bold text-white">
+            {skills.title}
+          </h3>
+          <p class="mt-1.5 text-sm text-slate-400">
+            {skills.subtitle}
+          </p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2" role="group" aria-label={skills.title}>
+          {skills.filters.map((filter, idx) => (
+            <button
+              type="button"
+              data-skill-filter={filter.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'rounded-lg border px-3 py-1.5 text-xs font-medium transition-all',
+                idx === 0
+                  ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300'
+                  : 'border-slate-800 bg-[#080d16] text-slate-400 hover:border-slate-700 hover:text-slate-200',
+              ]}
+            >
+              {filter.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div id="skill-tags-grid" class="ltr-inline mt-6 flex flex-wrap gap-2.5">
+        {skillTags.map((tag) => (
+          <span
+            data-skill-tag
+            data-category={tag.category}
+            class="inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-[#080d16] px-3.5 py-2 font-mono text-xs font-medium text-slate-200 transition-all hover:border-cyan-400/45 hover:bg-slate-900 hover:text-white"
+          >
+            <span
+              class:list={[
+                'h-1.5 w-1.5 rounded-full',
+                tag.category === 'infra'
+                  ? 'bg-emerald-400'
+                  : tag.category === 'operations'
+                    ? 'bg-cyan-400'
+                    : 'bg-amber-400',
+              ]}
+            />
+            <span>{tag.name}</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    // Pointer spotlight tracking on Bento cards
+    document.querySelectorAll('[data-bento-card]').forEach((card) => {
+      card.addEventListener('mousemove', (event) => {
+        const rect = card.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+      });
+    });
+
+    // Interactive skills category filter
+    const filterButtons = document.querySelectorAll('[data-skill-filter]');
+    const tags = document.querySelectorAll('[data-skill-tag]');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-skill-filter') || 'all';
+
+        filterButtons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.toggle('border-emerald-500/50', active);
+          b.classList.toggle('bg-emerald-500/15', active);
+          b.classList.toggle('text-emerald-300', active);
+          b.classList.toggle('border-slate-800', !active);
+          b.classList.toggle('bg-[#080d16]', !active);
+          b.classList.toggle('text-slate-400', !active);
+        });
+
+        tags.forEach((tag) => {
+          const cat = tag.getAttribute('data-category');
+          const matches = selected === 'all' || cat === selected;
+          tag.classList.toggle('hidden', !matches);
+          tag.classList.toggle('inline-flex', matches);
+          tag.toggleAttribute('hidden', !matches);
+        });
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,95 @@
+---
+import { siteConfig } from '@data/profile';
+---
+
+<!doctype html>
+<html lang="fa" dir="rtl" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>علی کمال‌زاده | Ali Kamalzadeh — Infrastructure &amp; NOC Engineer</title>
+    <meta
+      name="description"
+      content="پورتفولیو رسمی علی کمال‌زاده — مهندس زیرساخت، مجازی‌سازی و متخصص مانیتورینگ (NOC) | Official portfolio of Ali Kamalzadeh."
+    />
+    <link rel="canonical" href={`${siteConfig.domain}/fa/`} />
+    <link rel="alternate" hreflang="fa-IR" href={`${siteConfig.domain}/fa/`} />
+    <link rel="alternate" hreflang="en-US" href={`${siteConfig.domain}/en/`} />
+    <link rel="alternate" hreflang="x-default" href={`${siteConfig.domain}/fa/`} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta http-equiv="refresh" content="1;url=/fa/" />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('preferred-locale');
+          if (saved === 'en') {
+            window.location.replace('/en/');
+            return;
+          }
+          if (saved === 'fa') {
+            window.location.replace('/fa/');
+            return;
+          }
+        } catch (_) {
+          // Ignore storage restrictions
+        }
+        window.location.replace('/fa/');
+      })();
+    </script>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #060a10;
+        color: #e2e8f0;
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+      .card {
+        text-align: center;
+        padding: 2rem;
+        border-radius: 1rem;
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        background: #0b111c;
+        max-width: 24rem;
+      }
+      .links {
+        margin-top: 1.25rem;
+        display: flex;
+        gap: 0.75rem;
+        justify-content: center;
+      }
+      a {
+        color: #060a10;
+        background: #10b981;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.875rem;
+      }
+      a.secondary {
+        background: transparent;
+        color: #e2e8f0;
+        border: 1px solid #334155;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <p style="font-family: monospace; font-size: 0.75rem; color: #10b981; margin: 0;">
+        alikamalzadeh.ir
+      </p>
+      <h1 style="font-size: 1.25rem; margin: 0.75rem 0 0.25rem;">علی کمال‌زاده | Ali Kamalzadeh</h1>
+      <p style="font-size: 0.85rem; color: #94a3b8; margin: 0;">
+        در حال انتقال به نسخه فارسی...
+      </p>
+      <div class="links">
+        <a href="/fa/">نسخه فارسی</a>
+        <a href="/en/" class="secondary">English</a>
+      </div>
+    </main>
+  </body>
+</html>

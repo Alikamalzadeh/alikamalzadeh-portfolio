@@ -1,0 +1,151 @@
+@import "tailwindcss";
+@config "../../tailwind.config.mjs";
+
+:root {
+  color-scheme: dark;
+  --noc-bg: #060a10;
+  --noc-surface: #0b111c;
+  --noc-surface-elevated: #111a2a;
+  --noc-border: rgba(148, 163, 184, 0.14);
+  --noc-border-hover: rgba(16, 185, 129, 0.35);
+  --noc-emerald: #10b981;
+  --noc-cyan: #06b6d4;
+}
+
+@layer base {
+  html {
+    background-color: var(--noc-bg);
+    color: #e2e8f0;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html[lang="fa"] body {
+    font-family: 'Vazirmatn', 'Inter', system-ui, sans-serif;
+    line-height: 1.85;
+  }
+
+  html[lang="en"] body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--noc-bg);
+    background-image:
+      radial-gradient(ellipse 75% 45% at 50% -12%, rgba(6, 182, 212, 0.12), transparent 70%),
+      radial-gradient(ellipse 50% 35% at 85% 15%, rgba(16, 185, 129, 0.08), transparent 65%);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(16, 185, 129, 0.28);
+    color: #f8fafc;
+  }
+}
+
+/* Telemetry surface styling with subtle depth */
+.noc-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.78) 0%, rgba(11, 17, 28, 0.92) 100%);
+  border: 1px solid var(--noc-border);
+  box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.72), inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.noc-card:hover {
+  border-color: rgba(16, 185, 129, 0.32);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(6, 182, 212, 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Subtle dot-matrix telemetry backdrop strictly scoped to the NOC console */
+.noc-console-surface {
+  background-color: #080d16;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Bento spotlight effect driven by pointer position */
+.bento-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(6, 182, 212, 0.09),
+    rgba(16, 185, 129, 0.04) 40%,
+    transparent 70%
+  );
+}
+
+.bento-card:hover::before {
+  opacity: 1;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Scroll reveal animations */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal="visible"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Force LTR for technical telemetry, domains, phones, and emails in RTL context */
+.ltr-inline {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060a10;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

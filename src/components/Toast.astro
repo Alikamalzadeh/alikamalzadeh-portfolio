@@ -1,0 +1,18 @@
+---
+// Global accessible toast notification triggered via window.showNocToast(message)
+---
+
+<div
+  id="noc-toast"
+  data-open="false"
+  role="status"
+  aria-live="polite"
+  class="pointer-events-none fixed bottom-6 end-6 z-50 flex max-w-sm translate-y-4 items-center gap-3 rounded-xl border border-emerald-500/35 bg-[#0b1320]/95 px-4 py-3 text-sm font-medium text-slate-100 opacity-0 shadow-2xl shadow-black/70 backdrop-blur-md transition-all duration-300 data-[open=true]:pointer-events-auto data-[open=true]:translate-y-0 data-[open=true]:opacity-100"
+>
+  <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+  </span>
+  <span id="noc-toast-message" class="leading-snug"></span>
+</div>
