@@ -1,15 +1,17 @@
 # Ali Kamalzadeh — Senior Infrastructure, Virtualization & Enterprise Observability Engineer
 
-> Official bilingual (Persian & English) portfolio of Ali Kamalzadeh (علی کمال‌زاده) — Enterprise Infrastructure & Observability Engineer architecting Zero-SPOF VMware/HPE environments, Kafka-buffered ELK log pipelines, Hardened Veeam DR, and Terraform/Ansible IaC.
+> Official bilingual (Persian & English) portfolio of Ali Kamalzadeh (علی کمال‌زاده) — Senior Infrastructure, Virtualization & Enterprise Observability Engineer with 10+ years of end-to-end engineering experience across datacenter compute, virtualization, resilient storage, network security, full-stack observability, 24/7 NOC operations, disaster recovery, and automated lifecycle governance.
 
 - Website (Persian RTL): https://alikamalzadeh.ir/fa/
 - Website (English LTR): https://alikamalzadeh.ir/en/
+- Official Resume PDF (Persian): https://alikamalzadeh.ir/cv/Ali-Kamalzadeh-CV-FA.pdf
+- Official Resume PDF (English ATS): https://alikamalzadeh.ir/cv/Ali-Kamalzadeh-CV-EN.pdf
 - Sitemap: https://alikamalzadeh.ir/sitemap-index.xml
 
 ## Core Value Pillars
-- **Resilience & HA:** Zero Single Point of Failure (SPOF) Architecture (99.98% Enterprise SLA Compliance)
-- **Log & Event Scale:** Centralized Ingestion Pipelines (Kafka-Buffered, Multi-Node, Isolated Syslog Collectors)
-- **Infrastructure Automation:** Infrastructure as Code (Terraform, Terrakube, Ansible, PowerCLI, PowerShell 7)
+- **Resilient Architecture:** End-to-End Datacenter, Virtualization & Zero-SPOF HA (99.98% Enterprise SLA Compliance)
+- **Full-Stack Observability:** Enterprise Telemetry, Log Pipelines & 24/7 NOC Operations
+- **Automation & Continuity:** IaC Lifecycle Governance, Security Hardening & Disaster Recovery
 
 ## Current Full-Time Role
 - **Senior Infrastructure, Virtualization & Observability (NOC) Engineer** at **Mahbang Fanavari-haye Pars (Skyroom)** (https://www.skyroom.online) — Oct 2023 – Present (3 Years Production)

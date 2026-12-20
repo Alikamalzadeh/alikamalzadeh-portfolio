@@ -80,7 +80,9 @@ jobs:
             "https://alikamalzadeh.ir/robots.txt" \
             "https://alikamalzadeh.ir/sitemap-index.xml" \
             "https://alikamalzadeh.ir/site.webmanifest" \
-            "https://alikamalzadeh.ir/llms.txt"; do
+            "https://alikamalzadeh.ir/llms.txt" \
+            "https://alikamalzadeh.ir/cv/Ali-Kamalzadeh-CV-FA.pdf" \
+            "https://alikamalzadeh.ir/cv/Ali-Kamalzadeh-CV-EN.pdf"; do
             code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 15 "$url")
             echo "$url -> HTTP $code"
             if [ "$code" -ne 200 ]; then

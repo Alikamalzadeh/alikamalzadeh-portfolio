@@ -93,6 +93,8 @@ function portfolio_allowed_channels(): array
         'messenger_bale_web' => 'باز کردن نسخه وب بله (Bale)',
         'messenger_rubika_copy' => 'کپی شماره برای روبیکا (Rubika)',
         'messenger_rubika_web' => 'باز کردن نسخه وب روبیکا (Rubika)',
+        'cv_download_fa' => 'دانلود رزومه رسمی PDF (فارسی)',
+        'cv_download_en' => 'دانلود رزومه رسمی PDF (انگلیسی ATS)',
         'cv_print_pdf' => 'کلیک نسخه چاپی / دانلود PDF رزومه',
         'hero_quick_connect' => 'کلیک دکمه ارتباط سریع (Hero)',
     ];
