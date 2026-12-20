@@ -1,0 +1,83 @@
+name: Uptime, Security & SSL Health Monitor
+
+on:
+  schedule:
+    # Run every 6 hours (00:15, 06:15, 12:15, 18:15 UTC)
+    - cron: '15 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: health-monitor-alikamalzadeh
+  cancel-in-progress: true
+
+jobs:
+  health-check:
+    name: Probe Live Site, Self-Hosted Fonts, Security Headers & SSL
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check HTTP availability, latency & security headers
+        run: |
+          set -e
+          for url in \
+            "https://alikamalzadeh.ir/fa/" \
+            "https://alikamalzadeh.ir/en/" \
+            "https://alikamalzadeh.ir/cv/Ali-Kamalzadeh-CV-FA.pdf" \
+            "https://alikamalzadeh.ir/cv/Ali-Kamalzadeh-CV-EN.pdf" \
+            "https://alikamalzadeh.ir/fonts/vazirmatn-arabic.woff2" \
+            "https://alikamalzadeh.ir/fonts/inter-latin.woff2" \
+            "https://alikamalzadeh.ir/fonts/jetbrains-mono-latin.woff2" \
+            "https://alikamalzadeh.ir/sitemap-index.xml" \
+            "https://alikamalzadeh.ir/llms.txt"; do
+            stats=$(curl -sS -o /dev/null -w "%{http_code} %{time_total}s" --max-time 20 "$url")
+            code=$(echo "$stats" | awk '{print $1}')
+            echo "OK/CHK $url -> HTTP $stats"
+            if [ "$code" -ne 200 ]; then
+              echo "::error::Health check failed for $url (HTTP $code)"
+              exit 1
+            fi
+          done
+
+          # Verify CSP and HSTS security headers on /fa/
+          headers=$(curl -sS -I --max-time 15 "https://alikamalzadeh.ir/fa/")
+          echo "$headers" | grep -qi "^content-security-policy:" || { echo "::error::Missing Content-Security-Policy header"; exit 1; }
+          echo "$headers" | grep -qi "^strict-transport-security:" || { echo "::error::Missing Strict-Transport-Security header"; exit 1; }
+          echo "Security headers (CSP + HSTS): OK"
+
+          # Verify PDF resume no-cache revalidation header
+          pdf_headers=$(curl -sS -I --max-time 15 "https://alikamalzadeh.ir/cv/Ali-Kamalzadeh-CV-FA.pdf")
+          echo "$pdf_headers" | grep -qi "cache-control:.*no-cache" || { echo "::error::Missing no-cache Cache-Control on PDF resume"; exit 1; }
+          echo "PDF Cache-Control (no-cache): OK"
+
+          # Verify private API endpoints remain strictly blocked (HTTP 403)
+          for blocked in \
+            "https://alikamalzadeh.ir/api/config.php" \
+            "https://alikamalzadeh.ir/api/.report-secret.php" \
+            "https://alikamalzadeh.ir/api/send-report.php"; do
+            bcode=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 15 "$blocked")
+            echo "SEC $blocked -> HTTP $bcode"
+            if [ "$bcode" -ne 403 ]; then
+              echo "::error::Security lock regression on $blocked (HTTP $bcode)"
+              exit 1
+            fi
+          done
+
+      - name: Check TLS/SSL certificate validity (alert if < 14 days left)
+        run: |
+          set -e
+          end_date=$(echo | openssl s_client -servername alikamalzadeh.ir -connect alikamalzadeh.ir:443 2>/dev/null \
+            | openssl x509 -noout -enddate | cut -d= -f2)
+          if [ -z "$end_date" ]; then
+            echo "::error::Unable to read TLS certificate from alikamalzadeh.ir:443"
+            exit 1
+          fi
+          end_epoch=$(date -d "$end_date" +%s)
+          now_epoch=$(date +%s)
+          days_left=$(( (end_epoch - now_epoch) / 86400 ))
+          echo "TLS certificate expires: $end_date ($days_left days remaining)"
+          if [ "$days_left" -lt 14 ]; then
+            echo "::error::SSL certificate expires in $days_left days (< 14 days threshold)!"
+            exit 1
+          fi

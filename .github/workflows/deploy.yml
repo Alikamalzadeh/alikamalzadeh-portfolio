@@ -82,7 +82,11 @@ jobs:
             "https://alikamalzadeh.ir/site.webmanifest" \
             "https://alikamalzadeh.ir/llms.txt" \
             "https://alikamalzadeh.ir/cv/Ali-Kamalzadeh-CV-FA.pdf" \
-            "https://alikamalzadeh.ir/cv/Ali-Kamalzadeh-CV-EN.pdf"; do
+            "https://alikamalzadeh.ir/cv/Ali-Kamalzadeh-CV-EN.pdf" \
+            "https://alikamalzadeh.ir/fonts/vazirmatn-arabic.woff2" \
+            "https://alikamalzadeh.ir/fonts/vazirmatn-latin.woff2" \
+            "https://alikamalzadeh.ir/fonts/inter-latin.woff2" \
+            "https://alikamalzadeh.ir/fonts/jetbrains-mono-latin.woff2"; do
             code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 15 "$url")
             echo "$url -> HTTP $code"
             if [ "$code" -ne 200 ]; then
@@ -90,6 +94,11 @@ jobs:
               exit 1
             fi
           done
+
+          # Verify strict CSP header on /fa/ and no-cache revalidation on PDF
+          curl -sS -I --max-time 15 "https://alikamalzadeh.ir/fa/" | grep -qi "^content-security-policy:" || { echo "Missing CSP header"; exit 1; }
+          curl -sS -I --max-time 15 "https://alikamalzadeh.ir/cv/Ali-Kamalzadeh-CV-FA.pdf" | grep -qi "cache-control:.*no-cache" || { echo "Missing PDF no-cache header"; exit 1; }
+          echo "CSP & PDF Cache-Control headers verified!"
 
           # Verify PHP beacon endpoint is live (GET returns 405 Method Not Allowed)
           track_code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 15 "https://alikamalzadeh.ir/api/track.php")
