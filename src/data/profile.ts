@@ -85,6 +85,7 @@ export interface LocaleContent {
     links: { href: string; label: string }[];
     switchLangLabel: string;
     switchLangShort: string;
+    themeToggleLabel: string;
     statusText: string;
     menuLabel: string;
   };
@@ -93,14 +94,15 @@ export interface LocaleContent {
     name: string;
     headline: string;
     bio: string;
-    locationLabel: string;
-    location: string;
+    collaborationLabel: string;
+    collaborationMode: string;
     availability: string;
     currentCompanyLabel: string;
     currentCompanyName: string;
     currentCompanyRole: string;
     primaryCta: string;
     secondaryCta: string;
+    printCta: string;
     quickStats: { value: string; label: string }[];
     nocPanel: {
       title: string;
@@ -125,6 +127,25 @@ export interface LocaleContent {
     title: string;
     subtitle: string;
     filters: { id: 'all' | 'infra' | 'operations' | 'dev'; label: string }[];
+  };
+  slaTool: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    tierLabel: string;
+    dailyLabel: string;
+    monthlyLabel: string;
+    yearlyLabel: string;
+    architectureLabel: string;
+    tiers: {
+      id: string;
+      sla: string;
+      badge: string;
+      daily: string;
+      monthly: string;
+      yearly: string;
+      architecture: string;
+    }[];
   };
   experience: {
     eyebrow: string;
@@ -151,7 +172,10 @@ export interface LocaleContent {
     subtitle: string;
     emailLabel: string;
     phoneLabel: string;
-    locationLabel: string;
+    collaborationCardLabel: string;
+    collaborationCardTitle: string;
+    collaborationCardDesc: string;
+    collaborationTags: string[];
     copyAction: string;
     copiedFeedback: string;
     emailCopiedToast: string;
@@ -266,7 +290,7 @@ export const profileContent: Record<Locale, LocaleContent> = {
     meta: {
       title: 'علی کمال‌زاده | مهندس زیرساخت، مجازی‌سازی و متخصص مانیتورینگ (NOC)',
       description:
-        'پورتفولیو رسمی علی کمال‌زاده — مهندس زیرساخت و مجازی‌سازی، متخصص مانیتورینگ، مرکز عملیات شبکه (NOC) و مدیریت سیستم در نیشابور و مشهد.',
+        'پورتفولیو رسمی علی کمال‌زاده — مهندس زیرساخت و مجازی‌سازی، متخصص مانیتورینگ، مرکز عملیات شبکه (NOC) و مدیریت سیستم؛ آماده همکاری ریموت و مشاوره تخصصی زیرساخت.',
       ogLocale: 'fa_IR',
     },
     nav: {
@@ -279,30 +303,32 @@ export const profileContent: Record<Locale, LocaleContent> = {
       ],
       switchLangLabel: 'تغییر زبان به انگلیسی',
       switchLangShort: 'EN',
+      themeToggleLabel: 'تغییر حالت روشن / تاریک',
       statusText: 'سیستم‌ها پایدار',
       menuLabel: 'باز کردن منو',
     },
     hero: {
-      eyebrow: 'NOC // TELEMETRY & INFRASTRUCTURE',
+      eyebrow: 'NOC // TELEMETRY & INFRASTRUCTURE // 2027',
       name: 'علی کمال‌زاده',
       headline: 'مهندس زیرساخت و مجازی‌سازی | متخصص مانیتورینگ | NOC و سیس‌ادمین',
       bio: 'طراحی، پایش و نگهداشت زیرساخت‌های پایدار، کلاسترهای مجازی‌سازی، سامانه‌های ذخیره‌سازی و جریان‌های مرکز عملیات شبکه (NOC) با تمرکز بر دسترس‌پذیری بالا، پاسخ سریع به رخدادها و مستندسازی دقیق.',
-      locationLabel: 'موقعیت',
-      location: 'نیشابور، خراسان رضوی، ایران',
-      availability: 'آماده همکاری و مشاوره زیرساخت',
+      collaborationLabel: 'مدل همکاری',
+      collaborationMode: 'همکاری ریموت، مشاوره تخصصی زیرساخت و پروژه‌ای',
+      availability: 'آماده همکاری و مشاوره در پروژه‌های زیرساخت و NOC',
       currentCompanyLabel: 'فعالیت فعلی (تمام‌وقت)',
       currentCompanyName: 'شرکت مهبانگ فناوری‌های پارس (اسکای‌روم)',
       currentCompanyRole: 'مجازی‌سازی و مانیتورینگ (NOC)',
       primaryCta: 'ارتباط سریع',
       secondaryCta: 'مشاهده تخصص‌ها',
+      printCta: 'نسخه چاپی / PDF',
       quickStats: [
-        { value: '+10', label: 'سال تجربه فناوری اطلاعات و شبکه' },
+        { value: '+10', label: 'سال تجربه فناوری اطلاعات و تکنولوژی' },
         { value: '24/7', label: 'رویکرد پایش و واکنش NOC' },
         { value: '99.9%', label: 'تمرکز بر دسترس‌پذیری و SLA' },
       ],
       nocPanel: {
         title: 'کنسول تله‌متری زیرساخت',
-        environment: 'PROD // IR-KHORASAN',
+        environment: 'PROD // REMOTE-NOC',
         liveLabel: 'عملیاتی',
         uptimeLabel: 'پایداری',
         latencyLabel: 'تأخیر',
@@ -459,6 +485,54 @@ export const profileContent: Record<Locale, LocaleContent> = {
         { id: 'dev', label: 'توسعه و دیتابیس' },
       ],
     },
+    slaTool: {
+      eyebrow: 'NOC UTILITY // SLA & UPTIME BUDGET',
+      title: 'محاسبه‌گر تعاملی سطح دسترس‌پذیری (SLA)',
+      subtitle: 'سطح پایداری مورد نظر سرویس خود را انتخاب کنید تا بودجه قطعی مجاز و معماری پیشنهادی زیرساخت را ببینید.',
+      tierLabel: 'انتخاب سطح SLA',
+      dailyLabel: 'حداکثر قطعی مجاز روزانه',
+      monthlyLabel: 'حداکثر قطعی مجاز ماهانه',
+      yearlyLabel: 'حداکثر قطعی مجاز سالانه',
+      architectureLabel: 'معماری پیشنهادی',
+      tiers: [
+        {
+          id: '99.9',
+          sla: '99.9%',
+          badge: 'THREE NINES',
+          daily: '1m 26s',
+          monthly: '43m 50s',
+          yearly: '8h 45m 57s',
+          architecture: 'پایش پیوسته Zabbix/Grafana، هشداردهی سریع و پشتیبان‌گیری منظم روزانه.',
+        },
+        {
+          id: '99.95',
+          sla: '99.95%',
+          badge: 'PRODUCTION STD',
+          daily: '43s',
+          monthly: '21m 55s',
+          yearly: '4h 22m 58s',
+          architecture: 'کلاستر مجازی‌سازی HA، دو مسیر شبکه افزونه و فرایند مستند Incident Response در NOC.',
+        },
+        {
+          id: '99.99',
+          sla: '99.99%',
+          badge: 'FOUR NINES',
+          daily: '8.6s',
+          monthly: '4m 23s',
+          yearly: '52m 36s',
+          architecture: 'معماری Active-Active، ذخیره‌سازی افزونه SAN/Storage، Failover خودکار و تست دوره‌ای DR.',
+        },
+        {
+          id: '99.999',
+          sla: '99.999%',
+          badge: 'FIVE NINES',
+          daily: '0.86s',
+          monthly: '26.3s',
+          yearly: '5m 15s',
+          architecture: 'توزیع چند-سایت (Multi-DC)، پایش تله‌متری لحظه‌ای ۲۴/۷ و خودکارسازی کامل بازیابی بدون دخالت دستی.',
+        },
+      ],
+    },
     experience: {
       eyebrow: 'OPERATIONAL TIMELINE',
       title: 'سوابق شغلی و تجربیات حرفه‌ای',
@@ -551,7 +625,11 @@ export const profileContent: Record<Locale, LocaleContent> = {
         'برای همکاری‌های زیرساختی، پروژه‌های مانیتورینگ و مجازی‌سازی یا تبادل نظر فنی، از طریق راه‌های زیر در دسترس هستم.',
       emailLabel: 'پست الکترونیک',
       phoneLabel: 'تلفن تماس',
-      locationLabel: 'موقعیت مکانی',
+      collaborationCardLabel: 'همکاری و دسترسی‌پذیری',
+      collaborationCardTitle: 'همکاری ریموت، مشاوره و پروژه‌ای',
+      collaborationCardDesc:
+        'آماده همکاری دورکاری (Remote)، مشاوره معماری زیرساخت و مجازی‌سازی، راه‌اندازی مانیتورینگ و پروژه‌های پایداری NOC.',
+      collaborationTags: ['ریموت / دورکاری', 'مشاوره زیرساخت', 'پروژه‌ای و NOC'],
       copyAction: 'کپی',
       copiedFeedback: 'کپی شد',
       emailCopiedToast: 'نشانی ایمیل با موفقیت در حافظه کپی شد.',
@@ -564,7 +642,7 @@ export const profileContent: Record<Locale, LocaleContent> = {
       openWebAppAction: 'نسخه وب',
       openProfileAction: 'مشاهده پروفایل',
       placeholderBadge: 'قابل تنظیم در config',
-      responseNote: 'پاسخ‌گویی سریع از طریق تلگرام، ایمیل و لینکدین',
+      responseNote: 'پاسخ‌گویی سریع از طریق تماس و شبکه‌های اجتماعی',
     },
     footer: {
       tagline: 'مهندسی زیرساخت، مجازی‌سازی و مرکز عملیات شبکه (NOC)',
@@ -578,7 +656,7 @@ export const profileContent: Record<Locale, LocaleContent> = {
     meta: {
       title: 'Ali Kamalzadeh | Infrastructure & Virtualization Engineer | NOC & Monitoring',
       description:
-        'Official portfolio of Ali Kamalzadeh — Infrastructure & Virtualization Engineer, Monitoring Specialist, NOC & Systems Administrator based in Neyshabur, Iran.',
+        'Official portfolio of Ali Kamalzadeh — Infrastructure & Virtualization Engineer, Monitoring Specialist, NOC & Systems Administrator available for remote and project-based collaborations.',
       ogLocale: 'en_US',
     },
     nav: {
@@ -591,30 +669,32 @@ export const profileContent: Record<Locale, LocaleContent> = {
       ],
       switchLangLabel: 'Switch language to Persian',
       switchLangShort: 'فارسی',
+      themeToggleLabel: 'Toggle Light / Dark theme',
       statusText: 'Systems Nominal',
       menuLabel: 'Toggle navigation menu',
     },
     hero: {
-      eyebrow: 'NOC // TELEMETRY & INFRASTRUCTURE',
+      eyebrow: 'NOC // TELEMETRY & INFRASTRUCTURE // 2027',
       name: 'Ali Kamalzadeh',
       headline: 'Infrastructure & Virtualization Engineer | Monitoring Specialist | NOC & Sysadmin',
       bio: 'Designing, monitoring, and operating resilient infrastructure, compute & storage virtualization clusters, and Network Operations Center (NOC) workflows with a sharp focus on high availability, rapid incident response, and clear documentation.',
-      locationLabel: 'Location',
-      location: 'Neyshabur, Razavi Khorasan, Iran',
-      availability: 'Open to infrastructure & NOC collaborations',
+      collaborationLabel: 'Collaboration',
+      collaborationMode: 'Remote Collaboration, Infrastructure Advisory & Project-Based',
+      availability: 'Open to remote infrastructure, virtualization & NOC engagements',
       currentCompanyLabel: 'Currently (Full-time)',
       currentCompanyName: 'Mahbang Fanavari-haye Pars (Skyroom)',
       currentCompanyRole: 'Virtualization & Monitoring (NOC)',
       primaryCta: 'Quick Connect',
       secondaryCta: 'Explore Capabilities',
+      printCta: 'Print / PDF CV',
       quickStats: [
-        { value: '10+', label: 'Years in IT & Network Operations' },
+        { value: '10+', label: 'Years in IT & Technology' },
         { value: '24/7', label: 'NOC Monitoring & Incident Mindset' },
         { value: '99.9%', label: 'High-Availability & SLA Focus' },
       ],
       nocPanel: {
         title: 'Infrastructure Telemetry Console',
-        environment: 'PROD // IR-KHORASAN',
+        environment: 'PROD // REMOTE-NOC',
         liveLabel: 'OPERATIONAL',
         uptimeLabel: 'Uptime',
         latencyLabel: 'Latency',
@@ -771,6 +851,54 @@ export const profileContent: Record<Locale, LocaleContent> = {
         { id: 'dev', label: 'Software & Database' },
       ],
     },
+    slaTool: {
+      eyebrow: 'NOC UTILITY // SLA & UPTIME BUDGET',
+      title: 'Interactive SLA & Downtime Budget Calculator',
+      subtitle: 'Select a target availability tier to inspect exact allowable downtime budgets and the infrastructure architecture required.',
+      tierLabel: 'Select SLA Tier',
+      dailyLabel: 'Max Daily Downtime',
+      monthlyLabel: 'Max Monthly Downtime',
+      yearlyLabel: 'Max Yearly Downtime',
+      architectureLabel: 'Recommended Architecture',
+      tiers: [
+        {
+          id: '99.9',
+          sla: '99.9%',
+          badge: 'THREE NINES',
+          daily: '1m 26s',
+          monthly: '43m 50s',
+          yearly: '8h 45m 57s',
+          architecture: 'Continuous Zabbix/Grafana telemetry, rapid alerting pipelines, and verified daily backups.',
+        },
+        {
+          id: '99.95',
+          sla: '99.95%',
+          badge: 'PRODUCTION STD',
+          daily: '43s',
+          monthly: '21m 55s',
+          yearly: '4h 22m 58s',
+          architecture: 'HA virtualization clusters, redundant network paths, and documented NOC incident response runbooks.',
+        },
+        {
+          id: '99.99',
+          sla: '99.99%',
+          badge: 'FOUR NINES',
+          daily: '8.6s',
+          monthly: '4m 23s',
+          yearly: '52m 36s',
+          architecture: 'Active-Active compute pools, redundant SAN/storage virtualization, automated failover, and periodic DR drills.',
+        },
+        {
+          id: '99.999',
+          sla: '99.999%',
+          badge: 'FIVE NINES',
+          daily: '0.86s',
+          monthly: '26.3s',
+          yearly: '5m 15s',
+          architecture: 'Multi-DC geo-redundancy, 24/7 real-time observability, and zero-touch automated remediation.',
+        },
+      ],
+    },
     experience: {
       eyebrow: 'OPERATIONAL TIMELINE',
       title: 'Professional Experience',
@@ -864,7 +992,11 @@ export const profileContent: Record<Locale, LocaleContent> = {
         'Available to discuss infrastructure architecture, virtualization, monitoring & NOC operations, or technical collaborations.',
       emailLabel: 'Email Address',
       phoneLabel: 'Phone Number',
-      locationLabel: 'Location',
+      collaborationCardLabel: 'Collaboration & Availability',
+      collaborationCardTitle: 'Remote, Advisory & Project-Based',
+      collaborationCardDesc:
+        'Available for remote engagements, infrastructure & virtualization consulting, NOC observability setups, and reliability-driven projects.',
+      collaborationTags: ['Remote Ready', 'Infra & NOC Advisory', 'Project-Based'],
       copyAction: 'Copy',
       copiedFeedback: 'Copied',
       emailCopiedToast: 'Email address copied to clipboard.',
@@ -877,7 +1009,7 @@ export const profileContent: Record<Locale, LocaleContent> = {
       openWebAppAction: 'Web App',
       openProfileAction: 'Open Profile',
       placeholderBadge: 'Update in config',
-      responseNote: 'Fastest response via Telegram, Email & LinkedIn',
+      responseNote: 'Fast response via phone call & social networks',
     },
     footer: {
       tagline: 'Infrastructure, Virtualization & Network Operations Center (NOC)',

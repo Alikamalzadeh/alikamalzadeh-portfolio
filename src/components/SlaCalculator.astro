@@ -1,0 +1,132 @@
+---
+import { profileContent, type Locale } from '@data/profile';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const content = profileContent[locale];
+const { slaTool } = content;
+const initialTier = slaTool.tiers[1] ?? slaTool.tiers[0];
+---
+
+<section id="sla-calculator" class="scroll-mt-20 py-10 sm:py-14">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="noc-card overflow-hidden rounded-3xl p-6 sm:p-8" data-reveal>
+      <div class="flex flex-col justify-between gap-4 border-b border-slate-800/80 pb-6 lg:flex-row lg:items-end">
+        <div class="max-w-2xl">
+          <p class="ltr-inline inline-block font-mono text-xs font-medium tracking-[0.18em] text-cyan-400">
+            {slaTool.eyebrow}
+          </p>
+          <h2 class="mt-2.5 text-xl font-bold tracking-tight text-white sm:text-2xl">
+            {slaTool.title}
+          </h2>
+          <p class="mt-2 text-sm text-slate-400">
+            {slaTool.subtitle}
+          </p>
+        </div>
+
+        <!-- SLA Tier Selector -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label={slaTool.tierLabel}>
+          {slaTool.tiers.map((tier) => {
+            const isDefault = tier.id === initialTier.id;
+            return (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={isDefault ? 'true' : 'false'}
+                data-sla-tier={tier.id}
+                class:list={[
+                  'ltr-inline rounded-xl border px-3.5 py-2 font-mono text-xs font-semibold transition-all',
+                  isDefault
+                    ? 'border-emerald-500/55 bg-emerald-500/15 text-emerald-300 shadow-sm shadow-emerald-500/15'
+                    : 'border-slate-800 bg-[#080d16]/80 text-slate-400 hover:border-slate-700 hover:text-slate-200',
+                ]}
+              >
+                {tier.sla}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Calculated Downtime Budget Cards -->
+      <div class="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+        <div class="rounded-2xl border border-slate-800/85 bg-[#080d16]/80 p-4">
+          <div class="text-xs text-slate-400">{slaTool.dailyLabel}</div>
+          <div id="sla-daily-val" class="ltr-inline mt-2 font-mono text-lg font-bold text-emerald-400 sm:text-xl">
+            {initialTier.daily}
+          </div>
+        </div>
+        <div class="rounded-2xl border border-slate-800/85 bg-[#080d16]/80 p-4">
+          <div class="text-xs text-slate-400">{slaTool.monthlyLabel}</div>
+          <div id="sla-monthly-val" class="ltr-inline mt-2 font-mono text-lg font-bold text-cyan-300 sm:text-xl">
+            {initialTier.monthly}
+          </div>
+        </div>
+        <div class="rounded-2xl border border-slate-800/85 bg-[#080d16]/80 p-4">
+          <div class="text-xs text-slate-400">{slaTool.yearlyLabel}</div>
+          <div id="sla-yearly-val" class="ltr-inline mt-2 font-mono text-lg font-bold text-white sm:text-xl">
+            {initialTier.yearly}
+          </div>
+        </div>
+      </div>
+
+      <!-- Architecture Recommendation Bar -->
+      <div class="mt-4 flex flex-col justify-between gap-3 rounded-2xl border border-slate-800/85 bg-[#080d16]/80 px-4 py-3.5 sm:flex-row sm:items-center">
+        <div class="flex items-start gap-2.5 text-xs sm:text-sm">
+          <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-400"></span>
+          <div>
+            <span class="font-semibold text-slate-200">{slaTool.architectureLabel}: </span>
+            <span id="sla-arch-val" class="text-slate-300">{initialTier.architecture}</span>
+          </div>
+        </div>
+        <span
+          id="sla-badge-val"
+          class="ltr-inline w-fit shrink-0 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-cyan-300"
+        >
+          {initialTier.badge}
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ tiersData: slaTool.tiers }}>
+  (() => {
+    const buttons = document.querySelectorAll('[data-sla-tier]');
+    const dailyEl = document.getElementById('sla-daily-val');
+    const monthlyEl = document.getElementById('sla-monthly-val');
+    const yearlyEl = document.getElementById('sla-yearly-val');
+    const archEl = document.getElementById('sla-arch-val');
+    const badgeEl = document.getElementById('sla-badge-val');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tierId = btn.getAttribute('data-sla-tier');
+        const tier = tiersData.find((t) => t.id === tierId);
+        if (!tier) return;
+
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-selected', String(active));
+          b.classList.toggle('border-emerald-500/55', active);
+          b.classList.toggle('bg-emerald-500/15', active);
+          b.classList.toggle('text-emerald-300', active);
+          b.classList.toggle('shadow-sm', active);
+          b.classList.toggle('shadow-emerald-500/15', active);
+          b.classList.toggle('border-slate-800', !active);
+          b.classList.toggle('bg-[#080d16]/80', !active);
+          b.classList.toggle('text-slate-400', !active);
+        });
+
+        if (dailyEl) dailyEl.textContent = tier.daily;
+        if (monthlyEl) monthlyEl.textContent = tier.monthly;
+        if (yearlyEl) yearlyEl.textContent = tier.yearly;
+        if (archEl) archEl.textContent = tier.architecture;
+        if (badgeEl) badgeEl.textContent = tier.badge;
+      });
+    });
+  })();
+</script>

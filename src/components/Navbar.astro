@@ -62,6 +62,23 @@ const targetHref = `/${targetLocale}/`;
         <span>{content.nav.statusText}</span>
       </div>
 
+      <!-- Dark / Light Theme Switcher -->
+      <button
+        id="theme-toggle-btn"
+        type="button"
+        aria-label={content.nav.themeToggleLabel}
+        title={content.nav.themeToggleLabel}
+        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700/80 bg-[#0d1524] text-slate-200 transition-all hover:border-emerald-500/50 hover:text-emerald-300"
+      >
+        <svg id="theme-icon-sun" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+        </svg>
+        <svg id="theme-icon-moon" class="hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+        </svg>
+      </button>
+
       <!-- Instant FA / EN Language Switcher -->
       <a
         id="lang-switch-btn"
@@ -145,6 +162,29 @@ const targetHref = `/${targetLocale}/`;
         link.addEventListener('click', () => setOpen(false));
       });
     }
+
+    // Dark / Light Theme Toggle
+    const themeBtn = document.getElementById('theme-toggle-btn');
+    const sunIcon = document.getElementById('theme-icon-sun');
+    const moonIcon = document.getElementById('theme-icon-moon');
+
+    const syncThemeIcons = () => {
+      const isLight = document.documentElement.classList.contains('light');
+      sunIcon?.classList.toggle('hidden', isLight);
+      moonIcon?.classList.toggle('hidden', !isLight);
+    };
+    syncThemeIcons();
+
+    themeBtn?.addEventListener('click', () => {
+      const root = document.documentElement;
+      const nextIsLight = !root.classList.contains('light');
+      root.classList.toggle('light', nextIsLight);
+      root.classList.toggle('dark', !nextIsLight);
+      try {
+        localStorage.setItem('noc-theme', nextIsLight ? 'light' : 'dark');
+      } catch (_) {}
+      syncThemeIcons();
+    });
 
     // Preserve current section hash and save preference when toggling FA <-> EN
     const langBtn = document.getElementById('lang-switch-btn');

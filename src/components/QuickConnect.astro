@@ -135,23 +135,30 @@ const { contact } = content;
           </div>
         </div>
 
-        <!-- Location Card -->
+        <!-- Collaboration & Availability Card -->
         <div class="flex flex-col justify-between rounded-2xl border border-slate-800/90 bg-[#080d16]/85 p-5 backdrop-blur-md md:col-span-2 lg:col-span-1">
           <div>
             <div class="flex items-center justify-between">
-              <span class="text-xs font-medium text-slate-400">{contact.locationLabel}</span>
+              <span class="text-xs font-medium text-slate-400">{contact.collaborationCardLabel}</span>
               <svg class="h-4 w-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
-                <circle cx="12" cy="11" r="2.5" />
+                <circle cx="12" cy="12" r="10" />
+                <path d="M2 12h20" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
               </svg>
             </div>
-            <p class="mt-3 text-sm font-semibold text-white sm:text-base">
-              {content.hero.location}
+            <p class="mt-3 text-sm font-bold text-white sm:text-base">
+              {contact.collaborationCardTitle}
+            </p>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
+              {contact.collaborationCardDesc}
             </p>
           </div>
-          <div class="ltr-inline mt-5 flex items-center justify-between border-t border-slate-800/80 pt-3 font-mono text-xs text-slate-400">
-            <span>IRST (UTC+03:30)</span>
-            <span class="text-emerald-400">{siteConfig.displayDomain}</span>
+          <div class="mt-4 flex flex-wrap gap-1.5 border-t border-slate-800/80 pt-3">
+            {contact.collaborationTags.map((tag) => (
+              <span class="rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-300">
+                {tag}
+              </span>
+            ))}
           </div>
         </div>
       </div>

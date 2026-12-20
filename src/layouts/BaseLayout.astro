@@ -30,11 +30,9 @@ const jsonLd = {
   email: `mailto:${siteConfig.email}`,
   telephone: siteConfig.phoneDisplay,
   jobTitle: content.hero.headline,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Neyshabur',
-    addressRegion: 'Razavi Khorasan',
-    addressCountry: 'IR',
+  workLocation: {
+    '@type': 'VirtualLocation',
+    name: 'Remote & Global Advisory',
   },
   sameAs: siteConfig.socials
     .filter((s) => !s.isPlaceholder)
@@ -51,7 +49,22 @@ const jsonLd = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#060a10" />
+    <meta name="theme-color" content="#050911" />
+    <script is:inline>
+      (() => {
+        try {
+          const savedTheme = localStorage.getItem('noc-theme');
+          const root = document.documentElement;
+          if (savedTheme === 'light') {
+            root.classList.remove('dark');
+            root.classList.add('light');
+          } else {
+            root.classList.remove('light');
+            root.classList.add('dark');
+          }
+        } catch (_) {}
+      })();
+    </script>
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     <meta name="author" content="Ali Kamalzadeh" />
