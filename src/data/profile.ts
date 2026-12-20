@@ -9,12 +9,20 @@ export type SpecializationIcon =
   | 'devops';
 
 export interface SocialLinkConfig {
-  id: 'linkedin' | 'github' | 'telegram';
+  id: 'linkedin' | 'github' | 'telegram' | 'whatsapp';
   label: Record<Locale, string>;
   handle: string;
   url: string;
   /** Set to false once you replace the placeholder URL with your real profile link */
   isPlaceholder?: boolean;
+}
+
+export interface IranianMessengerConfig {
+  id: 'eitaa' | 'bale' | 'rubika';
+  label: Record<Locale, string>;
+  subtitle: Record<Locale, string>;
+  phoneDisplay: string;
+  webUrl: string;
 }
 
 export interface SpecializationItem {
@@ -88,6 +96,9 @@ export interface LocaleContent {
     locationLabel: string;
     location: string;
     availability: string;
+    currentCompanyLabel: string;
+    currentCompanyName: string;
+    currentCompanyRole: string;
     primaryCta: string;
     secondaryCta: string;
     quickStats: { value: string; label: string }[];
@@ -148,6 +159,9 @@ export interface LocaleContent {
     sendEmailAction: string;
     callAction: string;
     socialsHeading: string;
+    domesticMessengersHeading: string;
+    domesticMessengersNote: string;
+    openWebAppAction: string;
     openProfileAction: string;
     placeholderBadge: string;
     responseNote: string;
@@ -171,7 +185,9 @@ export const siteConfig = {
   email: 'alikamalzadeh.ir@gmail.com',
   secondaryEmail: 'alikamalzadeh.sky@gmail.com',
   phoneDisplay: '+98 915 627 7919',
+  phoneLocalDisplay: '0915 627 7919',
   phoneHref: 'tel:+989156277919',
+  skyroomUrl: 'https://www.skyroom.online',
   ogImage: '/og-image.jpg',
   socials: [
     {
@@ -191,11 +207,41 @@ export const siteConfig = {
     {
       id: 'telegram',
       label: { fa: 'تلگرام', en: 'Telegram' },
-      handle: '@alikamalzadeh_ir',
-      url: 'https://t.me/alikamalzadeh_ir',
-      isPlaceholder: true,
+      handle: '@Alikamalzadeh75',
+      url: 'https://t.me/Alikamalzadeh75',
+      isPlaceholder: false,
+    },
+    {
+      id: 'whatsapp',
+      label: { fa: 'واتساپ', en: 'WhatsApp' },
+      handle: '+98 915 627 7919',
+      url: 'https://wa.me/989156277919',
+      isPlaceholder: false,
     },
   ] satisfies SocialLinkConfig[],
+  iranianMessengers: [
+    {
+      id: 'eitaa',
+      label: { fa: 'ایتا', en: 'Eitaa' },
+      subtitle: { fa: 'ارتباط با شماره همراه', en: 'Reach via mobile number' },
+      phoneDisplay: '0915 627 7919',
+      webUrl: 'https://web.eitaa.com/',
+    },
+    {
+      id: 'bale',
+      label: { fa: 'بله', en: 'Bale' },
+      subtitle: { fa: 'ارتباط با شماره همراه', en: 'Reach via mobile number' },
+      phoneDisplay: '0915 627 7919',
+      webUrl: 'https://web.bale.ai/',
+    },
+    {
+      id: 'rubika',
+      label: { fa: 'روبیکا', en: 'Rubika' },
+      subtitle: { fa: 'ارتباط با شماره همراه', en: 'Reach via mobile number' },
+      phoneDisplay: '0915 627 7919',
+      webUrl: 'https://web.rubika.ir/',
+    },
+  ] satisfies IranianMessengerConfig[],
 };
 
 export const skillTags: SkillTag[] = [
@@ -244,6 +290,9 @@ export const profileContent: Record<Locale, LocaleContent> = {
       locationLabel: 'موقعیت',
       location: 'نیشابور، خراسان رضوی، ایران',
       availability: 'آماده همکاری و مشاوره زیرساخت',
+      currentCompanyLabel: 'فعالیت فعلی (تمام‌وقت)',
+      currentCompanyName: 'شرکت مهبانگ فناوری‌های پارس (اسکای‌روم)',
+      currentCompanyRole: 'مجازی‌سازی و مانیتورینگ (NOC)',
       primaryCta: 'ارتباط سریع',
       secondaryCta: 'مشاهده تخصص‌ها',
       quickStats: [
@@ -509,10 +558,13 @@ export const profileContent: Record<Locale, LocaleContent> = {
       phoneCopiedToast: 'شماره تماس با موفقیت در حافظه کپی شد.',
       sendEmailAction: 'ارسال ایمیل',
       callAction: 'تماس مستقیم',
-      socialsHeading: 'شبکه‌های اجتماعی و لینک‌های حرفه‌ای',
+      socialsHeading: 'شبکه‌های اجتماعی و پیام‌رسان‌های بین‌المللی',
+      domesticMessengersHeading: 'پیام‌رسان‌های داخلی (با شماره همراه)',
+      domesticMessengersNote: 'برای ارتباط در ایتا، بله یا روبیکا شماره همراه را کپی کرده یا نسخه وب را باز کنید.',
+      openWebAppAction: 'نسخه وب',
       openProfileAction: 'مشاهده پروفایل',
       placeholderBadge: 'قابل تنظیم در config',
-      responseNote: 'پاسخ‌گویی سریع از طریق ایمیل و لینکدین',
+      responseNote: 'پاسخ‌گویی سریع از طریق تلگرام، ایمیل و لینکدین',
     },
     footer: {
       tagline: 'مهندسی زیرساخت، مجازی‌سازی و مرکز عملیات شبکه (NOC)',
@@ -550,6 +602,9 @@ export const profileContent: Record<Locale, LocaleContent> = {
       locationLabel: 'Location',
       location: 'Neyshabur, Razavi Khorasan, Iran',
       availability: 'Open to infrastructure & NOC collaborations',
+      currentCompanyLabel: 'Currently (Full-time)',
+      currentCompanyName: 'Mahbang Fanavari-haye Pars (Skyroom)',
+      currentCompanyRole: 'Virtualization & Monitoring (NOC)',
       primaryCta: 'Quick Connect',
       secondaryCta: 'Explore Capabilities',
       quickStats: [
@@ -816,10 +871,13 @@ export const profileContent: Record<Locale, LocaleContent> = {
       phoneCopiedToast: 'Phone number copied to clipboard.',
       sendEmailAction: 'Send Email',
       callAction: 'Call Now',
-      socialsHeading: 'Professional Profiles & Channels',
+      socialsHeading: 'Global Profiles & Direct Messaging',
+      domesticMessengersHeading: 'Iranian Messengers (Via Mobile Number)',
+      domesticMessengersNote: 'Copy the mobile number or open the web app to connect on Eitaa, Bale, or Rubika.',
+      openWebAppAction: 'Web App',
       openProfileAction: 'Open Profile',
       placeholderBadge: 'Update in config',
-      responseNote: 'Fastest response via Email & LinkedIn',
+      responseNote: 'Fastest response via Telegram, Email & LinkedIn',
     },
     footer: {
       tagline: 'Infrastructure, Virtualization & Network Operations Center (NOC)',

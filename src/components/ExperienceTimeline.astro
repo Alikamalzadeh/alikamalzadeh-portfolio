@@ -1,5 +1,6 @@
 ---
-import { profileContent, type Locale } from '@data/profile';
+import { profileContent, siteConfig, type Locale } from '@data/profile';
+import BrandBadge3D from '@components/BrandBadge3D.astro';
 
 interface Props {
   locale: Locale;
@@ -29,7 +30,7 @@ const { experience } = content;
     <div class="relative mt-10">
       <!-- Vertical timeline rail -->
       <div
-        class="pointer-events-none absolute bottom-4 start-[15px] top-4 w-px bg-gradient-to-b from-emerald-500/60 via-slate-700/80 to-slate-800/30 sm:start-[19px]"
+        class="pointer-events-none absolute bottom-4 start-[15px] top-4 w-px bg-gradient-to-b from-sky-400/70 via-emerald-500/50 to-slate-800/30 sm:start-[19px]"
         aria-hidden="true"
       />
 
@@ -42,34 +43,92 @@ const { experience } = content;
           >
             <!-- Timeline Node Marker -->
             <div
-              class="absolute start-0 top-6 flex h-8 w-8 items-center justify-center rounded-full border border-emerald-500/40 bg-[#08101c] shadow-lg shadow-emerald-950/60 sm:h-10 sm:w-10"
+              class:list={[
+                'absolute start-0 top-6 flex h-8 w-8 items-center justify-center rounded-full border bg-[#08101c] shadow-lg sm:h-10 sm:w-10',
+                item.id === 'skyroom'
+                  ? 'border-sky-400/50 shadow-sky-950/70'
+                  : 'border-emerald-500/40 shadow-emerald-950/60',
+              ]}
               aria-hidden="true"
             >
-              <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+              <span
+                class:list={[
+                  'h-2.5 w-2.5 rounded-full',
+                  item.id === 'skyroom' ? 'bg-sky-400' : 'bg-emerald-400',
+                ]}
+              />
             </div>
 
             <!-- Experience Card -->
-            <div class="noc-card rounded-2xl p-6 sm:p-7">
+            <div class="noc-card group rounded-2xl p-6 sm:p-7">
               <div class="flex flex-col justify-between gap-4 border-b border-slate-800/80 pb-5 sm:flex-row sm:items-start">
-                <div>
-                  <div class="flex flex-wrap items-center gap-2.5">
-                    <h3 class="text-lg font-bold text-white sm:text-xl">
-                      {item.role}
-                    </h3>
-                    {item.active && (
-                      <span class="inline-flex items-center gap-1.5 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
-                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-                        {experience.currentBadge}
-                      </span>
-                    )}
-                  </div>
-
-                  <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-                    <span class="font-semibold text-cyan-300">{item.company}</span>
-                    <span class="text-slate-600" aria-hidden="true">•</span>
-                    <span class="rounded-md border border-slate-800 bg-[#080d16] px-2 py-0.5 text-xs text-slate-300">
-                      {item.employmentType}
+                <div class="flex items-start gap-4">
+                  {/* 3D Organization Logo / Emblem */}
+                  {item.id === 'skyroom' ? (
+                    <a
+                      href={siteConfig.skyroomUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Skyroom"
+                      class="shrink-0"
+                    >
+                      <BrandBadge3D brand="skyroom" size="md" />
+                    </a>
+                  ) : item.id === 'nasr' ? (
+                    <span
+                      class="brand-3d-badge relative inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px]"
+                      style="background: linear-gradient(145deg, #22d3ee 0%, #0e7490 55%, #164e63 100%); --badge-glow: rgba(6, 182, 212, 0.35);"
+                      aria-hidden="true"
+                    >
+                      <span class="brand-3d-sheen pointer-events-none absolute inset-x-1 top-0.5 h-[42%] rounded-[10px]" />
+                      <svg class="relative z-10 h-6 w-6 text-white drop-shadow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" />
+                      </svg>
                     </span>
+                  ) : (
+                    <span
+                      class="brand-3d-badge relative inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px]"
+                      style="background: linear-gradient(145deg, #34d399 0%, #059669 55%, #065f46 100%); --badge-glow: rgba(16, 185, 129, 0.35);"
+                      aria-hidden="true"
+                    >
+                      <span class="brand-3d-sheen pointer-events-none absolute inset-x-1 top-0.5 h-[42%] rounded-[10px]" />
+                      <svg class="relative z-10 h-6 w-6 text-white drop-shadow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M5 7h14M6 7l-2.5 6h5L6 7zm12 0l-2.5 6h5L18 7zM8 21h8" />
+                      </svg>
+                    </span>
+                  )}
+
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                      <h3 class="text-lg font-bold text-white sm:text-xl">
+                        {item.role}
+                      </h3>
+                      {item.active && (
+                        <span class="inline-flex items-center gap-1.5 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
+                          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                          {experience.currentBadge}
+                        </span>
+                      )}
+                    </div>
+
+                    <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+                      {item.id === 'skyroom' ? (
+                        <a
+                          href={siteConfig.skyroomUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="font-semibold text-sky-300 transition-colors hover:text-sky-200"
+                        >
+                          {item.company}
+                        </a>
+                      ) : (
+                        <span class="font-semibold text-cyan-300">{item.company}</span>
+                      )}
+                      <span class="text-slate-600" aria-hidden="true">•</span>
+                      <span class="rounded-md border border-slate-800 bg-[#080d16] px-2 py-0.5 text-xs text-slate-300">
+                        {item.employmentType}
+                      </span>
+                    </div>
                   </div>
                 </div>
 

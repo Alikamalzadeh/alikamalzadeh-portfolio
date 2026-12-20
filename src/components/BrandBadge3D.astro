@@ -1,0 +1,174 @@
+---
+export type BrandIconId =
+  | 'skyroom'
+  | 'linkedin'
+  | 'github'
+  | 'telegram'
+  | 'whatsapp'
+  | 'eitaa'
+  | 'bale'
+  | 'rubika';
+
+interface Props {
+  brand: BrandIconId;
+  size?: 'sm' | 'md' | 'lg';
+}
+
+const { brand, size = 'md' } = Astro.props;
+
+const sizeClasses: Record<'sm' | 'md' | 'lg', string> = {
+  sm: 'h-10 w-10 rounded-xl',
+  md: 'h-12 w-12 rounded-[14px]',
+  lg: 'h-14 w-14 rounded-2xl',
+};
+
+const iconSizes: Record<'sm' | 'md' | 'lg', string> = {
+  sm: 'h-5 w-5',
+  md: 'h-6 w-6',
+  lg: 'h-7 w-7',
+};
+
+const brandStyles: Record<BrandIconId, { bg: string; glow: string }> = {
+  skyroom: {
+    bg: 'linear-gradient(145deg, #38bdf8 0%, #0284c7 52%, #075985 100%)',
+    glow: 'rgba(14, 165, 233, 0.42)',
+  },
+  linkedin: {
+    bg: 'linear-gradient(145deg, #3b82f6 0%, #0a66c2 55%, #004182 100%)',
+    glow: 'rgba(10, 102, 194, 0.42)',
+  },
+  github: {
+    bg: 'linear-gradient(145deg, #475569 0%, #1e293b 52%, #090d16 100%)',
+    glow: 'rgba(148, 163, 184, 0.28)',
+  },
+  telegram: {
+    bg: 'linear-gradient(145deg, #38bdf8 0%, #26a5e4 52%, #0284c7 100%)',
+    glow: 'rgba(38, 165, 228, 0.42)',
+  },
+  whatsapp: {
+    bg: 'linear-gradient(145deg, #4ade80 0%, #25d366 52%, #15803d 100%)',
+    glow: 'rgba(37, 211, 102, 0.42)',
+  },
+  eitaa: {
+    bg: 'linear-gradient(145deg, #fbbf24 0%, #f97316 54%, #c2410c 100%)',
+    glow: 'rgba(249, 115, 22, 0.42)',
+  },
+  bale: {
+    bg: 'linear-gradient(145deg, #34d399 0%, #00b894 52%, #047857 100%)',
+    glow: 'rgba(0, 184, 148, 0.42)',
+  },
+  rubika: {
+    bg: 'linear-gradient(145deg, #fb7185 0%, #e11d48 48%, #0284c7 100%)',
+    glow: 'rgba(225, 29, 72, 0.4)',
+  },
+};
+
+const style = brandStyles[brand];
+---
+
+<span
+  class:list={['brand-3d-badge relative inline-flex shrink-0 items-center justify-center', sizeClasses[size]]}
+  style={`background: ${style.bg}; --badge-glow: ${style.glow};`}
+  aria-hidden="true"
+>
+  <!-- Top 3D Glass Specular Rim -->
+  <span class="brand-3d-sheen pointer-events-none absolute inset-x-1 top-0.5 h-[42%] rounded-[10px]"></span>
+
+  <!-- Sculpted SVG Emblem -->
+  <span class="relative z-10 flex items-center justify-center text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.4)]">
+    {brand === 'skyroom' && (
+      <svg class={iconSizes[size]} viewBox="0 0 32 32" fill="none">
+        <path
+          d="M9.6 22.8h12.4c3.1 0 5.5-2.2 5.5-5.1 0-2.6-1.9-4.7-4.5-5-.5-3.4-3.4-5.9-7-5.9-3 0-5.6 1.8-6.6 4.5-2.8.3-4.9 2.6-4.9 5.5 0 3.3 2.2 6 5.1 6z"
+          fill="url(#skyCloudGrad)"
+        />
+        <path
+          d="M11.2 18.8c1.4-1.7 3.2-2.4 5.1-2.4 2 0 3.7.8 4.9 2.4"
+          stroke="#0284c7"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+        <circle cx="16.3" cy="12.7" r="1.5" fill="#0284c7" />
+        <defs>
+          <linearGradient id="skyCloudGrad" x1="5" y1="7" x2="27" y2="23" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="100%" stop-color="#e0f2fe" />
+          </linearGradient>
+        </defs>
+      </svg>
+    )}
+
+    {brand === 'linkedin' && (
+      <svg class={iconSizes[size]} viewBox="0 0 24 24" fill="currentColor">
+        <path d="M6.94 8.5a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44zM5.35 19h3.18V9.85H5.35V19zm5.02-9.15V19h3.17v-4.88c0-1.29.24-2.54 1.85-2.54 1.58 0 1.6 1.48 1.6 2.62V19h3.18v-5.36c0-2.63-.57-4.65-3.64-4.65-1.48 0-2.47.81-2.88 1.58h-.04V9.85h-3.24z" />
+      </svg>
+    )}
+
+    {brand === 'github' && (
+      <svg class={iconSizes[size]} viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+      </svg>
+    )}
+
+    {brand === 'telegram' && (
+      <svg class={iconSizes[size]} viewBox="0 0 24 24" fill="currentColor">
+        <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z" />
+      </svg>
+    )}
+
+    {brand === 'whatsapp' && (
+      <svg class={iconSizes[size]} viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.79 14.01c-.24.68-1.42 1.31-1.97 1.39-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.18-.31.39-.45.53-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.14 1.01 2.09 1.33 2.39 1.48.3.15.47.13.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z" />
+      </svg>
+    )}
+
+    {brand === 'eitaa' && (
+      <svg class={iconSizes[size]} viewBox="0 0 24 24" fill="none">
+        <path
+          d="M17.8 14.6c-1.2 2.7-3.8 4.4-6.9 4.4-4 0-6.9-3-6.9-7 0-4.2 3.1-7.2 7.5-7.2 3.8 0 6.5 2.4 6.5 5.8 0 1.7-.9 2.9-2.8 2.9h-6.9c.3 1.7 1.6 2.7 3.5 2.7 1.6 0 2.9-.7 3.8-1.9l2.2.3zm-3.1-3.7c.2-1.6-1-2.9-2.9-2.9-1.9 0-3.2 1.1-3.5 2.9h6.4z"
+          fill="#ffffff"
+        />
+        <circle cx="17.8" cy="6.2" r="2" fill="#fef3c7" />
+      </svg>
+    )}
+
+    {brand === 'bale' && (
+      <svg class={iconSizes[size]} viewBox="0 0 24 24" fill="none">
+        <path
+          d="M12 3.5c-4.7 0-8.5 3.6-8.5 8 0 1.8.6 3.5 1.7 4.9L4 20.5l4.4-1.2c1.1.5 2.3.7 3.6.7 4.7 0 8.5-3.6 8.5-8s-3.8-8.5-8.5-8.5z"
+          fill="#ffffff"
+        />
+        <path
+          d="M8.8 12.1l2.2 2.2 4.5-4.6"
+          stroke="#047857"
+          stroke-width="2.3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    )}
+
+    {brand === 'rubika' && (
+      <svg class={iconSizes[size]} viewBox="0 0 24 24" fill="none">
+        <path
+          d="M12 3.2L19.5 7.5v9L12 20.8 4.5 16.5v-9L12 3.2z"
+          fill="rgba(255,255,255,0.22)"
+          stroke="#ffffff"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M12 3.2l7.5 4.3-7.5 4.3-7.5-4.3L12 3.2z"
+          fill="#ffffff"
+          fill-opacity="0.92"
+        />
+        <path
+          d="M12 11.8v9M19.5 7.5L12 11.8 4.5 7.5"
+          stroke="#ffffff"
+          stroke-width="1.6"
+          stroke-linecap="round"
+        />
+      </svg>
+    )}
+  </span>
+</span>

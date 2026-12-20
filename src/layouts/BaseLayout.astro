@@ -197,6 +197,23 @@ const jsonLd = {
             }
           }
         };
+
+        // Subtle 2026 spatial 3D tilt for hero telemetry panel (desktop & non-reduced-motion)
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        if (!prefersReduced && canHover) {
+          document.querySelectorAll('[data-tilt-3d]').forEach((el) => {
+            el.addEventListener('mousemove', (e) => {
+              const rect = el.getBoundingClientRect();
+              const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -5;
+              const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 5;
+              el.style.transform = `perspective(1100px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+            });
+            el.addEventListener('mouseleave', () => {
+              el.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg)';
+            });
+          });
+        }
       })();
     </script>
   </body>
