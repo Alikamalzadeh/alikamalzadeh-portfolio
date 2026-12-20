@@ -19,8 +19,8 @@ export interface CaseStudyItem {
   title: string;
   context: string;
   challenge: string;
-  architecture: string;
-  impact: string[];
+  solutions: string[];
+  outcomes: string[];
   stack: string[];
 }
 
@@ -48,8 +48,8 @@ export interface ShowcaseLocaleContent {
     title: string;
     subtitle: string;
     challengeLabel: string;
-    architectureLabel: string;
-    impactLabel: string;
+    solutionLabel: string;
+    outcomesLabel: string;
     items: CaseStudyItem[];
   };
   techNotes: {
@@ -67,7 +67,7 @@ export const showcaseContent: Record<Locale, ShowcaseLocaleContent> = {
       eyebrow: 'VERIFIED TRAINING & CREDENTIALS',
       title: 'دوره‌های تخصصی و گواهینامه‌های تکمیل‌شده',
       subtitle:
-        'مجموعه دوره‌های تخصصی گذرانده‌شده در حوزه مجازی‌سازی، شبکه، امنیت، مانیتورینگ سازمانی و DevOps همراه با نمره آزمون و کاربرد عملی در محیط Production.',
+        'مجموعه دوره‌های تخصصی گذرانده‌شده در حوزه مجازی‌سازی دیتاسنتر، شبکه، امنیت، مانیتورینگ سازمانی و DevOps همراه با نمره آزمون و پیاده‌سازی در محیط Production.',
       completedLabel: 'تکمیل‌شده',
       scoreLabel: 'نمره آزمون',
       items: [
@@ -92,7 +92,7 @@ export const showcaseContent: Record<Locale, ShowcaseLocaleContent> = {
           score: '93.75 / 100',
           accent: 'emerald',
           summary:
-            'شناخت بردارهای حمله، ارزیابی آسیب‌پذیری‌ها، ایمن‌سازی سرویس‌ها و تحلیل رخدادهای امنیتی برای افزایش تاب‌آوری سرورها و شبکه.',
+            'شناخت بردارهای حمله، ارزیابی آسیب‌پذیری‌ها، سخت‌سازی سرورها و مخازن بکاپ و تحلیل رخدادهای امنیتی لبه شبکه.',
           topics: ['Ethical Hacking', 'Hardening', 'Vulnerability Assessment', 'Network Security'],
         },
         {
@@ -104,7 +104,7 @@ export const showcaseContent: Record<Locale, ShowcaseLocaleContent> = {
           score: '92.58 / 100',
           accent: 'cyan',
           summary:
-            'تسلط بر لایه‌های شبکه، آدرس‌دهی IP و Subnetting، مسیریابی و سوئیچینگ، VLAN، عیب‌یابی ساختاری و پایداری لینک‌های ارتباطی.',
+            'تسلط بر لایه‌های شبکه، آدرس‌دهی IP و Subnetting، مسیریابی و سوئیچینگ سازمانی، VLAN و عیب‌یابی ساختاری لینک‌های ارتباطی.',
           topics: ['TCP/IP', 'Routing & Switching', 'VLAN', 'Diagnostics'],
         },
         {
@@ -115,8 +115,8 @@ export const showcaseContent: Record<Locale, ShowcaseLocaleContent> = {
           status: 'تکمیل‌شده',
           accent: 'emerald',
           summary:
-            'پیاده‌سازی کامل Zabbix برای پایش سرورها، مجازی‌سازی، تجهیزات شبکه و سرویس‌ها؛ طراحی Template، Triggerهای دقیق، Escalation و داشبوردهای عملیاتی.',
-          topics: ['Zabbix 7', 'SNMP / IPMI', 'Triggers & Alerts', 'NOC Dashboards'],
+            'پیاده‌سازی کامل Zabbix برای پایش سرورها، مجازی‌سازی، تجهیزات شبکه و سرویس‌ها؛ طراحی Template، Triggerهای بدون نویز، Escalation و داشبوردهای عملیاتی.',
+          topics: ['Zabbix Enterprise', 'SNMP / IPMI / iLO', 'Triggers & Alerts', 'NOC Dashboards'],
         },
         {
           id: 'sananet-devops',
@@ -137,70 +137,76 @@ export const showcaseContent: Record<Locale, ShowcaseLocaleContent> = {
           status: 'تکمیل‌شده',
           accent: 'amber',
           summary:
-            'به‌کارگیری ابزارها و گردش‌کارهای هوش مصنوعی در خودکارسازی عملیات زیرساخت، تحلیل سریع‌تر لاگ‌ها و رخدادها، مستندسازی و افزایش سرعت عیب‌یابی.',
+            'به‌کارگیری گردش‌کارهای هوشمند (AIOps) در خودکارسازی عملیات زیرساخت، تحلیل سریع‌تر لاگ‌ها و رخدادها و تسریع عیب‌یابی سیستم‌های پیچیده.',
           topics: ['AI for DevOps', 'AIOps', 'Automation', 'Log Analysis'],
         },
       ],
     },
     caseStudies: {
-      eyebrow: 'ARCHITECTURE CASE STUDIES',
+      eyebrow: 'PRODUCTION ARCHITECTURES // CASE STUDIES',
       title: 'مطالعات موردی و معماری‌های عملیاتی',
       subtitle:
-        'خلاصه ساختاریافته از سناریوهای واقعی طراحی و نگهداشت زیرساخت، مانیتورینگ و عملیات IT (بدون افشای داده‌های محرمانه سازمانی).',
+        'معماری‌های واقعی پیاده‌سازی‌شده در محیط Production برای حذف گلوگاه‌های پایش، تضمین Zero-Downtime و خودکارسازی کامل زیرساخت.',
       challengeLabel: 'چالش عملیاتی',
-      architectureLabel: 'معماری و ابزارها',
-      impactLabel: 'دستاوردها',
+      solutionLabel: 'راه‌حل مهندسی‌شده',
+      outcomesLabel: 'دستاوردهای قابل اندازه‌گیری',
       items: [
         {
-          id: 'unified-observability',
-          code: 'CASE-01',
-          category: 'NOC & Observability',
-          title: 'پایش یکپارچه زیرساخت، لاگ و متریک با Zabbix، Prometheus، Grafana و ELK',
-          context: 'محیط Production پرترافیک • ۳ سال تجربه عملیاتی',
+          id: 'observability-kafka-elk',
+          code: 'ARCH-01',
+          category: 'Observability & Log Pipeline',
+          title: 'معماری پایپ‌لاین متمرکز تله‌متری و لاگ‌های سازمانی (Kafka + ELK + FortiGate + Dashboards-as-Code)',
+          context: 'Log Aggregation at Scale • Enterprise NOC',
           challenge:
-            'پراکندگی هشدارها در لایه‌های سخت‌افزار، سیستم‌عامل، مجازی‌سازی و سرویس باعث تأخیر در تشخیص ریشه‌ای (RCA) و خستگی هشدار (Alert Fatigue) در شیفت‌های NOC می‌شود.',
-          architecture:
-            'تلفیق پایش زیرساخت و سخت‌افزار در Zabbix، جمع‌آوری متریک‌های دقیق در Prometheus، تجمیع و جست‌وجوی لاگ‌ها در ELK Stack و یکپارچه‌سازی دید عملیاتی روی داشبوردهای Grafana.',
-          impact: [
-            'کاهش چشمگیر زمان کشف رخداد (MTTD) و تسریع تحلیل ریشه‌ای خطاها',
-            'ارائه گزارش‌های شفاف پایداری، ظرفیت‌سنجی و SLA برای تیم‌های فنی',
-            'پوشش هم‌زمان سرورهای HPE، کلاستر مجازی‌سازی، دیوایس‌های شبکه و سرویس‌ها',
+            'خستگی هشدار (Alert Fatigue)، از دست رفتن لاگ‌های حساس دیوایس‌های لبه شبکه (FortiGate و سوییچ‌ها) در زمان پیک ترافیک، و وابستگی به ساخت دستی داشبوردها.',
+          solutions: [
+            'استقرار معماری بافرینگ پایدار با Apache Kafka برای جلوگیری از گلوگاه ورودی لاگ‌ها به الاستیک‌سرچ.',
+            'پیاده‌سازی Syslog Collectorهای اختصاصی ایزوله جهت دریافت لاگ‌های تجهیزات شبکه و سرورهای HPE iLO.',
+            'پیاده‌سازی داشبوردهای سازمانی به عنوان کد (Dashboard as Code) با استفاده از Kibana Saved Objects API و رجیستری NDJSON تحت کنترل نسخه (Git).',
           ],
-          stack: ['Zabbix', 'Prometheus', 'Grafana', 'ELK Stack', 'NOC Runbooks'],
+          outcomes: [
+            'ردیابی آنی تهدیدات و تغییرات وضعیت شبکه در چند میلی‌ثانیه بدون ایجاد بار اضافی روی سرورها.',
+            'استانداردسازی دید عملیاتی NOC و حذف کامل خطای انسانی در بازتولید داشبوردها.',
+          ],
+          stack: ['Apache Kafka', 'ELK Stack', 'FortiGate', 'Syslog Collectors', 'Kibana API / NDJSON', 'Git'],
         },
         {
-          id: 'vsphere-vsan-hp',
-          code: 'CASE-02',
-          category: 'Virtualization & Hardware',
-          title: 'مدیریت کلاستر VMware vSphere (vCenter، ESXi، vSAN) روی سرورهای HPE ProLiant',
-          context: 'زیرساخت مجازی‌سازی و ذخیره‌سازی سازمانی',
+          id: 'vsphere-hpe-hardened-veeam',
+          code: 'ARCH-02',
+          category: 'Compute, Storage & Hardened DR',
+          title: 'مهندسی کلاسترهای VMware vSphere، سخت‌افزار HPE ProLiant و معماری پشتیبان‌گیری ایمن (Hardened Veeam)',
+          context: 'Zero-SPOF Virtualization & Immutable Backup',
           challenge:
-            'تضمین تداوم سرویس در زمان نگهداری سخت‌افزاری، بروزرسانی‌ها یا خطای دیسک/نود، نیازمند هماهنگی دقیق بین لایه سخت‌افزار HPE و کلاستر مجازی‌سازی است.',
-          architecture:
-            'مدیریت متمرکز میزبان‌های ESXi از طریق vCenter، راهبری ذخیره‌سازی توزیع‌شده vSAN، پایش سلامت سخت‌افزار سرورهای HP (iLO/RAID/Thermal) و اجرای رویه‌های پشتیبان‌گیری و DR.',
-          impact: [
-            'پایداری مداوم ماشین‌های مجازی حیاتی و تعادل بار پردازشی و ذخیره‌سازی',
-            'تشخیص پیشگیرانه خطاهای سخت‌افزاری سرورهای HP پیش از بروز قطعی سرویس',
-            'مستندسازی دقیق توپولوژی سرورها، کلاسترها و رویه‌های بازیابی بحران',
+            'نگهداری و ارتقای بدون قطعی کلاسترهای حساس سازمانی، پایش پیشگیرانه خرابی قطعات سخت‌افزاری سرورها، و مصون‌سازی مخازن پشتیبان‌گیری در برابر باج‌افزارها و قطعی‌های ناگهانی.',
+          solutions: [
+            'طراحی و راهبری زیرساخت مجازی‌سازی HA/DRS بر بستر سرورهای HPE ProLiant Gen9/Gen10 با پایش خودکار چیپست‌های iLO و آرایه‌های RAID.',
+            'سخت‌سازی (Hardening) زیرساخت پشتیبان‌گیری Veeam Backup & Replication و تدوین سناریوهای مهاجرت نسخه‌های ماژور بدون اختلال در RPO و RTO.',
+            'یکپارچه‌سازی فرآیندهای ریکاوری آزمایشی (Disaster Recovery Drill) جهت تضمین پایداری داده‌ها.',
           ],
-          stack: ['VMware vCenter', 'ESXi', 'vSAN', 'HPE ProLiant', 'iLO', 'Backup & DR'],
+          outcomes: [
+            'تطبیق ۹۹.۹۸٪ با شاخص‌های SLA سازمانی و حذف وقفه عملیاتی در تعمیرات سخت‌افزاری.',
+            'کاهش چشمگیر MTTR در حوادث بحرانی ذخیره‌سازی و ماشین‌های مجازی.',
+          ],
+          stack: ['VMware vSphere', 'vSAN / HA / DRS', 'HPE ProLiant Gen9/10', 'iLO & RAID', 'Hardened Veeam', 'DR Drills'],
         },
         {
-          id: 'enterprise-it-digitization',
-          code: 'CASE-03',
-          category: 'IT Ops & Modernization',
-          title: 'راهبری عملیات شبکه و استانداردسازی دیجیتال مستندات پروژه‌های کلان',
-          context: 'پروژه تقاطع‌های غیرهمسطح زاهدان + خدمات IT سازمانی',
+          id: 'iac-terraform-ansible',
+          code: 'ARCH-03',
+          category: 'Infrastructure Automation & IaC',
+          title: 'مدرن‌سازی مدیریت زیرساخت با رویکرد Infrastructure as Code (Terraform & Ansible)',
+          context: 'Immutable Infrastructure & Zero Configuration Drift',
           challenge:
-            'مدیریت حجم بالای سوابق فنی و اداری در کنار حفظ پایداری شبکه و پشتیبانی کاربران در پروژه‌های اجرایی نیازمند ساختار منظم و قابل ردیابی بود.',
-          architecture:
-            'پیاده‌سازی نظم‌بخشی و دیجیتال‌سازی اسناد، استانداردسازی رویه‌های پشتیبانی و ITSM، و بهره‌گیری از پیشینه مهندسی نرم‌افزار (PHP/Laravel، C#، MySQL) برای خودکارسازی گردش‌کارها.',
-          impact: [
-            'دسترسی سریع، طبقه‌بندی‌شده و استاندارد به اسناد و سوابق پروژه',
-            'ارتقای پایداری شبکه داخلی و کاهش توقف کاری تیم‌های اجرایی',
-            'ایجاد رویه‌های شفاف ثبت و پیگیری درخواست‌های پشتیبانی فنی',
+            'اتلاف زمان در ساخت دستی ماشین‌های مجازی، ناهماهنگی در پیکربندی سرورها (Configuration Drift) و زمان‌بر بودن عیب‌یابی تغییرات دستی.',
+          solutions: [
+            'استقرار پروویژن خودکار محیط‌های مجازی‌سازی vSphere از طریق Terraform و ارکستراسیون ورک‌فلوها توسط Terrakube.',
+            'مدیریت کانفیگ و استقرار یکپارچه تنظیمات امنیتی سیستم‌عامل‌ها با پلی‌بوک‌های استاندارد Ansible.',
+            'استفاده از اسکریپت‌های تحلیلی پیشرفته PowerShell 7 و PowerCLI جهت آدیت دوره‌ای منابع و گزارش‌گیری خودکار دیتاسنتر.',
           ],
-          stack: ['Networking', 'ITSM', 'Digitization', 'Documentation', 'Automation'],
+          outcomes: [
+            'کاهش زمان راه‌اندازی و تحویل سرویس‌ها از چند ساعت به چند دقیقه.',
+            'ردیابی دقیق و ثبت تمام تغییرات زیرساخت در مخازن کد (Git-tracked infrastructure).',
+          ],
+          stack: ['Terraform', 'Terrakube', 'Ansible', 'PowerCLI', 'PowerShell 7', 'vSphere API', 'Git'],
         },
       ],
     },
@@ -208,52 +214,52 @@ export const showcaseContent: Record<Locale, ShowcaseLocaleContent> = {
       eyebrow: 'ENGINEERING RUNBOOKS & NOTES',
       title: 'یادداشت‌های فنی و چک‌لیست‌های عملیاتی (Runbooks)',
       subtitle:
-        'چک‌لیست‌های کوتاه و کاربردی برگرفته از تجربه روزمره در NOC، مجازی‌سازی و استقرار مدرن.',
+        'چک‌لیست‌های مهندسی برگرفته از عملیات واقعی در پایپ‌لاین‌های لاگ، کلاسترهای vSphere/HPE و اتوماسیون زیرساخت.',
       expandHint: 'مشاهده چک‌لیست',
       items: [
         {
-          id: 'note-zabbix-alerts',
+          id: 'note-kafka-elk-alerts',
           code: 'RUNBOOK-01',
           readTime: '۳ دقیقه',
-          tag: 'Monitoring / Zabbix',
-          title: 'چگونه Alert Fatigue را در Zabbix و Grafana به حداقل برسانیم؟',
+          tag: 'Observability / Kafka + ELK',
+          title: 'طراحی پایپ‌لاین لاگ بدون ریزش (Zero-Drop) با Kafka، Syslog ایزوله و Dashboard-as-Code',
           summary:
-            'اصول تفکیک هشدارهای عملیاتی واقعی از نویزهای لحظه‌ای برای حفظ تمرکز تیم NOC.',
+            'چگونه در پیک ترافیک فایروال FortiGate و سرورهای HPE iLO از گلوگاه الاستیک‌سرچ و Alert Fatigue جلوگیری کنیم.',
           checklist: [
-            'استفاده از آستانه‌های ترکیبی و Hysteresis (شرط Recovery جداگانه) به‌جای Triggerهای تک‌لحظه‌ای.',
-            'تعریف وابستگی Triggerها (Trigger Dependencies) تا در زمان قطعی سوئیچ/میزبان، ده‌ها هشدار تکراری ارسال نشود.',
-            'دسته‌بندی سطح Severity (Warning برای ظرفیت‌سنجی، High/Disaster فقط برای اقدام فوری انسانی).',
-            'تلفیق متریک‌های Zabbix/Prometheus با لاگ‌های ELK در داشبورد Grafana برای عیب‌یابی زیر ۲ دقیقه.',
+            'قرار دادن Apache Kafka میان Syslog Collectorهای ایزوله و Logstash/Elasticsearch به‌عنوان بافر ضد-فشار (Backpressure Buffer).',
+            'نسخه‌بندی تمام داشبوردهای Kibana به‌صورت فایل‌های NDJSON در Git و استقرار خودکار از طریق Kibana Saved Objects API.',
+            'اعمال Hysteresis و وابستگی Triggerها در Zabbix و Alertmanager برای حذف طوفان هشدار هنگام قطعی لینک بالادستی.',
+            'همبستگی (Correlation) متریک‌های Prometheus/Zabbix با لاگ‌های پارس‌شده FortiGate جهت کاهش MTTD به زیر یک دقیقه.',
           ],
         },
         {
-          id: 'note-vsphere-health',
+          id: 'note-vsphere-veeam',
           code: 'RUNBOOK-02',
           readTime: '۴ دقیقه',
-          tag: 'VMware / HPE',
-          title: 'چک‌لیست سلامت کلاستر VMware vSphere، vSAN و سرورهای HPE',
+          tag: 'VMware / HPE / Veeam',
+          title: 'چک‌لیست پایداری کلاستر vSphere، سخت‌افزار HPE ProLiant و سخت‌سازی Veeam',
           summary:
-            'مواردی که پیش از هر Maintenance Window یا به‌صورت دوره‌ای در زیرساخت مجازی‌سازی بررسی می‌شوند.',
+            'اقدامات حیاتی برای حفظ SLA ۹۹.۹۸٪، پیشگیری از خرابی دیسک و ایمن‌سازی مخازن بکاپ ضد باج‌افزار.',
           checklist: [
-            'بررسی وضعیت سلامت سخت‌افزار HPE iLO (دیسک‌ها، آرایه RAID، منبع تغذیه افزونه و دمای پردازنده‌ها).',
-            'کنترل وضعیت Skyline/vSAN Health، فضای آزاد Datastoreها و عدم وجود Snapshotهای قدیمی و حجیم.',
-            'اطمینان از هم‌زمانی دقیق ساعت (NTP) روی تمام میزبان‌های ESXi، vCenter و سرورهای مانیتورینگ.',
-            'راستی‌آزمایی زمان‌بندی و سلامت فایل‌های Backup و تست دوره‌ای بازیابی (Restore Verification).',
+            'پایش خودکار چیپست HPE iLO RESTful API (وضعیت دیسک‌ها، کش کنترلر RAID، منبع تغذیه افزونه و دما).',
+            'تضمین فعال‌بودن مخازن تغییرناپذیر (Hardened Immutable Repository) در Veeam و اعتبارسنجی منظم RPO/RTO.',
+            'بررسی سلامت vSAN، فضای Datastoreها، هم‌زمانی NTP و حذف Snapshotهای قدیمی پیش از هر ارتقای ماژور.',
+            'اجرای دوره‌ای Disaster Recovery Drill و مستندسازی دقیق زمان واقعی بازیابی (Actual RTO).',
           ],
         },
         {
-          id: 'note-cicd-directadmin',
+          id: 'note-iac-terraform',
           code: 'RUNBOOK-03',
-          readTime: '۲ دقیقه',
-          tag: 'DevOps / CI/CD',
-          title: 'استقرار سریع سایت‌های استاتیک مدرن روی DirectAdmin با GitHub Actions',
+          readTime: '۳ دقیقه',
+          tag: 'IaC / Terraform + Ansible',
+          title: 'حذف Configuration Drift در دیتاسنتر با Terraform، Terrakube و PowerCLI 7',
           summary:
-            'چگونه بدون نیاز به Node.js روی هاست اشتراکی، یک پایپ‌لاین خودکار، سبک و امن بسازیم.',
+            'تبدیل استقرار دستی ماشین‌های مجازی به پایپ‌لاین تکرارپذیر، ممیزی‌پذیر و تحت کنترل Git.',
           checklist: [
-            'استفاده از Astro SSG برای تولید خروجی زیر ۱ مگابایت بدون دیتابیس و بدون ریسک امنیتی PHP.',
-            'ساخت اکانت FTP محدود به مسیر دامنه (Chroot) و نگهداری اطلاعات اتصال در GitHub Secrets با پروتکل FTPS.',
-            'تنظیم هدرهای کش در .htaccess (غیرفعال‌سازی کش LiteSpeed برای HTML و کش طولانی برای فایل‌های هش‌شده _astro).',
-            'مستثنی کردن مسیر .well-known در پایپ‌لاین برای حفظ تمدید خودکار گواهی SSL.',
+            'مدولارسازی تعریف ماشین‌های مجازی vSphere در Terraform و اجرای متمرکز Plan/Apply با Terrakube و Remote State ایمن.',
+            'اجرای خودکار پلی‌بوک‌های سخت‌سازی سیستم‌عامل، Agentهای مانیتورینگ و پالیسی‌های امنیتی توسط Ansible بلافاصله پس از پروویژن.',
+            'زمان‌بندی اسکریپت‌های PowerShell 7 و PowerCLI جهت آدیت منابع بلااستفاده، Orphaned VMDKها و گزارش ظرفیت کلاستر.',
+            'ممنوعیت تغییرات دستی در Production و ثبت تمامی تغییرات زیرساخت از طریق Pull Request در Git.',
           ],
         },
       ],
@@ -264,7 +270,7 @@ export const showcaseContent: Record<Locale, ShowcaseLocaleContent> = {
       eyebrow: 'VERIFIED TRAINING & CREDENTIALS',
       title: 'Completed Certifications & Technical Training',
       subtitle:
-        'Specialized hands-on courses completed across virtualization, networking, ethical hacking, enterprise monitoring, DevOps, and AI-assisted operations.',
+        'Specialized enterprise courses completed across datacenter virtualization, networking, ethical hacking, observability, DevOps, and AI-assisted operations.',
       completedLabel: 'Completed',
       scoreLabel: 'Exam Score',
       items: [
@@ -289,7 +295,7 @@ export const showcaseContent: Record<Locale, ShowcaseLocaleContent> = {
           score: '93.75 / 100',
           accent: 'emerald',
           summary:
-            'Attack surface assessment, vulnerability analysis, server & network hardening, and security-aware incident response.',
+            'Attack surface assessment, vulnerability analysis, server & backup repository hardening, and security-aware incident response.',
           topics: ['Ethical Hacking', 'Hardening', 'Vulnerability Assessment', 'Network Security'],
         },
         {
@@ -301,7 +307,7 @@ export const showcaseContent: Record<Locale, ShowcaseLocaleContent> = {
           score: '92.58 / 100',
           accent: 'cyan',
           summary:
-            'End-to-end networking fundamentals spanning TCP/IP, subnetting, routing & switching, VLAN segmentation, and systematic troubleshooting.',
+            'End-to-end networking fundamentals spanning TCP/IP, subnetting, enterprise routing & switching, VLAN segmentation, and structured diagnostics.',
           topics: ['TCP/IP', 'Routing & Switching', 'VLAN', 'Diagnostics'],
         },
         {
@@ -312,8 +318,8 @@ export const showcaseContent: Record<Locale, ShowcaseLocaleContent> = {
           status: 'Completed',
           accent: 'emerald',
           summary:
-            'Full-stack Zabbix deployment for servers, virtualization, network gear, and services—custom templates, precision triggers, escalations, and NOC dashboards.',
-          topics: ['Zabbix 7', 'SNMP / IPMI', 'Triggers & Alerts', 'NOC Dashboards'],
+            'Full-stack Zabbix deployment for servers, virtualization, network gear, and services—custom templates, low-noise triggers, escalations, and NOC dashboards.',
+          topics: ['Zabbix Enterprise', 'SNMP / IPMI / iLO', 'Triggers & Alerts', 'NOC Dashboards'],
         },
         {
           id: 'sananet-devops',
@@ -323,7 +329,7 @@ export const showcaseContent: Record<Locale, ShowcaseLocaleContent> = {
           status: 'Completed',
           accent: 'cyan',
           summary:
-            'Hands-on progression from Docker containerization to Kubernetes (K8s) orchestration, GitLab CI/CD pipelines, and ArgoCD GitOps workflows.',
+            'Hands-on progression from Docker containerization to Kubernetes (K8s) orchestration, GitLab CI/CD pipelines, and ArgoCD GitOps delivery.',
           topics: ['Docker', 'Kubernetes (K8s)', 'GitLab CI/CD', 'ArgoCD', 'GitOps'],
         },
         {
@@ -334,70 +340,76 @@ export const showcaseContent: Record<Locale, ShowcaseLocaleContent> = {
           status: 'Completed',
           accent: 'amber',
           summary:
-            'Applying AI workflows to infrastructure automation, faster incident & log triage, runbook generation, and operational efficiency.',
+            'Applying AIOps workflows to infrastructure automation, rapid incident & log triage, and accelerated troubleshooting across complex environments.',
           topics: ['AI for DevOps', 'AIOps', 'Automation', 'Log Analysis'],
         },
       ],
     },
     caseStudies: {
-      eyebrow: 'ARCHITECTURE CASE STUDIES',
-      title: 'Operational Architecture Case Studies',
+      eyebrow: 'PRODUCTION ARCHITECTURES // CASE STUDIES',
+      title: 'Production Architecture Case Studies',
       subtitle:
-        'Sanitized engineering highlights across production observability, VMware virtualization, HPE server operations, and enterprise IT standardization.',
+        'Proven enterprise engineering architectures designed to eliminate ingestion bottlenecks, guarantee zero-downtime resilience, and eliminate configuration drift.',
       challengeLabel: 'Operational Challenge',
-      architectureLabel: 'Architecture & Stack',
-      impactLabel: 'Key Outcomes',
+      solutionLabel: 'Engineered Solution',
+      outcomesLabel: 'Quantifiable Outcomes',
       items: [
         {
-          id: 'unified-observability',
-          code: 'CASE-01',
-          category: 'NOC & Observability',
-          title: 'Unified Full-Stack Observability with Zabbix, Prometheus, Grafana & ELK',
-          context: 'High-Traffic Production • 3 Years Hands-On',
+          id: 'observability-kafka-elk',
+          code: 'ARCH-01',
+          category: 'Observability & Log Pipeline',
+          title: 'Centralized Enterprise Telemetry & Log Pipeline (Kafka + ELK + FortiGate + Dashboards-as-Code)',
+          context: 'Log Aggregation at Scale • Enterprise NOC',
           challenge:
-            'Fragmented alerts across hardware, hypervisors, network devices, and application layers slow down root-cause analysis (RCA) and create alert fatigue in NOC shifts.',
-          architecture:
-            'Combined Zabbix for infrastructure/hardware telemetry, Prometheus for time-series metrics, ELK Stack for centralized log analysis, and Grafana for unified NOC visibility.',
-          impact: [
-            'Reduced Mean Time to Detect (MTTD) and accelerated cross-layer root-cause triage',
-            'Delivered clear SLA, capacity, and infrastructure stability reports for engineering teams',
-            'Unified coverage across HPE servers, VMware clusters, network gear, and core services',
+            'Alert fatigue, dropped security logs from edge devices (FortiGate firewalls & switches) during traffic peaks, and brittle manual dashboard maintenance.',
+          solutions: [
+            'Deployed resilient Apache Kafka buffering ahead of Elasticsearch to absorb ingestion spikes without backpressure drops.',
+            'Engineered isolated Syslog Collectors dedicated to network edge gear and HPE iLO hardware telemetry.',
+            'Implemented Dashboard-as-Code using the Kibana Saved Objects API and a Git-versioned NDJSON registry.',
           ],
-          stack: ['Zabbix', 'Prometheus', 'Grafana', 'ELK Stack', 'NOC Runbooks'],
+          outcomes: [
+            'Real-time millisecond visibility into network threats and state changes without adding overhead to production hosts.',
+            'Standardized NOC operational views and eliminated manual human error when reproducing dashboards.',
+          ],
+          stack: ['Apache Kafka', 'ELK Stack', 'FortiGate', 'Syslog Collectors', 'Kibana API / NDJSON', 'Git'],
         },
         {
-          id: 'vsphere-vsan-hp',
-          code: 'CASE-02',
-          category: 'Virtualization & Hardware',
-          title: 'VMware vSphere (vCenter, ESXi, vSAN) Cluster Ops on HPE ProLiant Hardware',
-          context: 'Enterprise Compute & Storage Virtualization',
+          id: 'vsphere-hpe-hardened-veeam',
+          code: 'ARCH-02',
+          category: 'Compute, Storage & Hardened DR',
+          title: 'VMware vSphere Clusters, HPE ProLiant Hardware & Hardened Veeam DR Architecture',
+          context: 'Zero-SPOF Virtualization & Immutable Backup',
           challenge:
-            'Keeping mission-critical workloads uninterrupted during maintenance windows, hardware faults, or storage contention requires tight hardware-to-cluster coordination.',
-          architecture:
-            'Centralized ESXi administration via vCenter, vSAN distributed storage stewardship, proactive HPE ProLiant hardware monitoring (iLO/RAID/thermal), and structured Backup & DR.',
-          impact: [
-            'Sustained high availability and balanced compute/storage resource pools',
-            'Detected HPE server hardware anomalies proactively before service impact',
-            'Maintained clean cluster documentation and repeatable disaster recovery routines',
+            'Maintaining and upgrading mission-critical clusters with zero downtime, catching hardware degradation proactively, and shielding backups from ransomware and outages.',
+          solutions: [
+            'Architected and operated vSphere HA/DRS clusters on HPE ProLiant Gen9/Gen10 servers with automated iLO chipset and RAID telemetry.',
+            'Hardened Veeam Backup & Replication with immutable repositories and planned zero-downtime major version upgrades preserving RPO/RTO.',
+            'Integrated recurring Disaster Recovery Drills to verify actual recoverability under realistic failure scenarios.',
           ],
-          stack: ['VMware vCenter', 'ESXi', 'vSAN', 'HPE ProLiant', 'iLO', 'Backup & DR'],
+          outcomes: [
+            'Sustained 99.98% enterprise SLA compliance with zero operational interruption during hardware maintenance.',
+            'Significantly reduced MTTR across critical storage and virtual machine incidents.',
+          ],
+          stack: ['VMware vSphere', 'vSAN / HA / DRS', 'HPE ProLiant Gen9/10', 'iLO & RAID', 'Hardened Veeam', 'DR Drills'],
         },
         {
-          id: 'enterprise-it-digitization',
-          code: 'CASE-03',
-          category: 'IT Ops & Modernization',
-          title: 'Network Operations & Digital Record Standardization for Large-Scale Projects',
-          context: 'Zahedan Intersections Project & Organizational IT',
+          id: 'iac-terraform-ansible',
+          code: 'ARCH-03',
+          category: 'Infrastructure Automation & IaC',
+          title: 'Infrastructure Modernization with Infrastructure as Code (Terraform & Ansible)',
+          context: 'Immutable Infrastructure & Zero Configuration Drift',
           challenge:
-            'Managing high-volume project documentation alongside uninterrupted network connectivity and day-to-day technical support required repeatable standards.',
-          architecture:
-            'Digitized and indexed operational records, established ITSM support procedures, and leveraged a software engineering foundation (C#, PHP/Laravel, MySQL) for workflow efficiency.',
-          impact: [
-            'Transformed scattered records into structured, fast-retrieval digital documentation',
-            'Improved local network reliability and reduced downtime for field & office teams',
-            'Established predictable IT service management and technical support workflows',
+            'Time-consuming manual VM provisioning, cross-server configuration drift, and slow root-cause tracing of ad-hoc manual changes.',
+          solutions: [
+            'Automated VMware vSphere provisioning using Terraform modules orchestrated through Terrakube workflows.',
+            'Standardized OS configuration management and baseline security hardening with modular Ansible playbooks.',
+            'Built PowerShell 7 & PowerCLI analytical scripts for automated datacenter resource auditing and capacity reporting.',
           ],
-          stack: ['Networking', 'ITSM', 'Digitization', 'Documentation', 'Automation'],
+          outcomes: [
+            'Compressed infrastructure provisioning and service delivery time from hours down to minutes.',
+            'Achieved full auditability with every infrastructure change tracked in Git repositories.',
+          ],
+          stack: ['Terraform', 'Terrakube', 'Ansible', 'PowerCLI', 'PowerShell 7', 'vSphere API', 'Git'],
         },
       ],
     },
@@ -405,52 +417,52 @@ export const showcaseContent: Record<Locale, ShowcaseLocaleContent> = {
       eyebrow: 'ENGINEERING RUNBOOKS & NOTES',
       title: 'Technical Notes & Operational Runbooks',
       subtitle:
-        'Concise field checklists distilled from daily NOC, virtualization, and DevOps delivery workflows.',
+        'Field-tested engineering checklists distilled from enterprise log pipelines, vSphere/HPE operations, and IaC automation.',
       expandHint: 'View checklist',
       items: [
         {
-          id: 'note-zabbix-alerts',
+          id: 'note-kafka-elk-alerts',
           code: 'RUNBOOK-01',
           readTime: '3 min',
-          tag: 'Monitoring / Zabbix',
-          title: 'Eliminating Alert Fatigue in Zabbix & Grafana NOC Pipelines',
+          tag: 'Observability / Kafka + ELK',
+          title: 'Zero-Drop Log Ingestion with Kafka, Isolated Syslog Collectors & Dashboard-as-Code',
           summary:
-            'Practical rules to separate actionable incidents from transient noise during 24/7 monitoring.',
+            'Preventing Elasticsearch bottlenecks and NOC alert fatigue during FortiGate & HPE iLO traffic spikes.',
           checklist: [
-            'Use multi-condition thresholds and hysteresis (distinct recovery expressions) instead of single-sample triggers.',
-            'Configure trigger dependencies so an upstream host or switch outage never floods the NOC with child alerts.',
-            'Enforce strict severity tiers: Warning for capacity trends, High/Disaster strictly for immediate human action.',
-            'Correlate Zabbix/Prometheus metrics with ELK logs inside Grafana to cut root-cause triage under 2 minutes.',
+            'Place Apache Kafka between isolated Syslog Collectors and Logstash/Elasticsearch as a durable backpressure buffer.',
+            'Version-control all Kibana dashboards as NDJSON artifacts in Git and promote them via the Kibana Saved Objects API.',
+            'Enforce trigger dependencies and hysteresis in Zabbix & Alertmanager to prevent alert storms during upstream outages.',
+            'Correlate Prometheus/Zabbix metrics with parsed FortiGate logs to drive MTTD below 60 seconds.',
           ],
         },
         {
-          id: 'note-vsphere-health',
+          id: 'note-vsphere-veeam',
           code: 'RUNBOOK-02',
           readTime: '4 min',
-          tag: 'VMware / HPE',
-          title: 'Production Health Checklist for VMware vSphere, vSAN & HPE Servers',
+          tag: 'VMware / HPE / Veeam',
+          title: 'Resilience Checklist for vSphere Clusters, HPE ProLiant & Hardened Veeam',
           summary:
-            'Pre-maintenance and routine checks to keep compute and storage clusters resilient.',
+            'Operational controls to sustain 99.98% SLA, detect hardware faults early, and enforce immutable backups.',
           checklist: [
-            'Audit HPE iLO hardware telemetry: physical drives, RAID controller battery/cache, dual PSUs, and thermals.',
-            'Verify vSAN health checks, datastore headroom, and clean up stale or oversized VM snapshots.',
-            'Confirm consistent NTP clock synchronization across ESXi hosts, vCenter, and observability servers.',
-            'Validate backup job completion and run periodic restore drills to guarantee real DR readiness.',
+            'Monitor HPE iLO RESTful API continuously for physical disk health, RAID controller cache, dual PSUs, and thermals.',
+            'Enforce Hardened Linux Immutable Repositories in Veeam and audit RPO/RTO compliance continuously.',
+            'Validate vSAN health, datastore headroom, NTP synchronization, and stale snapshot cleanup before major upgrades.',
+            'Execute scheduled Disaster Recovery Drills and record actual measured RTO against SLA commitments.',
           ],
         },
         {
-          id: 'note-cicd-directadmin',
+          id: 'note-iac-terraform',
           code: 'RUNBOOK-03',
-          readTime: '2 min',
-          tag: 'DevOps / CI/CD',
-          title: 'Zero-Overhead Static CI/CD on DirectAdmin with GitHub Actions & FTPS',
+          readTime: '3 min',
+          tag: 'IaC / Terraform + Ansible',
+          title: 'Eliminating Configuration Drift with Terraform, Terrakube & PowerCLI 7',
           summary:
-            'Delivering modern static sites on shared hosting without server-side Node.js or database overhead.',
+            'Turning manual VM builds into repeatable, auditable, Git-driven datacenter automation.',
           checklist: [
-            'Ship pure static assets with Astro SSG (<1 MB footprint, zero database, minimal attack surface).',
-            'Isolate deployments with a domain-chrooted FTP user and encrypted GitHub Secrets over FTPS.',
-            'Configure .htaccess to bypass LiteSpeed HTML caching while setting immutable long-term cache for hashed assets.',
-            'Exclude .well-known paths in CI/CD so Let’s Encrypt AutoSSL renewals remain untouched.',
+            'Codify vSphere VM templates as reusable Terraform modules orchestrated via Terrakube with locked remote state.',
+            'Trigger Ansible playbooks post-provisioning to apply OS hardening baselines and monitoring agents automatically.',
+            'Schedule PowerShell 7 & PowerCLI audit scripts to flag orphaned VMDKs, zombie snapshots, and capacity headroom.',
+            'Eliminate ad-hoc production console edits by routing every infrastructure mutation through Git Pull Requests.',
           ],
         },
       ],

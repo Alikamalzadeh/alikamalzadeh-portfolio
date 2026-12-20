@@ -1,35 +1,44 @@
-# Ali Kamalzadeh — Infrastructure, Virtualization & NOC Engineer
+# Ali Kamalzadeh — Senior Infrastructure, Virtualization & Enterprise Observability Engineer
 
-> Official bilingual (Persian & English) portfolio of Ali Kamalzadeh (علی کمال‌زاده), Infrastructure & Virtualization Engineer, Monitoring Specialist, and NOC & Systems Administrator with 10+ years of experience in IT & technology.
+> Official bilingual (Persian & English) portfolio of Ali Kamalzadeh (علی کمال‌زاده) — Enterprise Infrastructure & Observability Engineer architecting Zero-SPOF VMware/HPE environments, Kafka-buffered ELK log pipelines, Hardened Veeam DR, and Terraform/Ansible IaC.
 
 - Website (Persian RTL): https://alikamalzadeh.ir/fa/
 - Website (English LTR): https://alikamalzadeh.ir/en/
 - Sitemap: https://alikamalzadeh.ir/sitemap-index.xml
 
+## Core Value Pillars
+- **Resilience & HA:** Zero Single Point of Failure (SPOF) Architecture (99.98% Enterprise SLA Compliance)
+- **Log & Event Scale:** Centralized Ingestion Pipelines (Kafka-Buffered, Multi-Node, Isolated Syslog Collectors)
+- **Infrastructure Automation:** Infrastructure as Code (Terraform, Terrakube, Ansible, PowerCLI, PowerShell 7)
+
 ## Current Full-Time Role
-- **Virtualization & Monitoring (NOC) Specialist | Infrastructure Engineer** at **Mahbang Fanavari-haye Pars (Skyroom)** (https://www.skyroom.online) — Oct 2023 – Present (3 Years Hands-On)
-  - Full-stack production observability using **Zabbix**, **Prometheus**, **Grafana**, and **ELK Stack** (Elasticsearch, Logstash, Kibana).
-  - Enterprise virtualization and storage cluster operations: **VMware vCenter**, **ESXi**, **vSAN**, and **HP / HPE ProLiant** servers (iLO, RAID, hardware health).
-  - 24/7 NOC workflows, alert triage, incident handling, root-cause analysis, and SLA/uptime reporting.
+- **Senior Infrastructure, Virtualization & Observability (NOC) Engineer** at **Mahbang Fanavari-haye Pars (Skyroom)** (https://www.skyroom.online) — Oct 2023 – Present (3 Years Production)
+  - Engineered **Apache Kafka → ELK Stack** log pipelines with isolated Syslog Collectors for **FortiGate NGFW** & **HPE iLO**, and **Dashboard-as-Code** via Kibana Saved Objects API & Git-versioned NDJSON.
+  - Operated **VMware vSphere (vCenter, ESXi, vSAN)** HA/DRS clusters on **HPE ProLiant Gen9/Gen10** hardware with proactive iLO/RAID monitoring and **Hardened Veeam Backup & Replication** zero-downtime major upgrades & DR drills.
+  - Automated VM provisioning, security hardening, and datacenter auditing via **Terraform, Terrakube, Ansible, PowerShell 7 & PowerCLI**.
 
-## Additional Experience
-- **IT & Network Officer | Zahedan Grade-Separated Intersections Project** — Nasr Institute, Mashhad (Oct 2021 – Present): Managed IT/network operations and digitized/standardized project documentation.
-- **IT & Network Specialist** — Neyshabur County Bar Association (Nov 2015 – Present): Managed IT infrastructure, network operations, ITSM, and technical support.
+## Production Architecture Case Studies
+1. **Observability & Log Pipeline Architecture:** Kafka + ELK + FortiGate + Isolated Syslog Collectors + Kibana Dashboards-as-Code (NDJSON in Git).
+2. **Enterprise Compute, Storage & DR:** VMware vSphere HA/DRS + HPE ProLiant Gen9/Gen10 iLO/RAID + Hardened Veeam Immutable Repositories & DR Drills (99.98% SLA).
+3. **Infrastructure Automation & IaC:** Terraform + Terrakube on vSphere + Ansible Hardening Playbooks + PowerShell 7 / PowerCLI Datacenter Auditing.
 
-## Completed Certifications & Technical Training
-- **VMware VCP-DCV Virtualization** — Completed (Score: 84.7 / 100)
-- **Certified Ethical Hacker (CEH)** — Completed (Score: 93.75 / 100)
-- **CompTIA Network+ Comprehensive** — Completed (Score: 92.58 / 100)
-- **Complete Enterprise Zabbix Monitoring** — Completed
-- **Practical DevOps | Docker, Kubernetes (K8s), GitLab CI/CD & ArgoCD (GitOps)** — SanaNetCo (Completed)
-- **AI For DevOps Engineer (AIOps)** — SanaNetCo (Completed)
+## Granular Technical Stack
+- **Observability & Telemetry:** Zabbix Enterprise, Prometheus, Grafana, ELK Stack, Apache Kafka, Dashboard-as-Code (Kibana API / NDJSON), iLO Telemetry, Alertmanager, MTTR/MTTD Reduction.
+- **Virtualization & Compute:** VMware vSphere (vCenter, ESXi), vSAN, HPE ProLiant Gen9/Gen10, iLO RESTful API, Cluster HA/DRS.
+- **Automation & IaC:** Terraform, Terrakube, Ansible, PowerCLI, PowerShell 7, Bash, Docker, Kubernetes (K8s), GitLab CI/CD, ArgoCD (GitOps), AI for DevOps.
+- **Storage, Backup & DR:** Veeam Backup & Replication, Hardened Immutable Repositories, Enterprise Storage Management, RPO/RTO Optimization, DR Drills.
+- **Networking & Security:** FortiGate Next-Gen Firewalls, Enterprise Switching/Routing, Isolated Syslog Parsing, CEH Hardening Standards, CompTIA Network+.
 
-## Education
-- **B.Sc. in Computer Engineering – Software** — Esfarayen University of Technology (Jan 2018 – Jun 2021)
-- Academic Projects: University Smart-Management System (PHP, Laravel, MySQL, CSS), Hospital Automation System (C#, MySQL, CSS).
+## Completed Credentials
+- VMware VCP-DCV Virtualization (84.7 / 100)
+- Certified Ethical Hacker (CEH) (93.75 / 100)
+- CompTIA Network+ Comprehensive (92.58 / 100)
+- Complete Enterprise Zabbix Monitoring
+- Practical DevOps | Docker, Kubernetes, CI/CD & GitOps (SanaNetCo)
+- AI For DevOps Engineer (SanaNetCo)
 
-## Collaboration & Contact
-- Collaboration Models: Remote Collaboration, Infrastructure & NOC Advisory, Project-Based Engagements.
+## Contact & Remote Collaboration
+- Models: Remote Collaboration, Enterprise Infrastructure & Observability Advisory, Project-Based Engagements.
 - Primary Email: alikamalzadeh.ir@gmail.com
 - Secondary Email: alikamalzadeh.sky@gmail.com
 - Phone / WhatsApp / Eitaa / Bale / Rubika: +98 915 627 7919

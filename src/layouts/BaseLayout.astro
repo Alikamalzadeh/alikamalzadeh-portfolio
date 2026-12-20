@@ -26,8 +26,8 @@ const enUrl = `${siteConfig.domain}/en/`;
 const ogImageUrl = `${siteConfig.domain}${siteConfig.ogImage}`;
 const seoKeywords =
   locale === 'fa'
-    ? 'علی کمال‌زاده, مهندس زیرساخت, مهندس مجازی‌سازی, متخصص مانیتورینگ, NOC, Zabbix, Prometheus, Grafana, ELK Stack, VMware vSphere, vCenter, ESXi, vSAN, HPE ProLiant, DevOps, Docker, Kubernetes, اسکای‌روم, مهبانگ فناوری‌های پارس, VCP-DCV, CEH, Network+'
-    : 'Ali Kamalzadeh, Infrastructure Engineer, Virtualization Engineer, Monitoring Specialist, NOC Engineer, Zabbix, Prometheus, Grafana, ELK Stack, VMware vSphere, vCenter, ESXi, vSAN, HPE ProLiant, DevOps, Docker, Kubernetes, GitOps, Skyroom, VCP-DCV, CEH, CompTIA Network+';
+    ? 'علی کمال‌زاده, مهندس ارشد زیرساخت, مهندس مجازی‌سازی, مشاهده‌پذیری سازمانی, Enterprise Observability, Apache Kafka, ELK Stack, Kibana Dashboard-as-Code, FortiGate, Zabbix Enterprise, Prometheus, Grafana, VMware vSphere, vCenter, ESXi, vSAN, HPE ProLiant Gen9 Gen10, iLO, Hardened Veeam, Immutable Backup, Terraform, Terrakube, Ansible, PowerCLI, PowerShell 7, اسکای‌روم, مهبانگ فناوری‌های پارس, VCP-DCV, CEH, Network+'
+    : 'Ali Kamalzadeh, Senior Infrastructure Engineer, Enterprise Observability, Virtualization Architect, Apache Kafka, ELK Stack, Dashboard-as-Code, Kibana NDJSON, FortiGate NGFW, Zabbix Enterprise, Prometheus, Grafana, VMware vSphere, vCenter, ESXi, vSAN, HPE ProLiant Gen9 Gen10, iLO Telemetry, Hardened Veeam, Immutable Repositories, Terraform, Terrakube, Ansible, PowerCLI, PowerShell 7, Zero-SPOF, MTTR Reduction, Skyroom, VCP-DCV, CEH';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -36,8 +36,8 @@ const jsonLd = {
       '@type': 'WebSite',
       '@id': `${siteConfig.domain}/#website`,
       url: siteConfig.domain,
-      name: 'Ali Kamalzadeh — Infrastructure, Virtualization & NOC',
-      alternateName: 'علی کمال‌زاده — مهندس زیرساخت، مجازی‌سازی و NOC',
+      name: 'Ali Kamalzadeh — Senior Infrastructure, Virtualization & Enterprise Observability',
+      alternateName: 'علی کمال‌زاده — مهندس ارشد زیرساخت، مجازی‌سازی و مشاهده‌پذیری سازمانی',
       inLanguage: ['fa-IR', 'en-US'],
       publisher: { '@id': `${siteConfig.domain}/#person` },
     },
@@ -70,28 +70,28 @@ const jsonLd = {
       },
       workLocation: {
         '@type': 'VirtualLocation',
-        name: 'Remote & Infrastructure Advisory',
+        name: 'Remote & Enterprise Infrastructure Advisory',
       },
       knowsLanguage: ['fa', 'en'],
       knowsAbout: [
-        'Network Operations Center (NOC)',
-        'Zabbix',
-        'Prometheus',
+        'Enterprise Observability',
+        'Apache Kafka',
+        'ELK Stack (Elasticsearch, Logstash, Kibana)',
+        'Dashboard-as-Code (Kibana Saved Objects API / NDJSON)',
+        'Zabbix Enterprise',
+        'Prometheus & Alertmanager',
         'Grafana',
-        'ELK Stack',
-        'VMware vSphere',
-        'VMware vCenter',
-        'VMware ESXi',
-        'VMware vSAN',
-        'HPE ProLiant Servers',
-        'Storage Virtualization',
-        'Networking',
-        'Docker',
-        'Kubernetes',
-        'GitLab CI/CD',
-        'ArgoCD',
-        'GitOps',
-        'Network Security (CEH)',
+        'VMware vSphere (vCenter, ESXi, vSAN, HA/DRS)',
+        'HPE ProLiant Gen9/Gen10 & iLO RESTful API',
+        'Hardened Veeam Backup & Replication',
+        'Immutable Repositories & Disaster Recovery Drills',
+        'Terraform & Terrakube',
+        'Ansible',
+        'PowerCLI & PowerShell 7',
+        'FortiGate Next-Gen Firewalls & Isolated Syslog Collectors',
+        'Docker & Kubernetes (K8s)',
+        'GitLab CI/CD & ArgoCD (GitOps)',
+        'Zero-SPOF Architecture & MTTR/MTTD Reduction',
       ],
       hasCredential: showcase.certifications.items.map((cert) => ({
         '@type': 'EducationalOccupationalCredential',

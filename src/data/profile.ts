@@ -8,6 +8,13 @@ export type SpecializationIcon =
   | 'sysadmin'
   | 'devops';
 
+export type SkillCategory =
+  | 'observability'
+  | 'virtualization'
+  | 'automation'
+  | 'storage'
+  | 'networking';
+
 export interface SocialLinkConfig {
   id: 'linkedin' | 'github' | 'telegram' | 'whatsapp';
   label: Record<Locale, string>;
@@ -59,7 +66,7 @@ export interface AcademicProject {
 
 export interface SkillTag {
   name: string;
-  category: 'infra' | 'operations' | 'dev';
+  category: SkillCategory;
 }
 
 export interface TelemetryNode {
@@ -72,6 +79,11 @@ export interface TelemetryNode {
   load: string;
   metrics: { label: string; value: string; percent: number }[];
   sparkline: number[];
+}
+
+export interface ValueBadge {
+  label: string;
+  value: string;
 }
 
 export interface LocaleContent {
@@ -104,6 +116,7 @@ export interface LocaleContent {
     secondaryCta: string;
     printCta: string;
     quickStats: { value: string; label: string }[];
+    valueBadges: ValueBadge[];
     nocPanel: {
       title: string;
       environment: string;
@@ -126,7 +139,7 @@ export interface LocaleContent {
     eyebrow: string;
     title: string;
     subtitle: string;
-    filters: { id: 'all' | 'infra' | 'operations' | 'dev'; label: string }[];
+    filters: { id: 'all' | SkillCategory; label: string }[];
   };
   slaTool: {
     eyebrow: string;
@@ -201,7 +214,6 @@ export interface LocaleContent {
 
 /**
  * Shared site configuration & contact details.
- * Update GitHub and Telegram placeholders here whenever ready.
  */
 export const siteConfig = {
   domain: 'https://alikamalzadeh.ir',
@@ -268,45 +280,67 @@ export const siteConfig = {
   ] satisfies IranianMessengerConfig[],
 };
 
+/**
+ * Granular 5-domain Enterprise Technical Inventory
+ */
 export const skillTags: SkillTag[] = [
-  { name: 'Zabbix (Enterprise Monitoring)', category: 'operations' },
-  { name: 'Prometheus', category: 'operations' },
-  { name: 'Grafana', category: 'operations' },
-  { name: 'ELK Stack (Elasticsearch / Logstash / Kibana)', category: 'operations' },
-  { name: 'Network Operations Center (NOC)', category: 'operations' },
-  { name: 'VMware vCenter & ESXi', category: 'infra' },
-  { name: 'VMware vSAN', category: 'infra' },
-  { name: 'Virtualization (VCP-DCV)', category: 'infra' },
-  { name: 'Storage Virtualization', category: 'infra' },
-  { name: 'HPE ProLiant Servers & iLO', category: 'infra' },
-  { name: 'Infrastructure', category: 'infra' },
-  { name: 'Networking (CompTIA Network+)', category: 'infra' },
-  { name: 'Docker', category: 'infra' },
-  { name: 'Kubernetes (K8s)', category: 'infra' },
-  { name: 'GitLab CI/CD & ArgoCD (GitOps)', category: 'operations' },
-  { name: 'CEH / Network Security', category: 'operations' },
-  { name: 'AI for DevOps (AIOps)', category: 'operations' },
-  { name: 'IT Management', category: 'operations' },
-  { name: 'IT Service Management', category: 'operations' },
-  { name: 'Help Desk Support', category: 'operations' },
-  { name: 'Technical Support', category: 'operations' },
-  { name: 'C#', category: 'dev' },
-  { name: 'PHP', category: 'dev' },
-  { name: 'Laravel', category: 'dev' },
-  { name: 'MySQL', category: 'dev' },
-  { name: 'CSS', category: 'dev' },
+  // Observability & Telemetry
+  { name: 'Zabbix Enterprise', category: 'observability' },
+  { name: 'Prometheus', category: 'observability' },
+  { name: 'Grafana', category: 'observability' },
+  { name: 'ELK Stack (Elasticsearch / Logstash / Kibana)', category: 'observability' },
+  { name: 'Apache Kafka (Log Buffering)', category: 'observability' },
+  { name: 'Dashboard-as-Code (Kibana API / NDJSON)', category: 'observability' },
+  { name: 'iLO Telemetry', category: 'observability' },
+  { name: 'Alertmanager', category: 'observability' },
+  { name: 'Log Aggregation at Scale', category: 'observability' },
+  { name: 'MTTR / MTTD Reduction', category: 'observability' },
+
+  // Virtualization & Compute
+  { name: 'VMware vSphere (vCenter / ESXi)', category: 'virtualization' },
+  { name: 'VMware vSAN', category: 'virtualization' },
+  { name: 'HPE ProLiant Gen9 / Gen10', category: 'virtualization' },
+  { name: 'HPE iLO RESTful API', category: 'virtualization' },
+  { name: 'Cluster HA / DRS', category: 'virtualization' },
+  { name: 'VMware VCP-DCV', category: 'virtualization' },
+
+  // Automation & IaC
+  { name: 'Terraform (vSphere Provider)', category: 'automation' },
+  { name: 'Terrakube Orchestration', category: 'automation' },
+  { name: 'Ansible Playbooks', category: 'automation' },
+  { name: 'PowerCLI', category: 'automation' },
+  { name: 'PowerShell 7', category: 'automation' },
+  { name: 'Bash Scripting', category: 'automation' },
+  { name: 'Docker & Kubernetes (K8s)', category: 'automation' },
+  { name: 'Git / GitLab CI/CD / ArgoCD (GitOps)', category: 'automation' },
+  { name: 'Immutable Infrastructure', category: 'automation' },
+  { name: 'AI for DevOps (AIOps)', category: 'automation' },
+
+  // Storage, Backup & DR
+  { name: 'Veeam Backup & Replication', category: 'storage' },
+  { name: 'Hardened Immutable Repositories', category: 'storage' },
+  { name: 'Enterprise Storage Management', category: 'storage' },
+  { name: 'RPO / RTO Optimization', category: 'storage' },
+  { name: 'Disaster Recovery Drills', category: 'storage' },
+
+  // Networking & Security
+  { name: 'FortiGate Next-Gen Firewalls', category: 'networking' },
+  { name: 'Enterprise Switching & Routing', category: 'networking' },
+  { name: 'Isolated Syslog Collectors & Parsing', category: 'networking' },
+  { name: 'Hardening Standards (CEH)', category: 'networking' },
+  { name: 'CompTIA Network+', category: 'networking' },
 ];
 
 export const profileContent: Record<Locale, LocaleContent> = {
   fa: {
     meta: {
-      title: 'علی کمال‌زاده | مهندس زیرساخت، مجازی‌سازی و متخصص مانیتورینگ (NOC)',
+      title: 'علی کمال‌زاده | مهندس ارشد زیرساخت، مجازی‌سازی و مشاهده‌پذیری سازمانی',
       description:
-        'پورتفولیو رسمی علی کمال‌زاده — مهندس زیرساخت و مجازی‌سازی، متخصص مانیتورینگ، مرکز عملیات شبکه (NOC) و مدیریت سیستم؛ آماده همکاری ریموت و مشاوره تخصصی زیرساخت.',
+        'پورتفولیو رسمی علی کمال‌زاده — مهندس ارشد زیرساخت، مجازی‌سازی و مشاهده‌پذیری سازمانی (Kafka، ELK، Prometheus، Zabbix، VMware vSphere، HPE ProLiant، Hardened Veeam، Terraform و Ansible).',
       ogLocale: 'fa_IR',
     },
     nav: {
-      brandRole: 'INFRASTRUCTURE & NOC',
+      brandRole: 'INFRASTRUCTURE & OBSERVABILITY',
       links: [
         { href: '#specializations', label: 'تخصص‌ها' },
         { href: '#case-studies', label: 'معماری‌ها' },
@@ -321,187 +355,206 @@ export const profileContent: Record<Locale, LocaleContent> = {
       menuLabel: 'باز کردن منو',
     },
     hero: {
-      eyebrow: 'NOC // TELEMETRY & INFRASTRUCTURE // 2027',
+      eyebrow: 'ENTERPRISE INFRASTRUCTURE // OBSERVABILITY & IAC // 2027',
       name: 'علی کمال‌زاده',
-      headline: 'مهندس زیرساخت و مجازی‌سازی | متخصص مانیتورینگ | NOC و سیس‌ادمین',
-      bio: 'طراحی، پایش و نگهداشت زیرساخت‌های پایدار، کلاسترهای مجازی‌سازی، سامانه‌های ذخیره‌سازی و جریان‌های مرکز عملیات شبکه (NOC) با تمرکز بر دسترس‌پذیری بالا، پاسخ سریع به رخدادها و مستندسازی دقیق.',
+      headline:
+        'مهندس ارشد زیرساخت، مجازی‌سازی و مشاهده‌پذیری سازمانی (Enterprise Observability & Virtualization)',
+      bio: 'طراحی و راهبری زیرساخت‌های پایدار سازمانی، خطوط پایش و تله‌متری با مقیاس بالا (Kafka / ELK / Prometheus)، و مدیریت مکانیزه کلاسترهای vSphere / HPE بر مبنای IaC و استانداردهای سخت‌گیرانه SLA و تداوم کسب‌وکار.',
       collaborationLabel: 'مدل همکاری',
-      collaborationMode: 'همکاری ریموت، مشاوره تخصصی زیرساخت و پروژه‌ای',
-      availability: 'آماده همکاری و مشاوره در پروژه‌های زیرساخت و NOC',
+      collaborationMode: 'همکاری ریموت، مشاوره معماری زیرساخت و پروژه‌ای',
+      availability: 'آماده همکاری در پروژه‌های سازمانی زیرساخت، مشاهده‌پذیری و IaC',
       currentCompanyLabel: 'فعالیت فعلی (تمام‌وقت)',
       currentCompanyName: 'شرکت مهبانگ فناوری‌های پارس (اسکای‌روم)',
-      currentCompanyRole: 'مجازی‌سازی و مانیتورینگ (NOC)',
+      currentCompanyRole: 'مجازی‌سازی، مشاهده‌پذیری و NOC سازمانی',
       primaryCta: 'ارتباط سریع',
-      secondaryCta: 'مشاهده تخصص‌ها',
+      secondaryCta: 'مشاهده معماری‌ها',
       printCta: 'نسخه چاپی / PDF',
       quickStats: [
         { value: '+10', label: 'سال تجربه فناوری اطلاعات و تکنولوژی' },
-        { value: '24/7', label: 'رویکرد پایش و واکنش NOC' },
-        { value: '99.9%', label: 'تمرکز بر دسترس‌پذیری و SLA' },
+        { value: '99.98%', label: 'تطبیق با شاخص‌های SLA سازمانی' },
+        { value: '0-SPOF', label: 'معماری پایدار و بدون نقطه شکست واحد' },
+      ],
+      valueBadges: [
+        {
+          label: 'پایداری و تاب‌آوری',
+          value: 'Zero Single Point of Failure (SPOF) Architecture',
+        },
+        {
+          label: 'مقیاس پایش لاگ و رخداد',
+          value: 'Centralized Ingestion Pipelines (Kafka-Buffered, Multi-Node)',
+        },
+        {
+          label: 'خودکارسازی زیرساخت',
+          value: 'Infrastructure as Code (Terraform, Ansible, PowerCLI)',
+        },
       ],
       nocPanel: {
-        title: 'کنسول تله‌متری زیرساخت',
-        environment: 'PROD // REMOTE-NOC',
+        title: 'کنسول تله‌متری و معماری سازمانی',
+        environment: 'PROD // ENTERPRISE-NOC',
         liveLabel: 'عملیاتی',
         uptimeLabel: 'پایداری',
-        latencyLabel: 'تأخیر',
-        loadLabel: 'بار پردازشی',
+        latencyLabel: 'تأخیر پایپ‌لاین',
+        loadLabel: 'بار کلاستر',
         nodes: [
           {
-            id: 'noc',
-            name: 'NOC-MON-01',
-            role: 'پایش، هشداردهی و داشبوردها',
-            status: 'HEALTHY',
+            id: 'obs',
+            name: 'OBS-KAFKA-ELK',
+            role: 'پایپ‌لاین لاگ Kafka، ELK و FortiGate',
+            status: 'ZERO-DROP',
             uptime: '99.98%',
-            latency: '1.4ms',
-            load: '28%',
+            latency: '1.2ms',
+            load: '31%',
             metrics: [
-              { label: 'Alert Pipeline', value: 'Active', percent: 96 },
-              { label: 'SLA Compliance', value: '99.98%', percent: 99 },
-              { label: 'Incident MTTR', value: 'Low', percent: 88 },
+              { label: 'Kafka Ingestion Buffer', value: '0 Drops', percent: 99 },
+              { label: 'FortiGate & iLO Syslog', value: 'Isolated', percent: 96 },
+              { label: 'Kibana Dashboards-as-Code', value: 'Git-Synced', percent: 100 },
             ],
-            sparkline: [32, 36, 34, 42, 40, 38, 44, 41, 46, 43, 45, 42],
+            sparkline: [32, 36, 35, 41, 39, 43, 45, 42, 47, 44, 46, 45],
           },
           {
             id: 'virt',
-            name: 'VSPHERE-CL-02',
-            role: 'کلاستر مجازی‌سازی و ذخیره‌سازی',
-            status: 'OPTIMAL',
-            uptime: '99.95%',
-            latency: '0.8ms',
-            load: '41%',
+            name: 'VSPHERE-HPE-HA',
+            role: 'کلاستر vSphere / vSAN و Hardened Veeam',
+            status: 'ZERO-SPOF',
+            uptime: '99.98%',
+            latency: '0.7ms',
+            load: '42%',
             metrics: [
-              { label: 'Compute Pool', value: 'Balanced', percent: 74 },
-              { label: 'Storage I/O', value: 'Healthy', percent: 86 },
-              { label: 'Backup & DR', value: 'Verified', percent: 100 },
+              { label: 'vSphere HA / DRS & vSAN', value: 'Balanced', percent: 88 },
+              { label: 'HPE Gen9/10 iLO & RAID', value: 'Healthy', percent: 98 },
+              { label: 'Hardened Veeam Immutable', value: 'DR Verified', percent: 100 },
             ],
-            sparkline: [48, 52, 50, 56, 54, 58, 55, 61, 59, 62, 58, 60],
+            sparkline: [46, 50, 49, 54, 53, 56, 54, 58, 57, 60, 58, 59],
           },
           {
-            id: 'net',
-            name: 'CORE-NET-03',
-            role: 'عملیات شبکه و پایداری لینک‌ها',
-            status: 'STABLE',
-            uptime: '99.99%',
-            latency: '2.1ms',
-            load: '22%',
+            id: 'iac',
+            name: 'IAC-TERRAFORM',
+            role: 'اتوماسیون Terraform، Terrakube و Ansible',
+            status: 'CONVERGED',
+            uptime: '100.0%',
+            latency: '0.4ms',
+            load: '19%',
             metrics: [
-              { label: 'Core Links', value: 'Up', percent: 100 },
-              { label: 'Packet Loss', value: '0.00%', percent: 99 },
-              { label: 'Throughput', value: 'Nominal', percent: 79 },
+              { label: 'Terraform + Terrakube', value: '0 Drift', percent: 100 },
+              { label: 'Ansible Hardening Roles', value: 'Enforced', percent: 97 },
+              { label: 'PowerCLI 7 Audit Jobs', value: 'Automated', percent: 95 },
             ],
-            sparkline: [22, 24, 28, 25, 31, 29, 27, 33, 30, 28, 32, 29],
+            sparkline: [20, 22, 25, 24, 28, 27, 26, 30, 29, 27, 31, 28],
           },
         ],
-        logTitle: 'گزارش وضعیت سرویس‌ها',
+        logTitle: 'تله‌متری لحظه‌ای پایپ‌لاین و کلاستر',
         logs: [
-          { time: '00:01', level: 'OK', message: 'Zabbix & Grafana telemetry pipelines synchronized' },
-          { time: '00:04', level: 'INFO', message: 'Virtualization cluster & storage health verified' },
-          { time: '00:09', level: 'OK', message: 'NOC escalation & SLA uptime reports nominal' },
+          { time: '00:01', level: 'OK', message: 'Kafka -> Logstash -> ELK pipeline healthy (FortiGate & HPE iLO)' },
+          { time: '00:04', level: 'INFO', message: 'Kibana Saved Objects NDJSON synced via Git CI/CD' },
+          { time: '00:09', level: 'OK', message: 'vSphere HA/DRS & Hardened Veeam immutable repo verified' },
         ],
       },
     },
     specializations: {
-      eyebrow: 'CORE CAPABILITIES // BENTO ARCHITECTURE',
-      title: 'حوزه‌های تخصصی کلیدی',
+      eyebrow: 'ENTERPRISE CAPABILITIES // BENTO ARCHITECTURE',
+      title: 'حوزه‌های تخصصی و معماری زیرساخت',
       subtitle:
-        'ترکیبی متوازن از عملیات زیرساخت، مجازی‌سازی، مانیتورینگ دقیق و اتوماسیون برای حفظ تداوم و مقیاس‌پذیری سرویس‌ها.',
+        'تمرکز بر ساخت محیط‌های Production نفوذناپذیر، مشاهده‌پذیر و خودکار با حذف خطای انسانی، کاهش MTTR/MTTD و تضمین تداوم سرویس.',
       items: [
         {
           id: 'monitoring-noc',
           icon: 'monitoring',
           code: 'MOD-01',
-          title: 'مانیتورینگ و مرکز عملیات شبکه',
-          subtitle: 'Monitoring & NOC',
+          title: 'مشاهده‌پذیری و پایپ‌لاین لاگ سازمانی',
+          subtitle: 'Observability & Log Ingestion at Scale',
           description:
-            'طراحی قواعد هشداردهی هوشمند، ساخت داشبوردهای عملیاتی، مدیریت و واکنش سریع به رخدادها و تهیه گزارش‌های دقیق دسترس‌پذیری و SLA.',
-          highlights: ['هشداردهی هوشمند', 'داشبوردهای عملیاتی', 'واکنش به رخداد', 'گزارش Uptime و SLA'],
-          metricLabel: 'SLA FOCUS',
-          metricValue: '99.9%+',
+            'طراحی پایپ‌لاین‌های متمرکز تله‌متری با بافرینگ Apache Kafka، تجمیع لاگ در ELK، متریک‌های Prometheus/Zabbix و مدیریت داشبوردها به‌عنوان کد (Dashboard-as-Code با Kibana API و NDJSON).',
+          highlights: ['Kafka-Buffered ELK', 'Dashboard-as-Code', 'Zabbix & Prometheus', 'MTTR / MTTD Reduction'],
+          metricLabel: 'INGESTION',
+          metricValue: 'ZERO-DROP',
           span: 'wide',
-        },
-        {
-          id: 'infrastructure',
-          icon: 'infrastructure',
-          code: 'MOD-02',
-          title: 'زیرساخت',
-          subtitle: 'Infrastructure',
-          description:
-            'مدیریت سخت‌افزار سرورها، سامانه‌های ذخیره‌سازی، عملیات دیتاسنتر، طراحی معماری دسترس‌پذیری بالا و مستندسازی استاندارد زیرساخت.',
-          highlights: ['سخت‌افزار سرور', 'سامانه‌های ذخیره‌سازی', 'عملیات دیتاسنتر', 'HA و مستندسازی'],
-          metricLabel: 'ARCH',
-          metricValue: 'HA / DC',
-          span: 'normal',
         },
         {
           id: 'virtualization',
           icon: 'virtualization',
-          code: 'MOD-03',
-          title: 'مجازی‌سازی',
-          subtitle: 'Virtualization',
+          code: 'MOD-02',
+          title: 'مجازی‌سازی سازمانی و سخت‌افزار HPE',
+          subtitle: 'VMware vSphere, vSAN & HPE ProLiant',
           description:
-            'پیاده‌سازی و اداره مجازی‌سازی پردازش و ذخیره‌سازی، مدیریت کلاسترها، برنامه‌ریزی پشتیبان‌گیری و بازیابی از بحران (DR).',
-          highlights: ['مجازی‌سازی پردازش و ذخیره', 'مدیریت کلاستر', 'پشتیبان‌گیری و DR'],
-          metricLabel: 'CLUSTER',
-          metricValue: 'COMPUTE+SAN',
+            'طراحی و راهبری کلاسترهای HA/DRS (vCenter، ESXi، vSAN) بر بستر سرورهای HPE ProLiant Gen9/Gen10 با پایش خودکار چیپست‌های iLO RESTful API و آرایه‌های RAID بدون وقفه عملیاتی.',
+          highlights: ['vCenter / ESXi / vSAN', 'HPE Gen9/Gen10 iLO', 'Zero-SPOF HA/DRS'],
+          metricLabel: 'SLA',
+          metricValue: '99.98%',
           span: 'normal',
         },
         {
-          id: 'networking',
-          icon: 'networking',
-          code: 'MOD-04',
-          title: 'شبکه',
-          subtitle: 'Networking',
+          id: 'infrastructure',
+          icon: 'infrastructure',
+          code: 'MOD-03',
+          title: 'ذخیره‌سازی، بکاپ ایمن و بازیابی بحران',
+          subtitle: 'Hardened Veeam & Immutable DR',
           description:
-            'مدیریت عملیات روزمره شبکه، مفاهیم مسیریابی و سوئیچینگ، عیب‌یابی ساختاری و پایش مداوم پایداری ارتباطات.',
-          highlights: ['عملیات شبکه', 'مسیریابی و سوئیچینگ', 'عیب‌یابی', 'پایش پایداری'],
-          metricLabel: 'LINK',
-          metricValue: 'STABLE',
-          span: 'wide',
-        },
-        {
-          id: 'sysadmin',
-          icon: 'sysadmin',
-          code: 'MOD-05',
-          title: 'سیس‌ادمینی',
-          subtitle: 'System Administration',
-          description:
-            'راه‌اندازی و استقرار سرورها، نگهداشت سیستم‌عامل‌ها، مدیریت خدمات فناوری اطلاعات (ITSM) و پشتیبانی فنی و هلپ‌دسک.',
-          highlights: ['استقرار سرور', 'نگهداشت سیستم‌عامل', 'مدیریت خدمات IT', 'پشتیبانی فنی و هلپ‌دسک'],
-          metricLabel: 'OPS',
-          metricValue: 'ITSM',
+            'سخت‌سازی زیرساخت Veeam Backup & Replication، پیاده‌سازی مخازن تغییرناپذیر (Immutable Repositories) ضد باج‌افزار، مهاجرت نسخه‌های ماژور بدون اختلال در RPO/RTO و اجرای منظم DR Drill.',
+          highlights: ['Hardened Veeam', 'Immutable Repos', 'RPO/RTO Optimization', 'DR Drills'],
+          metricLabel: 'RESILIENCE',
+          metricValue: 'IMMUTABLE',
           span: 'normal',
         },
         {
           id: 'devops',
           icon: 'devops',
-          code: 'MOD-06',
-          title: 'دوواپس و اتوماسیون',
-          subtitle: 'DevOps & Automation',
+          code: 'MOD-04',
+          title: 'زیرساخت به‌مثابه کد و اتوماسیون (IaC)',
+          subtitle: 'Terraform, Terrakube, Ansible & PowerCLI',
           description:
-            'راه‌اندازی خطوط CI/CD، خودکارسازی فرایندهای تکرارپذیر، رویکرد زیرساخت به‌مثابه کد (IaC) و جریان‌های مدرن استقرار.',
-          highlights: ['خطوط CI/CD', 'اتوماسیون فرایندها', 'رویکرد IaC', 'استقرار مدرن'],
+            'حذف پیکربندی دستی و Configuration Drift از طریق پروویژن خودکار vSphere با Terraform و Terrakube، سخت‌سازی سیستم‌عامل‌ها با Ansible و ممیزی خودکار دیتاسنتر با PowerShell 7 و PowerCLI.',
+          highlights: ['Terraform & Terrakube', 'Ansible Playbooks', 'PowerCLI & PS 7', 'Git-Tracked Infra'],
+          metricLabel: 'DELIVERY',
+          metricValue: 'IAC / GITOPS',
+          span: 'wide',
+        },
+        {
+          id: 'networking',
+          icon: 'networking',
+          code: 'MOD-05',
+          title: 'شبکه سازمانی، فایروال و امنیت',
+          subtitle: 'FortiGate, Syslog Collectors & Hardening',
+          description:
+            'راهبری فایروال‌های FortiGate Next-Gen، سوییچینگ و مسیریابی سازمانی، استقرار Syslog Collectorهای ایزوله برای پارس دقیق رخدادهای امنیتی و اعمال استانداردهای Hardening (CEH).',
+          highlights: ['FortiGate NGFW', 'Isolated Syslog Collectors', 'Network Hardening', 'CEH / Network+'],
+          metricLabel: 'SECURITY',
+          metricValue: 'HARDENED',
+          span: 'normal',
+        },
+        {
+          id: 'sysadmin',
+          icon: 'sysadmin',
+          code: 'MOD-06',
+          title: 'عملیات تولید، کانتینرها و AIOps',
+          subtitle: 'Production Ops, K8s & AI for DevOps',
+          description:
+            'راهبری پایدار سرورهای لینوکس و ویندوز، کانتینرسازی با Docker و Kubernetes، خطوط GitLab CI/CD و ArgoCD و بهره‌گیری از گردش‌کارهای AI for DevOps جهت تسریع تحلیل رخدادها.',
+          highlights: ['Docker & K8s', 'GitLab CI/CD & ArgoCD', 'Immutable Ops', 'AIOps'],
           metricLabel: 'PIPELINE',
-          metricValue: 'AUTO',
+          metricValue: 'ZERO-DRIFT',
           span: 'normal',
         },
       ],
     },
     skills: {
-      eyebrow: 'TECHNICAL INVENTORY',
-      title: 'مهارت‌ها و ابزارهای فنی',
-      subtitle: 'دسته‌بندی مهارت‌های عملیاتی، زیرساختی و توسعه نرم‌افزار برای بررسی سریع.',
+      eyebrow: 'GRANULAR TECHNICAL INVENTORY',
+      title: 'معماری فناوری‌ها و ابزارهای تخصصی',
+      subtitle:
+        'دسته‌بندی دقیق ابزارهای عملیاتی در ۵ لایه کلیدی زیرساخت سازمانی برای ارزیابی سریع مدیران فنی و CTOها.',
       filters: [
-        { id: 'all', label: 'همه مهارت‌ها' },
-        { id: 'infra', label: 'زیرساخت و شبکه' },
-        { id: 'operations', label: 'NOC و مدیریت IT' },
-        { id: 'dev', label: 'توسعه و دیتابیس' },
+        { id: 'all', label: 'همه لایه‌ها' },
+        { id: 'observability', label: 'مشاهده‌پذیری و تله‌متری' },
+        { id: 'virtualization', label: 'مجازی‌سازی و HPE' },
+        { id: 'automation', label: 'اتوماسیون و IaC' },
+        { id: 'storage', label: 'ذخیره‌سازی، Veeam و DR' },
+        { id: 'networking', label: 'شبکه، FortiGate و امنیت' },
       ],
     },
     slaTool: {
       eyebrow: 'NOC UTILITY // SLA & UPTIME BUDGET',
       title: 'محاسبه‌گر تعاملی سطح دسترس‌پذیری (SLA)',
-      subtitle: 'سطح پایداری مورد نظر سرویس خود را انتخاب کنید تا بودجه قطعی مجاز و معماری پیشنهادی زیرساخت را ببینید.',
+      subtitle:
+        'سطح پایداری مورد نظر سرویس خود را انتخاب کنید تا بودجه قطعی مجاز و معماری پیشنهادی زیرساخت را ببینید.',
       tierLabel: 'انتخاب سطح SLA',
       dailyLabel: 'حداکثر قطعی مجاز روزانه',
       monthlyLabel: 'حداکثر قطعی مجاز ماهانه',
@@ -515,7 +568,8 @@ export const profileContent: Record<Locale, LocaleContent> = {
           daily: '1m 26s',
           monthly: '43m 50s',
           yearly: '8h 45m 57s',
-          architecture: 'پایش پیوسته Zabbix/Grafana، هشداردهی سریع و پشتیبان‌گیری منظم روزانه.',
+          architecture:
+            'پایش پیوسته Zabbix/Prometheus/Grafana، بافرینگ لاگ‌ها و بکاپ منظم با Veeam.',
         },
         {
           id: '99.95',
@@ -524,7 +578,18 @@ export const profileContent: Record<Locale, LocaleContent> = {
           daily: '43s',
           monthly: '21m 55s',
           yearly: '4h 22m 58s',
-          architecture: 'کلاستر مجازی‌سازی HA، دو مسیر شبکه افزونه و فرایند مستند Incident Response در NOC.',
+          architecture:
+            'کلاستر vSphere HA/DRS روی سرورهای HPE، پایش پیشگیرانه iLO/RAID و Runbookهای مستند NOC.',
+        },
+        {
+          id: '99.98',
+          sla: '99.98%',
+          badge: 'ENTERPRISE TARGET',
+          daily: '17.3s',
+          monthly: '8m 46s',
+          yearly: '1h 45m 12s',
+          architecture:
+            'معماری Zero-SPOF، پایپ‌لاین لاگ Kafka-to-ELK، مخازن Immutable Veeam و بازیابی آزمایشی منظم (DR Drill).',
         },
         {
           id: '99.99',
@@ -533,16 +598,8 @@ export const profileContent: Record<Locale, LocaleContent> = {
           daily: '8.6s',
           monthly: '4m 23s',
           yearly: '52m 36s',
-          architecture: 'معماری Active-Active، ذخیره‌سازی افزونه SAN/Storage، Failover خودکار و تست دوره‌ای DR.',
-        },
-        {
-          id: '99.999',
-          sla: '99.999%',
-          badge: 'FIVE NINES',
-          daily: '0.86s',
-          monthly: '26.3s',
-          yearly: '5m 15s',
-          architecture: 'توزیع چند-سایت (Multi-DC)، پایش تله‌متری لحظه‌ای ۲۴/۷ و خودکارسازی کامل بازیابی بدون دخالت دستی.',
+          architecture:
+            'توزیع Active-Active، ذخیره‌سازی افزونه vSAN/SAN، خودکارسازی IaC با Terraform/Ansible و Failover بدون دخالت دستی.',
         },
       ],
     },
@@ -550,25 +607,33 @@ export const profileContent: Record<Locale, LocaleContent> = {
       eyebrow: 'OPERATIONAL TIMELINE',
       title: 'سوابق شغلی و تجربیات حرفه‌ای',
       subtitle:
-        'مسیر حرفه‌ای از پشتیبانی و عملیات شبکه تا مهندسی زیرساخت، مجازی‌سازی و مرکز عملیات شبکه در محیط‌های سازمانی.',
+        'مسیر مهندسی از عملیات شبکه و مدیریت IT تا معماری مشاهده‌پذیری، مجازی‌سازی سازمانی و زیرساخت به‌مثابه کد (IaC).',
       currentBadge: 'فعال',
       items: [
         {
           id: 'skyroom',
-          role: 'متخصص مجازی‌سازی و مانیتورینگ (NOC) | مهندس زیرساخت',
+          role: 'مهندس ارشد زیرساخت، مجازی‌سازی و مشاهده‌پذیری (NOC)',
           company: 'شرکت مهبانگ فناوری‌های پارس (اسکای‌روم)',
           employmentType: 'تمام‌وقت',
-          period: 'مهر ۱۴۰۲ – اکنون (۳ سال تجربه تا امروز)',
-          location: 'همکاری تمام‌وقت (Production NOC)',
+          period: 'مهر ۱۴۰۲ – اکنون (۳ سال تجربه Production)',
+          location: 'همکاری تمام‌وقت (Enterprise NOC & Infra)',
           active: true,
           summary:
-            'سه سال تجربه عملی مستمر در محیط Production اسکای‌روم؛ از مانیتورینگ تخصصی تا راهبری مجازی‌سازی VMware، ذخیره‌سازی vSAN، سرورهای HP و پایش چندلایه در سناریوهای عملیاتی متنوع.',
+            'طراحی و راهبری زیرساخت‌های پایدار Production اسکای‌روم؛ از مهندسی پایپ‌لاین‌های لاگ Kafka-to-ELK و Dashboard-as-Code تا مدیریت کلاسترهای VMware vSphere/vSAN، سرورهای HPE ProLiant، سخت‌سازی Veeam و اتوماسیون IaC.',
           bullets: [
-            'پیاده‌سازی و راهبری پایش جامع زیرساخت، متریک‌ها و لاگ‌ها با Zabbix، Prometheus، Grafana و ELK Stack روی طیف گسترده‌ای از دیوایس‌ها و سرویس‌ها',
-            'مدیریت و نگهداشت کلاسترهای مجازی‌سازی VMware (vCenter، ESXi و vSAN) و پایش سلامت سخت‌افزاری سرورهای HP (HPE ProLiant / iLO) و سامانه‌های ذخیره‌سازی',
-            'راهبری جریان‌های کاری مرکز عملیات شبکه (NOC)، واکنش ساختارمند به رخدادها، تحلیل ریشه‌ای خطاها و ارائه گزارش‌های پایداری و SLA',
+            'طراحی پایپ‌لاین متمرکز تله‌متری و لاگ با بافرینگ Apache Kafka، پارس لاگ‌های FortiGate و HPE iLO روی Syslog Collectorهای ایزوله و پیاده‌سازی Dashboard-as-Code با Kibana API و NDJSON تحت Git',
+            'مدیریت کلاسترهای VMware vSphere (vCenter، ESXi، vSAN) بر بستر سرورهای HPE ProLiant Gen9/Gen10، پایش خودکار iLO/RAID و سخت‌سازی Veeam Backup & Replication با سناریوهای ارتقای بدون قطعی',
+            'خودکارسازی پروویژن و آدیت زیرساخت با Terraform، Terrakube، Ansible و PowerShell 7 / PowerCLI و تحقق ۹۹.۹۸٪ تطبیق با SLA سازمانی و کاهش محسوس MTTR/MTTD',
           ],
-          tags: ['Zabbix', 'Prometheus', 'Grafana', 'ELK Stack', 'vCenter / ESXi', 'vSAN', 'HPE Servers', 'NOC'],
+          tags: [
+            'Kafka + ELK',
+            'Zabbix / Prometheus / Grafana',
+            'VMware vSphere / vSAN',
+            'HPE ProLiant & iLO',
+            'Hardened Veeam',
+            'FortiGate',
+            'Terraform / Ansible / PowerCLI',
+          ],
         },
         {
           id: 'nasr',
@@ -576,31 +641,31 @@ export const profileContent: Record<Locale, LocaleContent> = {
           company: 'مؤسسه نصر مشهد (Nasr Institute, Mashhad)',
           employmentType: 'تمام‌وقت',
           period: 'مهر ۱۴۰۰ – اکنون (Oct 2021 – Present)',
-          location: 'مشهد، ایران',
+          location: 'همکاری پروژه‌ای و عملیاتی',
           active: true,
           summary:
-            'مدیریت عملیات فناوری اطلاعات و شبکه پروژه تقاطع‌های غیرهمسطح زاهدان همراه با استانداردسازی و دیجیتال‌سازی مستندات پروژه.',
+            'مدیریت عملیات فناوری اطلاعات و زیرساخت شبکه پروژه کلان تقاطع‌های غیرهمسطح زاهدان همراه با استانداردسازی و دیجیتال‌سازی اسناد فنی.',
           bullets: [
-            'مدیریت و راهبری عملیات فناوری اطلاعات و زیرساخت شبکه پروژه تقاطع‌های غیرهمسطح زاهدان',
-            'دیجیتال‌سازی، سازمان‌دهی و استانداردسازی اسناد، سوابق و مستندات فنی پروژه',
-            'تضمین پایداری ارتباطات و ارائه پشتیبانی فنی مداوم به تیم‌های اجرایی پروژه',
+            'مدیریت و راهبری عملیات فناوری اطلاعات، پایداری ارتباطات و تجهیزات شبکه پروژه تقاطع‌های غیرهمسطح زاهدان',
+            'دیجیتال‌سازی، ساختاردهی و استانداردسازی اسناد، سوابق و مستندات فنی پروژه برای بازیابی دقیق و سریع',
+            'پشتیبانی مستمر زیرساخت و ارائه راهکارهای ارتقای پایداری سیستم‌ها برای تیم‌های اجرایی',
           ],
-          tags: ['IT Operations', 'Networking', 'Documentation', 'Digitization'],
+          tags: ['IT Operations', 'Enterprise Networking', 'Documentation', 'Digitization'],
         },
         {
           id: 'bar-association',
-          role: 'متخصص فناوری اطلاعات و شبکه',
+          role: 'متخصص زیرساخت فناوری اطلاعات و شبکه',
           company: 'کانون وکلای شهرستان نیشابور (Neyshabur County Bar Association)',
           employmentType: 'پاره‌وقت',
           period: 'آبان ۱۳۹۴ – اکنون (Nov 2015 – Present)',
-          location: 'نیشابور، ایران',
+          location: 'پشتیبانی و مدیریت زیرساخت',
           active: true,
           summary:
-            'مدیریت پیوسته زیرساخت فناوری اطلاعات، عملیات شبکه، مدیریت خدمات IT و پشتیبانی فنی سازمان.',
+            'راهبری بلندمدت زیرساخت فناوری اطلاعات، پایداری شبکه، مدیریت خدمات IT (ITSM) و پشتیبانی تخصصی.',
           bullets: [
-            'مدیریت زیرساخت فناوری اطلاعات و پایداری شبکه داخلی سازمان',
-            'اجرای فرایندهای مدیریت خدمات فناوری اطلاعات (ITSM) و نگهداشت سیستم‌ها',
-            'ارائه پشتیبانی فنی، عیب‌یابی سریع و مشاوره ارتقای تجهیزات فناوری اطلاعات',
+            'مدیریت و نگهداشت مداوم زیرساخت سرور، شبکه داخلی و امنیت دسترسی‌های سازمانی',
+            'اجرای فرایندهای مدیریت خدمات فناوری اطلاعات (ITSM) و تداوم سرویس‌دهی بدون وقفه',
+            'ارائه مشاوره تخصصی ارتقای سخت‌افزار، پشتیبان‌گیری و عیب‌یابی سریع رخدادها',
           ],
           tags: ['IT Infrastructure', 'Networking', 'ITSM', 'Technical Support'],
         },
@@ -609,7 +674,8 @@ export const profileContent: Record<Locale, LocaleContent> = {
     education: {
       eyebrow: 'ACADEMIC FOUNDATION',
       title: 'تحصیلات و پروژه‌های دانشگاهی',
-      subtitle: 'پایه مهندسی نرم‌افزار که به درک عمیق‌تر از اتوماسیون، پایگاه‌داده و یکپارچه‌سازی سیستم‌ها کمک کرده است.',
+      subtitle:
+        'پایه مهندسی نرم‌افزار که قدرت اسکریپت‌نویسی، کار با APIها، پایگاه‌داده و نگاه Infrastructure-as-Code را در عملیات زیرساخت تقویت کرده است.',
       degree: 'کارشناسی مهندسی کامپیوتر – گرایش نرم‌افزار',
       institution: 'مجتمع آموزش عالی فنی و مهندسی اسفراین (Esfarayen University of Technology)',
       period: 'دی ۱۳۹۶ – خرداد ۱۴۰۰ (Jan 2018 – Jun 2021)',
@@ -628,21 +694,21 @@ export const profileContent: Record<Locale, LocaleContent> = {
           stack: ['C#', 'MySQL', 'CSS'],
         },
       ],
-      skillsLabel: 'مهارت‌های فنی به کار رفته',
+      skillsLabel: 'مهارت‌های نرم‌افزاری پایه',
       skills: ['C#', 'MySQL', 'PHP', 'Laravel', 'CSS'],
     },
     contact: {
       eyebrow: 'QUICK CONNECT // DIRECT CHANNELS',
       title: 'ارتباط سریع و شبکه‌های حرفه‌ای',
       subtitle:
-        'برای همکاری‌های زیرساختی، پروژه‌های مانیتورینگ و مجازی‌سازی یا تبادل نظر فنی، از طریق راه‌های زیر در دسترس هستم.',
+        'برای مشاوره معماری زیرساخت، طراحی پایپ‌لاین‌های مشاهده‌پذیری (Kafka/ELK/Zabbix)، سخت‌سازی مجازی‌سازی و همکاری‌های ریموت در دسترس هستم.',
       emailLabel: 'پست الکترونیک',
       phoneLabel: 'تلفن تماس',
       collaborationCardLabel: 'همکاری و دسترسی‌پذیری',
       collaborationCardTitle: 'همکاری ریموت، مشاوره و پروژه‌ای',
       collaborationCardDesc:
-        'آماده همکاری دورکاری (Remote)، مشاوره معماری زیرساخت و مجازی‌سازی، راه‌اندازی مانیتورینگ و پروژه‌های پایداری NOC.',
-      collaborationTags: ['ریموت / دورکاری', 'مشاوره زیرساخت', 'پروژه‌ای و NOC'],
+        'آماده همکاری دورکاری (Remote)، مشاوره معماری زیرساخت و مجازی‌سازی، پیاده‌سازی Observability/IaC و پروژه‌های پایداری سازمانی.',
+      collaborationTags: ['ریموت / دورکاری', 'مشاوره معماری و NOC', 'پروژه‌ای و IaC'],
       copyAction: 'کپی',
       copiedFeedback: 'کپی شد',
       emailCopiedToast: 'نشانی ایمیل با موفقیت در حافظه کپی شد.',
@@ -651,14 +717,15 @@ export const profileContent: Record<Locale, LocaleContent> = {
       callAction: 'تماس مستقیم',
       socialsHeading: 'شبکه‌های اجتماعی و پیام‌رسان‌های بین‌المللی',
       domesticMessengersHeading: 'پیام‌رسان‌های داخلی (با شماره همراه)',
-      domesticMessengersNote: 'برای ارتباط در ایتا، بله یا روبیکا شماره همراه را کپی کرده یا نسخه وب را باز کنید.',
+      domesticMessengersNote:
+        'برای ارتباط در ایتا، بله یا روبیکا شماره همراه را کپی کرده یا نسخه وب را باز کنید.',
       openWebAppAction: 'نسخه وب',
       openProfileAction: 'مشاهده پروفایل',
       placeholderBadge: 'قابل تنظیم در config',
       responseNote: 'پاسخ‌گویی سریع از طریق تماس و شبکه‌های اجتماعی',
     },
     footer: {
-      tagline: 'مهندسی زیرساخت، مجازی‌سازی و مرکز عملیات شبکه (NOC)',
+      tagline: 'مهندسی زیرساخت، مجازی‌سازی سازمانی، مشاهده‌پذیری (Observability) و IaC',
       rights: 'تمامی حقوق برای علی کمال‌زاده محفوظ است.',
       builtWith: 'ساخته‌شده با Astro & Tailwind (Static SSG)',
       backToTop: 'بازگشت به بالا',
@@ -667,18 +734,18 @@ export const profileContent: Record<Locale, LocaleContent> = {
   },
   en: {
     meta: {
-      title: 'Ali Kamalzadeh | Infrastructure & Virtualization Engineer | NOC & Monitoring',
+      title: 'Ali Kamalzadeh | Senior Infrastructure, Virtualization & Enterprise Observability Engineer',
       description:
-        'Official portfolio of Ali Kamalzadeh — Infrastructure & Virtualization Engineer, Monitoring Specialist, NOC & Systems Administrator available for remote and project-based collaborations.',
+        'Official portfolio of Ali Kamalzadeh — Senior Infrastructure, Virtualization & Enterprise Observability Engineer specializing in Kafka/ELK pipelines, Prometheus/Zabbix, VMware vSphere/HPE ProLiant, Hardened Veeam, and Terraform/Ansible IaC.',
       ogLocale: 'en_US',
     },
     nav: {
-      brandRole: 'INFRASTRUCTURE & NOC',
+      brandRole: 'INFRASTRUCTURE & OBSERVABILITY',
       links: [
-        { href: '#specializations', label: 'Specializations' },
-        { href: '#case-studies', label: 'Case Studies' },
+        { href: '#specializations', label: 'Capabilities' },
+        { href: '#case-studies', label: 'Architectures' },
         { href: '#experience', label: 'Experience' },
-        { href: '#certifications', label: 'Certifications' },
+        { href: '#certifications', label: 'Credentials' },
         { href: '#contact', label: 'Quick Connect' },
       ],
       switchLangLabel: 'Switch language to Persian',
@@ -688,187 +755,206 @@ export const profileContent: Record<Locale, LocaleContent> = {
       menuLabel: 'Toggle navigation menu',
     },
     hero: {
-      eyebrow: 'NOC // TELEMETRY & INFRASTRUCTURE // 2027',
+      eyebrow: 'ENTERPRISE INFRASTRUCTURE // OBSERVABILITY & IAC // 2027',
       name: 'Ali Kamalzadeh',
-      headline: 'Infrastructure & Virtualization Engineer | Monitoring Specialist | NOC & Sysadmin',
-      bio: 'Designing, monitoring, and operating resilient infrastructure, compute & storage virtualization clusters, and Network Operations Center (NOC) workflows with a sharp focus on high availability, rapid incident response, and clear documentation.',
+      headline:
+        'Senior Infrastructure, Virtualization & Enterprise Observability Engineer',
+      bio: 'Architecting and operating resilient enterprise production environments, high-throughput telemetry & log pipelines (Kafka / ELK / Prometheus), and automated VMware vSphere / HPE clusters built on Infrastructure as Code and strict SLA business-continuity standards.',
       collaborationLabel: 'Collaboration',
       collaborationMode: 'Remote Collaboration, Infrastructure Advisory & Project-Based',
-      availability: 'Open to remote infrastructure, virtualization & NOC engagements',
+      availability: 'Open to enterprise infrastructure, observability & IaC engagements',
       currentCompanyLabel: 'Currently (Full-time)',
       currentCompanyName: 'Mahbang Fanavari-haye Pars (Skyroom)',
-      currentCompanyRole: 'Virtualization & Monitoring (NOC)',
+      currentCompanyRole: 'Enterprise Virtualization, Observability & NOC',
       primaryCta: 'Quick Connect',
-      secondaryCta: 'Explore Capabilities',
+      secondaryCta: 'View Architectures',
       printCta: 'Print / PDF CV',
       quickStats: [
         { value: '10+', label: 'Years in IT & Technology' },
-        { value: '24/7', label: 'NOC Monitoring & Incident Mindset' },
-        { value: '99.9%', label: 'High-Availability & SLA Focus' },
+        { value: '99.98%', label: 'Enterprise SLA Compliance' },
+        { value: '0-SPOF', label: 'Zero Single Point of Failure Mindset' },
+      ],
+      valueBadges: [
+        {
+          label: 'Resilience & HA',
+          value: 'Zero Single Point of Failure (SPOF) Architecture',
+        },
+        {
+          label: 'Log & Event Scale',
+          value: 'Centralized Ingestion Pipelines (Kafka-Buffered, Multi-Node)',
+        },
+        {
+          label: 'Infrastructure Automation',
+          value: 'Infrastructure as Code (Terraform, Ansible, PowerCLI)',
+        },
       ],
       nocPanel: {
-        title: 'Infrastructure Telemetry Console',
-        environment: 'PROD // REMOTE-NOC',
+        title: 'Enterprise Telemetry & Architecture Console',
+        environment: 'PROD // ENTERPRISE-NOC',
         liveLabel: 'OPERATIONAL',
         uptimeLabel: 'Uptime',
-        latencyLabel: 'Latency',
-        loadLabel: 'Load',
+        latencyLabel: 'Pipeline RTT',
+        loadLabel: 'Cluster Load',
         nodes: [
           {
-            id: 'noc',
-            name: 'NOC-MON-01',
-            role: 'Alerting, Dashboards & SLA',
-            status: 'HEALTHY',
+            id: 'obs',
+            name: 'OBS-KAFKA-ELK',
+            role: 'Kafka Log Pipeline, ELK & FortiGate',
+            status: 'ZERO-DROP',
             uptime: '99.98%',
-            latency: '1.4ms',
-            load: '28%',
+            latency: '1.2ms',
+            load: '31%',
             metrics: [
-              { label: 'Alert Pipeline', value: 'Active', percent: 96 },
-              { label: 'SLA Compliance', value: '99.98%', percent: 99 },
-              { label: 'Incident MTTR', value: 'Low', percent: 88 },
+              { label: 'Kafka Ingestion Buffer', value: '0 Drops', percent: 99 },
+              { label: 'FortiGate & iLO Syslog', value: 'Isolated', percent: 96 },
+              { label: 'Kibana Dashboards-as-Code', value: 'Git-Synced', percent: 100 },
             ],
-            sparkline: [32, 36, 34, 42, 40, 38, 44, 41, 46, 43, 45, 42],
+            sparkline: [32, 36, 35, 41, 39, 43, 45, 42, 47, 44, 46, 45],
           },
           {
             id: 'virt',
-            name: 'VSPHERE-CL-02',
-            role: 'Virtualization & Storage Cluster',
-            status: 'OPTIMAL',
-            uptime: '99.95%',
-            latency: '0.8ms',
-            load: '41%',
+            name: 'VSPHERE-HPE-HA',
+            role: 'vSphere / vSAN & Hardened Veeam',
+            status: 'ZERO-SPOF',
+            uptime: '99.98%',
+            latency: '0.7ms',
+            load: '42%',
             metrics: [
-              { label: 'Compute Pool', value: 'Balanced', percent: 74 },
-              { label: 'Storage I/O', value: 'Healthy', percent: 86 },
-              { label: 'Backup & DR', value: 'Verified', percent: 100 },
+              { label: 'vSphere HA / DRS & vSAN', value: 'Balanced', percent: 88 },
+              { label: 'HPE Gen9/10 iLO & RAID', value: 'Healthy', percent: 98 },
+              { label: 'Hardened Veeam Immutable', value: 'DR Verified', percent: 100 },
             ],
-            sparkline: [48, 52, 50, 56, 54, 58, 55, 61, 59, 62, 58, 60],
+            sparkline: [46, 50, 49, 54, 53, 56, 54, 58, 57, 60, 58, 59],
           },
           {
-            id: 'net',
-            name: 'CORE-NET-03',
-            role: 'Network Ops & Link Stability',
-            status: 'STABLE',
-            uptime: '99.99%',
-            latency: '2.1ms',
-            load: '22%',
+            id: 'iac',
+            name: 'IAC-TERRAFORM',
+            role: 'Terraform, Terrakube & Ansible IaC',
+            status: 'CONVERGED',
+            uptime: '100.0%',
+            latency: '0.4ms',
+            load: '19%',
             metrics: [
-              { label: 'Core Links', value: 'Up', percent: 100 },
-              { label: 'Packet Loss', value: '0.00%', percent: 99 },
-              { label: 'Throughput', value: 'Nominal', percent: 79 },
+              { label: 'Terraform + Terrakube', value: '0 Drift', percent: 100 },
+              { label: 'Ansible Hardening Roles', value: 'Enforced', percent: 97 },
+              { label: 'PowerCLI 7 Audit Jobs', value: 'Automated', percent: 95 },
             ],
-            sparkline: [22, 24, 28, 25, 31, 29, 27, 33, 30, 28, 32, 29],
+            sparkline: [20, 22, 25, 24, 28, 27, 26, 30, 29, 27, 31, 28],
           },
         ],
-        logTitle: 'Service Telemetry Stream',
+        logTitle: 'Live Pipeline & Cluster Telemetry Stream',
         logs: [
-          { time: '00:01', level: 'OK', message: 'Zabbix & Grafana telemetry pipelines synchronized' },
-          { time: '00:04', level: 'INFO', message: 'Virtualization cluster & storage health verified' },
-          { time: '00:09', level: 'OK', message: 'NOC escalation & SLA uptime reports nominal' },
+          { time: '00:01', level: 'OK', message: 'Kafka -> Logstash -> ELK pipeline healthy (FortiGate & HPE iLO)' },
+          { time: '00:04', level: 'INFO', message: 'Kibana Saved Objects NDJSON synced via Git CI/CD' },
+          { time: '00:09', level: 'OK', message: 'vSphere HA/DRS & Hardened Veeam immutable repo verified' },
         ],
       },
     },
     specializations: {
-      eyebrow: 'CORE CAPABILITIES // BENTO ARCHITECTURE',
-      title: 'Core Specialization Areas',
+      eyebrow: 'ENTERPRISE CAPABILITIES // BENTO ARCHITECTURE',
+      title: 'Core Infrastructure & Observability Domains',
       subtitle:
-        'A disciplined blend of infrastructure engineering, virtualization, proactive observability, and modern automation to keep mission-critical services resilient.',
+        'Engineering bulletproof, deeply observable, and Git-automated production environments focused on MTTR/MTTD reduction and zero-downtime continuity.',
       items: [
         {
           id: 'monitoring-noc',
           icon: 'monitoring',
           code: 'MOD-01',
-          title: 'Monitoring & NOC',
-          subtitle: 'Observability & Incident Ops',
+          title: 'Observability & Log Ingestion Pipelines',
+          subtitle: 'Kafka, ELK, Zabbix & Dashboard-as-Code',
           description:
-            'Alerting, real-time dashboards, structured incident response, and accurate uptime & SLA reporting across production environments.',
-          highlights: ['Alerting', 'Dashboards', 'Incident Response', 'Uptime & SLA Reporting'],
-          metricLabel: 'SLA FOCUS',
-          metricValue: '99.9%+',
+            'High-throughput telemetry and log aggregation pipelines buffered by Apache Kafka into Elasticsearch, unified with Prometheus/Zabbix metrics and Git-versioned Kibana Saved Objects (NDJSON).',
+          highlights: ['Kafka-Buffered ELK', 'Dashboard-as-Code', 'Zabbix & Prometheus', 'MTTR / MTTD Reduction'],
+          metricLabel: 'INGESTION',
+          metricValue: 'ZERO-DROP',
           span: 'wide',
-        },
-        {
-          id: 'infrastructure',
-          icon: 'infrastructure',
-          code: 'MOD-02',
-          title: 'Infrastructure',
-          subtitle: 'Servers & Data Center',
-          description:
-            'Server hardware administration, storage systems, data center operations, high availability design, and thorough operational documentation.',
-          highlights: ['Server Hardware', 'Storage Systems', 'Data Center Ops', 'HA & Documentation'],
-          metricLabel: 'ARCH',
-          metricValue: 'HA / DC',
-          span: 'normal',
         },
         {
           id: 'virtualization',
           icon: 'virtualization',
-          code: 'MOD-03',
-          title: 'Virtualization',
-          subtitle: 'Compute & Storage',
+          code: 'MOD-02',
+          title: 'Enterprise Virtualization & HPE Compute',
+          subtitle: 'VMware vSphere, vSAN & HPE ProLiant',
           description:
-            'Compute and storage virtualization, cluster administration, capacity stewardship, and reliable backup & disaster recovery workflows.',
-          highlights: ['Compute & Storage Virt', 'Cluster Admin', 'Backup & DR'],
-          metricLabel: 'CLUSTER',
-          metricValue: 'COMPUTE+SAN',
+            'Designing and operating zero-SPOF vSphere HA/DRS clusters (vCenter, ESXi, vSAN) on HPE ProLiant Gen9/Gen10 hardware with proactive iLO RESTful API and RAID health telemetry.',
+          highlights: ['vCenter / ESXi / vSAN', 'HPE Gen9/Gen10 iLO', 'Zero-SPOF HA/DRS'],
+          metricLabel: 'SLA',
+          metricValue: '99.98%',
           span: 'normal',
         },
         {
-          id: 'networking',
-          icon: 'networking',
-          code: 'MOD-04',
-          title: 'Networking',
-          subtitle: 'Routing & Stability',
+          id: 'infrastructure',
+          icon: 'infrastructure',
+          code: 'MOD-03',
+          title: 'Storage, Hardened Backup & DR',
+          subtitle: 'Hardened Veeam & Immutable Repositories',
           description:
-            'Day-to-day network operations, routing & switching fundamentals, systematic troubleshooting, and continuous link stability monitoring.',
-          highlights: ['Network Operations', 'Routing & Switching', 'Troubleshooting', 'Stability Monitoring'],
-          metricLabel: 'LINK',
-          metricValue: 'STABLE',
-          span: 'wide',
-        },
-        {
-          id: 'sysadmin',
-          icon: 'sysadmin',
-          code: 'MOD-05',
-          title: 'System Administration',
-          subtitle: 'Servers & ITSM',
-          description:
-            'Server deployment, operating system maintenance, IT service management (ITSM), and dependable technical & help desk support.',
-          highlights: ['Server Deployment', 'OS Maintenance', 'IT Service Management', 'Technical & Help Desk'],
-          metricLabel: 'OPS',
-          metricValue: 'ITSM',
+            'Hardening Veeam Backup & Replication with ransomware-resilient immutable repositories, executing zero-downtime major version migrations, and running regular DR drills to lock in RPO/RTO targets.',
+          highlights: ['Hardened Veeam', 'Immutable Repos', 'RPO/RTO Optimization', 'DR Drills'],
+          metricLabel: 'RESILIENCE',
+          metricValue: 'IMMUTABLE',
           span: 'normal',
         },
         {
           id: 'devops',
           icon: 'devops',
-          code: 'MOD-06',
-          title: 'DevOps & Automation',
-          subtitle: 'CI/CD & IaC Mindset',
+          code: 'MOD-04',
+          title: 'Infrastructure as Code & Automation',
+          subtitle: 'Terraform, Terrakube, Ansible & PowerCLI',
           description:
-            'CI/CD pipelines, repeatable process automation, infrastructure-as-code mindset, and streamlined modern deployment workflows.',
-          highlights: ['CI/CD Pipelines', 'Process Automation', 'IaC Mindset', 'Modern Deployments'],
+            'Eliminating manual VM builds and configuration drift using Terraform + Terrakube on vSphere, standardized Ansible security playbooks, and PowerShell 7 / PowerCLI datacenter auditing.',
+          highlights: ['Terraform & Terrakube', 'Ansible Playbooks', 'PowerCLI & PS 7', 'Git-Tracked Infra'],
+          metricLabel: 'DELIVERY',
+          metricValue: 'IAC / GITOPS',
+          span: 'wide',
+        },
+        {
+          id: 'networking',
+          icon: 'networking',
+          code: 'MOD-05',
+          title: 'Enterprise Networking & Edge Security',
+          subtitle: 'FortiGate NGFW, Syslog & Hardening',
+          description:
+            'Operating FortiGate Next-Gen Firewalls and enterprise switching/routing, deploying isolated Syslog Collectors for lossless security event parsing, and enforcing CEH-aligned hardening standards.',
+          highlights: ['FortiGate NGFW', 'Isolated Syslog Collectors', 'Network Hardening', 'CEH / Network+'],
+          metricLabel: 'SECURITY',
+          metricValue: 'HARDENED',
+          span: 'normal',
+        },
+        {
+          id: 'sysadmin',
+          icon: 'sysadmin',
+          code: 'MOD-06',
+          title: 'Production Ops, Containers & AIOps',
+          subtitle: 'Docker, Kubernetes, GitOps & AI for DevOps',
+          description:
+            'Operating Linux/Windows server fleets, Docker & Kubernetes orchestration, GitLab CI/CD and ArgoCD GitOps delivery, and AI-assisted incident analysis workflows.',
+          highlights: ['Docker & K8s', 'GitLab CI/CD & ArgoCD', 'Immutable Ops', 'AIOps'],
           metricLabel: 'PIPELINE',
-          metricValue: 'AUTO',
+          metricValue: 'ZERO-DRIFT',
           span: 'normal',
         },
       ],
     },
     skills: {
-      eyebrow: 'TECHNICAL INVENTORY',
-      title: 'Technical Skills & Domains',
-      subtitle: 'Filterable snapshot across infrastructure, IT operations, and software foundations.',
+      eyebrow: 'GRANULAR TECHNICAL INVENTORY',
+      title: 'Categorized Enterprise Technical Stack',
+      subtitle:
+        'High-granularity stack taxonomy across five core infrastructure domains built for rapid technical review by CTOs and Infrastructure Directors.',
       filters: [
-        { id: 'all', label: 'All Skills' },
-        { id: 'infra', label: 'Infrastructure & Network' },
-        { id: 'operations', label: 'NOC & IT Ops' },
-        { id: 'dev', label: 'Software & Database' },
+        { id: 'all', label: 'All Domains' },
+        { id: 'observability', label: 'Observability & Telemetry' },
+        { id: 'virtualization', label: 'Virtualization & Compute' },
+        { id: 'automation', label: 'Automation & IaC' },
+        { id: 'storage', label: 'Storage, Backup & DR' },
+        { id: 'networking', label: 'Networking & Security' },
       ],
     },
     slaTool: {
       eyebrow: 'NOC UTILITY // SLA & UPTIME BUDGET',
       title: 'Interactive SLA & Downtime Budget Calculator',
-      subtitle: 'Select a target availability tier to inspect exact allowable downtime budgets and the infrastructure architecture required.',
+      subtitle:
+        'Select a target availability tier to inspect exact allowable downtime budgets and the enterprise architecture required.',
       tierLabel: 'Select SLA Tier',
       dailyLabel: 'Max Daily Downtime',
       monthlyLabel: 'Max Monthly Downtime',
@@ -882,7 +968,8 @@ export const profileContent: Record<Locale, LocaleContent> = {
           daily: '1m 26s',
           monthly: '43m 50s',
           yearly: '8h 45m 57s',
-          architecture: 'Continuous Zabbix/Grafana telemetry, rapid alerting pipelines, and verified daily backups.',
+          architecture:
+            'Continuous Zabbix/Prometheus/Grafana observability, centralized log buffering, and scheduled Veeam backups.',
         },
         {
           id: '99.95',
@@ -891,7 +978,18 @@ export const profileContent: Record<Locale, LocaleContent> = {
           daily: '43s',
           monthly: '21m 55s',
           yearly: '4h 22m 58s',
-          architecture: 'HA virtualization clusters, redundant network paths, and documented NOC incident response runbooks.',
+          architecture:
+            'VMware vSphere HA/DRS on HPE ProLiant nodes, automated iLO/RAID monitoring, and documented NOC incident runbooks.',
+        },
+        {
+          id: '99.98',
+          sla: '99.98%',
+          badge: 'ENTERPRISE TARGET',
+          daily: '17.3s',
+          monthly: '8m 46s',
+          yearly: '1h 45m 12s',
+          architecture:
+            'Zero-SPOF compute/network topology, Kafka-buffered ELK log pipeline, Hardened Veeam immutable repos, and periodic DR drills.',
         },
         {
           id: '99.99',
@@ -900,16 +998,8 @@ export const profileContent: Record<Locale, LocaleContent> = {
           daily: '8.6s',
           monthly: '4m 23s',
           yearly: '52m 36s',
-          architecture: 'Active-Active compute pools, redundant SAN/storage virtualization, automated failover, and periodic DR drills.',
-        },
-        {
-          id: '99.999',
-          sla: '99.999%',
-          badge: 'FIVE NINES',
-          daily: '0.86s',
-          monthly: '26.3s',
-          yearly: '5m 15s',
-          architecture: 'Multi-DC geo-redundancy, 24/7 real-time observability, and zero-touch automated remediation.',
+          architecture:
+            'Active-Active compute pools, redundant vSAN/SAN storage, Terraform/Ansible IaC convergence, and automated zero-touch failover.',
         },
       ],
     },
@@ -917,25 +1007,33 @@ export const profileContent: Record<Locale, LocaleContent> = {
       eyebrow: 'OPERATIONAL TIMELINE',
       title: 'Professional Experience',
       subtitle:
-        'A decade-long trajectory spanning IT support, network administration, enterprise virtualization, and NOC infrastructure engineering.',
+        'An engineering progression from enterprise IT & network operations to production observability architecture, VMware/HPE virtualization, and Infrastructure as Code.',
       currentBadge: 'Active',
       items: [
         {
           id: 'skyroom',
-          role: 'Virtualization & Monitoring (NOC) Specialist | Infrastructure Engineer',
+          role: 'Senior Infrastructure, Virtualization & Observability (NOC) Engineer',
           company: 'Mahbang Fanavari-haye Pars (Skyroom)',
           employmentType: 'Full-time',
-          period: 'Oct 2023 – Present (3 Years Hands-On)',
-          location: 'Full-time (Production NOC)',
+          period: 'Oct 2023 – Present (3 Years Production)',
+          location: 'Full-time (Enterprise NOC & Infra)',
           active: true,
           summary:
-            'Three years of continuous hands-on production ownership across full-stack observability, VMware virtualization, vSAN storage, HPE server hardware, and diverse operational scenarios.',
+            'Architected and operated mission-critical Skyroom production infrastructure—spanning Kafka-to-ELK log pipelines, Dashboard-as-Code, VMware vSphere/vSAN clusters on HPE ProLiant hardware, Hardened Veeam DR, and Terraform/Ansible IaC.',
           bullets: [
-            'Operated end-to-end observability across diverse servers, network gear, and services using Zabbix, Prometheus, Grafana, and ELK Stack.',
-            'Administered VMware virtualization clusters (vCenter, ESXi, vSAN) alongside HP / HPE ProLiant server hardware health, storage systems, and disaster recovery.',
-            'Managed 24/7 NOC workflows, alert triage, root-cause incident handling, and executive infrastructure stability & SLA reporting.',
+            'Engineered Kafka-buffered ELK log pipelines and isolated Syslog Collectors for FortiGate NGFW & HPE iLO telemetry, versioning NOC dashboards as code via Kibana Saved Objects API & NDJSON in Git.',
+            'Administered VMware vSphere (vCenter, ESXi, vSAN) HA/DRS clusters on HPE ProLiant Gen9/Gen10 servers with automated iLO/RAID monitoring and Hardened Veeam Backup & Replication zero-downtime upgrades.',
+            'Automated VM provisioning, OS hardening, and datacenter auditing via Terraform, Terrakube, Ansible, and PowerShell 7 / PowerCLI—sustaining 99.98% SLA compliance and lowering MTTR/MTTD.',
           ],
-          tags: ['Zabbix', 'Prometheus', 'Grafana', 'ELK Stack', 'vCenter / ESXi', 'vSAN', 'HPE Servers', 'NOC'],
+          tags: [
+            'Kafka + ELK',
+            'Zabbix / Prometheus / Grafana',
+            'VMware vSphere / vSAN',
+            'HPE ProLiant & iLO',
+            'Hardened Veeam',
+            'FortiGate',
+            'Terraform / Ansible / PowerCLI',
+          ],
         },
         {
           id: 'nasr',
@@ -943,31 +1041,31 @@ export const profileContent: Record<Locale, LocaleContent> = {
           company: 'Nasr Institute, Mashhad',
           employmentType: 'Full-time',
           period: 'Oct 2021 – Present',
-          location: 'Mashhad, Iran',
+          location: 'Operational & Project IT',
           active: true,
           summary:
-            'Managed IT and network operations for the Zahedan Grade-Separated Intersections project while digitizing and standardizing project documentation.',
+            'Managed IT infrastructure and network operations for the Zahedan Grade-Separated Intersections project while digitizing and standardizing engineering records.',
           bullets: [
-            'Managed IT infrastructure and network operations for the Zahedan Grade-Separated Intersections project.',
-            'Digitized, organized, and standardized project documents and operational records for reliable retrieval.',
-            'Maintained consistent technical support and network reliability across project teams.',
+            'Directed IT infrastructure, network connectivity, and field technical operations for the Zahedan Grade-Separated Intersections project.',
+            'Digitized, indexed, and standardized technical documents and operational records for reliable retrieval.',
+            'Maintained consistent network stability and rapid troubleshooting across project teams.',
           ],
-          tags: ['IT Operations', 'Networking', 'Documentation', 'Digitization'],
+          tags: ['IT Operations', 'Enterprise Networking', 'Documentation', 'Digitization'],
         },
         {
           id: 'bar-association',
-          role: 'IT & Network Specialist',
+          role: 'IT Infrastructure & Network Specialist',
           company: 'Neyshabur County Bar Association',
           employmentType: 'Part-time',
           period: 'Nov 2015 – Present',
-          location: 'Neyshabur, Iran',
+          location: 'Infrastructure & ITSM',
           active: true,
           summary:
-            'Long-term stewardship of organizational IT infrastructure, network operations, IT service management, and technical support.',
+            'Long-term stewardship of organizational IT infrastructure, local network operations, IT service management (ITSM), and technical support.',
           bullets: [
-            'Managed core IT infrastructure and local network operations with ongoing uptime maintenance.',
-            'Administered IT service management (ITSM) workflows and routine system upkeep.',
-            'Provided direct technical support, troubleshooting, and infrastructure guidance.',
+            'Managed core server infrastructure, local network stability, and access security policies.',
+            'Operated IT service management (ITSM) workflows and preventive maintenance schedules.',
+            'Delivered hardware upgrade guidance, backup oversight, and rapid incident resolution.',
           ],
           tags: ['IT Infrastructure', 'Networking', 'ITSM', 'Technical Support'],
         },
@@ -977,7 +1075,7 @@ export const profileContent: Record<Locale, LocaleContent> = {
       eyebrow: 'ACADEMIC FOUNDATION',
       title: 'Education & Academic Projects',
       subtitle:
-        'A software engineering degree that strengthens scripting, database fluency, and automation across infrastructure operations.',
+        'A software engineering degree that powers clean scripting, REST API integrations, database fluency, and an Infrastructure-as-Code engineering approach.',
       degree: 'B.Sc. in Computer Engineering – Software',
       institution: 'Esfarayen University of Technology',
       period: 'Jan 2018 – Jun 2021',
@@ -996,21 +1094,21 @@ export const profileContent: Record<Locale, LocaleContent> = {
           stack: ['C#', 'MySQL', 'CSS'],
         },
       ],
-      skillsLabel: 'Core Technologies Used',
+      skillsLabel: 'Software Engineering Foundations',
       skills: ['C#', 'MySQL', 'PHP', 'Laravel', 'CSS'],
     },
     contact: {
       eyebrow: 'QUICK CONNECT // DIRECT CHANNELS',
       title: 'Get in Touch',
       subtitle:
-        'Available to discuss infrastructure architecture, virtualization, monitoring & NOC operations, or technical collaborations.',
+        'Available for remote enterprise engagements, observability pipeline architecture (Kafka/ELK/Zabbix), virtualization & Veeam hardening, and IaC modernization.',
       emailLabel: 'Email Address',
       phoneLabel: 'Phone Number',
       collaborationCardLabel: 'Collaboration & Availability',
       collaborationCardTitle: 'Remote, Advisory & Project-Based',
       collaborationCardDesc:
-        'Available for remote engagements, infrastructure & virtualization consulting, NOC observability setups, and reliability-driven projects.',
-      collaborationTags: ['Remote Ready', 'Infra & NOC Advisory', 'Project-Based'],
+        'Available for remote engagements, infrastructure & virtualization architecture consulting, observability/IaC deployments, and high-reliability projects.',
+      collaborationTags: ['Remote Ready', 'Infra & NOC Advisory', 'Project & IaC'],
       copyAction: 'Copy',
       copiedFeedback: 'Copied',
       emailCopiedToast: 'Email address copied to clipboard.',
@@ -1019,14 +1117,15 @@ export const profileContent: Record<Locale, LocaleContent> = {
       callAction: 'Call Now',
       socialsHeading: 'Global Profiles & Direct Messaging',
       domesticMessengersHeading: 'Iranian Messengers (Via Mobile Number)',
-      domesticMessengersNote: 'Copy the mobile number or open the web app to connect on Eitaa, Bale, or Rubika.',
+      domesticMessengersNote:
+        'Copy the mobile number or open the web app to connect on Eitaa, Bale, or Rubika.',
       openWebAppAction: 'Web App',
       openProfileAction: 'Open Profile',
       placeholderBadge: 'Update in config',
       responseNote: 'Fast response via phone call & social networks',
     },
     footer: {
-      tagline: 'Infrastructure, Virtualization & Network Operations Center (NOC)',
+      tagline: 'Enterprise Infrastructure, Virtualization, Observability & IaC',
       rights: 'All rights reserved — Ali Kamalzadeh.',
       builtWith: 'Built with Astro & Tailwind (Static SSG)',
       backToTop: 'Back to top',

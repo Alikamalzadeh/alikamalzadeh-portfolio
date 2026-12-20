@@ -154,25 +154,28 @@ function renderIconPath(icon: SpecializationIcon): string {
       </div>
 
       <div id="skill-tags-grid" class="ltr-inline mt-6 flex flex-wrap gap-2.5">
-        {skillTags.map((tag) => (
-          <span
-            data-skill-tag
-            data-category={tag.category}
-            class="inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-[#080d16] px-3.5 py-2 font-mono text-xs font-medium text-slate-200 transition-all hover:border-cyan-400/45 hover:bg-slate-900 hover:text-white"
-          >
+        {skillTags.map((tag) => {
+          const dotColor =
+            tag.category === 'observability'
+              ? 'bg-emerald-400'
+              : tag.category === 'virtualization'
+                ? 'bg-sky-400'
+                : tag.category === 'automation'
+                  ? 'bg-cyan-400'
+                  : tag.category === 'storage'
+                    ? 'bg-amber-400'
+                    : 'bg-rose-400';
+          return (
             <span
-              class:list={[
-                'h-1.5 w-1.5 rounded-full',
-                tag.category === 'infra'
-                  ? 'bg-emerald-400'
-                  : tag.category === 'operations'
-                    ? 'bg-cyan-400'
-                    : 'bg-amber-400',
-              ]}
-            />
-            <span>{tag.name}</span>
-          </span>
-        ))}
+              data-skill-tag
+              data-category={tag.category}
+              class="inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-[#080d16] px-3.5 py-2 font-mono text-xs font-medium text-slate-200 transition-all hover:border-cyan-400/45 hover:bg-slate-900 hover:text-white"
+            >
+              <span class:list={['h-1.5 w-1.5 rounded-full', dotColor]} />
+              <span>{tag.name}</span>
+            </span>
+          );
+        })}
       </div>
     </div>
   </div>

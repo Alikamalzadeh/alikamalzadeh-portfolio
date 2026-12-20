@@ -122,7 +122,7 @@ function buildSparklineArea(values: number[]): string {
           </a>
 
           <a
-            href="#specializations"
+            href="#case-studies"
             class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-[#0d1524]/90 px-4 py-3 text-sm font-semibold text-slate-100 backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-cyan-400/50 hover:bg-slate-800/80 hover:text-white"
           >
             <span>{hero.secondaryCta}</span>
@@ -142,7 +142,7 @@ function buildSparklineArea(values: number[]): string {
         </div>
 
         <!-- Compact Telemetry KPI Strip -->
-        <div class="mt-9 grid grid-cols-3 gap-3 border-t border-slate-800/80 pt-7">
+        <div class="mt-8 grid grid-cols-3 gap-3 border-t border-slate-800/80 pt-6">
           {hero.quickStats.map((stat) => (
             <div>
               <div class="ltr-inline font-mono text-xl font-bold text-white sm:text-2xl">
@@ -150,6 +150,18 @@ function buildSparklineArea(values: number[]): string {
               </div>
               <div class="mt-1 text-xs leading-snug text-slate-400">
                 {stat.label}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Enterprise Architectural Value Badges -->
+        <div class="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-3">
+          {hero.valueBadges.map((badge) => (
+            <div class="rounded-xl border border-slate-800/90 bg-[#080d16]/80 px-3 py-2.5 backdrop-blur-sm">
+              <div class="text-[10px] font-semibold text-emerald-400">{badge.label}</div>
+              <div class="ltr-inline mt-1 font-mono text-[10.5px] leading-snug text-slate-200">
+                {badge.value}
               </div>
             </div>
           ))}
@@ -303,7 +315,7 @@ function buildSparklineArea(values: number[]): string {
             <div class="mt-4 rounded-xl border border-slate-800/80 bg-[#070b13] p-3">
               <div class="mb-2 flex items-center justify-between">
                 <span class="text-[11px] font-medium text-slate-400">{hero.nocPanel.logTitle}</span>
-                <span class="ltr-inline font-mono text-[10px] text-emerald-400/90">vSphere • Zabbix • Grafana</span>
+                <span class="ltr-inline font-mono text-[10px] text-emerald-400/90">Kafka • ELK • vSphere • IaC</span>
               </div>
               <ul class="ltr-inline space-y-1.5 font-mono text-[11px] text-slate-400">
                 {hero.nocPanel.logs.map((log) => (
