@@ -44,9 +44,27 @@ const { contact } = content;
                 <path d="M3 7l9 6 9-6" />
               </svg>
             </div>
-            <p class="ltr-inline mt-3 break-all font-mono text-sm font-semibold text-white sm:text-base">
+            <p class="ltr-inline mt-3 break-all font-mono text-sm font-semibold text-white">
               {siteConfig.email}
             </p>
+            <div class="mt-2.5 flex items-center justify-between gap-2 rounded-lg border border-slate-800/90 bg-[#0b111c] px-2.5 py-1.5">
+              <a
+                href={`mailto:${siteConfig.secondaryEmail}`}
+                class="ltr-inline truncate font-mono text-xs text-slate-300 transition-colors hover:text-cyan-300"
+              >
+                {siteConfig.secondaryEmail}
+              </a>
+              <button
+                id="copy-secondary-email-btn"
+                type="button"
+                data-copy-value={siteConfig.secondaryEmail}
+                data-copy-toast={contact.emailCopiedToast}
+                data-copied-label={contact.copiedFeedback}
+                class="shrink-0 rounded-md border border-slate-700/80 bg-[#0d1524] px-2 py-0.5 text-[11px] font-medium text-slate-200 transition-colors hover:border-emerald-500/50 hover:text-emerald-300"
+              >
+                <span data-copy-label>{contact.copyAction}</span>
+              </button>
+            </div>
           </div>
 
           <div class="mt-5 flex flex-wrap gap-2">

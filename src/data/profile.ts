@@ -168,7 +168,8 @@ export interface LocaleContent {
 export const siteConfig = {
   domain: 'https://alikamalzadeh.ir',
   displayDomain: 'alikamalzadeh.ir',
-  email: 'Alikamalzadeh@gmail.com',
+  email: 'alikamalzadeh.ir@gmail.com',
+  secondaryEmail: 'alikamalzadeh.sky@gmail.com',
   phoneDisplay: '+98 915 627 7919',
   phoneHref: 'tel:+989156277919',
   ogImage: '/og-image.jpg',
@@ -418,8 +419,8 @@ export const profileContent: Record<Locale, LocaleContent> = {
       items: [
         {
           id: 'skyroom',
-          role: 'مهندس زیرساخت و مجازی‌سازی | متخصص مانیتورینگ',
-          company: 'اسکای‌روم (Skyroom)',
+          role: 'متخصص مجازی‌سازی و مانیتورینگ (NOC) | مهندس زیرساخت',
+          company: 'شرکت مهبانگ فناوری‌های پارس (اسکای‌روم)',
           employmentType: 'تمام‌وقت',
           period: 'مهر ۱۴۰۲ – اکنون (Oct 2023 – Present)',
           location: 'نیشابور، ایران',
@@ -724,8 +725,8 @@ export const profileContent: Record<Locale, LocaleContent> = {
       items: [
         {
           id: 'skyroom',
-          role: 'Infrastructure & Virtualization Engineer | Monitoring Specialist',
-          company: 'Skyroom',
+          role: 'Virtualization & Monitoring (NOC) Specialist | Infrastructure Engineer',
+          company: 'Mahbang Fanavari-haye Pars (Skyroom)',
           employmentType: 'Full-time',
           period: 'Oct 2023 – Present',
           location: 'Neyshabur, Iran',

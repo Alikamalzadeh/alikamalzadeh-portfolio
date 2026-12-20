@@ -5,6 +5,12 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      clean_slate:
+        description: 'Wipe all existing files in public_html before deploying (use once to remove legacy files)'
+        type: boolean
+        required: false
+        default: false
 
 concurrency:
   group: deploy-production
@@ -42,10 +48,10 @@ jobs:
           protocol: ftps
           port: 21
           security: loose
+          dangerous-clean-slate: ${{ inputs.clean_slate == true }}
           exclude: |
             **/.git*
             **/.git*/**
             **/node_modules/**
             .well-known/**
             cgi-bin/**
-            error_log
