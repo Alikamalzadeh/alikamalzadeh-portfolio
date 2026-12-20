@@ -21,6 +21,11 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      filter: (page) =>
+        page === 'https://alikamalzadeh.ir/fa/' || page === 'https://alikamalzadeh.ir/en/',
+      changefreq: 'monthly',
+      priority: 1.0,
+      lastmod: new Date(),
       i18n: {
         defaultLocale: 'fa',
         locales: {

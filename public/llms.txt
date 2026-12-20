@@ -1,0 +1,38 @@
+# Ali Kamalzadeh — Infrastructure, Virtualization & NOC Engineer
+
+> Official bilingual (Persian & English) portfolio of Ali Kamalzadeh (علی کمال‌زاده), Infrastructure & Virtualization Engineer, Monitoring Specialist, and NOC & Systems Administrator with 10+ years of experience in IT & technology.
+
+- Website (Persian RTL): https://alikamalzadeh.ir/fa/
+- Website (English LTR): https://alikamalzadeh.ir/en/
+- Sitemap: https://alikamalzadeh.ir/sitemap-index.xml
+
+## Current Full-Time Role
+- **Virtualization & Monitoring (NOC) Specialist | Infrastructure Engineer** at **Mahbang Fanavari-haye Pars (Skyroom)** (https://www.skyroom.online) — Oct 2023 – Present (3 Years Hands-On)
+  - Full-stack production observability using **Zabbix**, **Prometheus**, **Grafana**, and **ELK Stack** (Elasticsearch, Logstash, Kibana).
+  - Enterprise virtualization and storage cluster operations: **VMware vCenter**, **ESXi**, **vSAN**, and **HP / HPE ProLiant** servers (iLO, RAID, hardware health).
+  - 24/7 NOC workflows, alert triage, incident handling, root-cause analysis, and SLA/uptime reporting.
+
+## Additional Experience
+- **IT & Network Officer | Zahedan Grade-Separated Intersections Project** — Nasr Institute, Mashhad (Oct 2021 – Present): Managed IT/network operations and digitized/standardized project documentation.
+- **IT & Network Specialist** — Neyshabur County Bar Association (Nov 2015 – Present): Managed IT infrastructure, network operations, ITSM, and technical support.
+
+## Completed Certifications & Technical Training
+- **VMware VCP-DCV Virtualization** — Completed (Score: 84.7 / 100)
+- **Certified Ethical Hacker (CEH)** — Completed (Score: 93.75 / 100)
+- **CompTIA Network+ Comprehensive** — Completed (Score: 92.58 / 100)
+- **Complete Enterprise Zabbix Monitoring** — Completed
+- **Practical DevOps | Docker, Kubernetes (K8s), GitLab CI/CD & ArgoCD (GitOps)** — SanaNetCo (Completed)
+- **AI For DevOps Engineer (AIOps)** — SanaNetCo (Completed)
+
+## Education
+- **B.Sc. in Computer Engineering – Software** — Esfarayen University of Technology (Jan 2018 – Jun 2021)
+- Academic Projects: University Smart-Management System (PHP, Laravel, MySQL, CSS), Hospital Automation System (C#, MySQL, CSS).
+
+## Collaboration & Contact
+- Collaboration Models: Remote Collaboration, Infrastructure & NOC Advisory, Project-Based Engagements.
+- Primary Email: alikamalzadeh.ir@gmail.com
+- Secondary Email: alikamalzadeh.sky@gmail.com
+- Phone / WhatsApp / Eitaa / Bale / Rubika: +98 915 627 7919
+- Telegram: https://t.me/Alikamalzadeh75
+- LinkedIn: https://www.linkedin.com/in/ali-kamalzadeh-14874b334/
+- GitHub: https://github.com/Alikamalzadeh

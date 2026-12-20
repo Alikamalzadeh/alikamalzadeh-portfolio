@@ -3,14 +3,18 @@ import '@styles/global.css';
 import { profileContent, siteConfig, type Locale } from '@data/profile';
 import Toast from '@components/Toast.astro';
 
+import { showcaseContent } from '@data/showcase';
+
 interface Props {
   locale: Locale;
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
-const { locale, title, description } = Astro.props;
+const { locale, title, description, noindex = false } = Astro.props;
 const content = profileContent[locale];
+const showcase = showcaseContent[locale];
 const isRtl = locale === 'fa';
 const dir = isRtl ? 'rtl' : 'ltr';
 
@@ -20,27 +24,93 @@ const canonicalUrl = `${siteConfig.domain}/${locale}/`;
 const faUrl = `${siteConfig.domain}/fa/`;
 const enUrl = `${siteConfig.domain}/en/`;
 const ogImageUrl = `${siteConfig.domain}${siteConfig.ogImage}`;
+const seoKeywords =
+  locale === 'fa'
+    ? 'علی کمال‌زاده, مهندس زیرساخت, مهندس مجازی‌سازی, متخصص مانیتورینگ, NOC, Zabbix, Prometheus, Grafana, ELK Stack, VMware vSphere, vCenter, ESXi, vSAN, HPE ProLiant, DevOps, Docker, Kubernetes, اسکای‌روم, مهبانگ فناوری‌های پارس, VCP-DCV, CEH, Network+'
+    : 'Ali Kamalzadeh, Infrastructure Engineer, Virtualization Engineer, Monitoring Specialist, NOC Engineer, Zabbix, Prometheus, Grafana, ELK Stack, VMware vSphere, vCenter, ESXi, vSAN, HPE ProLiant, DevOps, Docker, Kubernetes, GitOps, Skyroom, VCP-DCV, CEH, CompTIA Network+';
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: locale === 'fa' ? 'علی کمال‌زاده' : 'Ali Kamalzadeh',
-  alternateName: locale === 'fa' ? 'Ali Kamalzadeh' : 'علی کمال‌زاده',
-  url: canonicalUrl,
-  email: `mailto:${siteConfig.email}`,
-  telephone: siteConfig.phoneDisplay,
-  jobTitle: content.hero.headline,
-  workLocation: {
-    '@type': 'VirtualLocation',
-    name: 'Remote & Global Advisory',
-  },
-  sameAs: siteConfig.socials
-    .filter((s) => !s.isPlaceholder)
-    .map((s) => s.url),
-  alumniOf: {
-    '@type': 'CollegeOrUniversity',
-    name: 'Esfarayen University of Technology',
-  },
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${siteConfig.domain}/#website`,
+      url: siteConfig.domain,
+      name: 'Ali Kamalzadeh — Infrastructure, Virtualization & NOC',
+      alternateName: 'علی کمال‌زاده — مهندس زیرساخت، مجازی‌سازی و NOC',
+      inLanguage: ['fa-IR', 'en-US'],
+      publisher: { '@id': `${siteConfig.domain}/#person` },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${canonicalUrl}#profilepage`,
+      url: canonicalUrl,
+      name: pageTitle,
+      description: pageDescription,
+      inLanguage: locale === 'fa' ? 'fa-IR' : 'en-US',
+      isPartOf: { '@id': `${siteConfig.domain}/#website` },
+      mainEntity: { '@id': `${siteConfig.domain}/#person` },
+      dateModified: new Date().toISOString().split('T')[0],
+    },
+    {
+      '@type': 'Person',
+      '@id': `${siteConfig.domain}/#person`,
+      name: locale === 'fa' ? 'علی کمال‌زاده' : 'Ali Kamalzadeh',
+      alternateName: locale === 'fa' ? 'Ali Kamalzadeh' : 'علی کمال‌زاده',
+      url: canonicalUrl,
+      image: ogImageUrl,
+      email: `mailto:${siteConfig.email}`,
+      telephone: siteConfig.phoneDisplay,
+      jobTitle: content.hero.headline,
+      description: pageDescription,
+      worksFor: {
+        '@type': 'Organization',
+        name: locale === 'fa' ? 'شرکت مهبانگ فناوری‌های پارس (اسکای‌روم)' : 'Mahbang Fanavari-haye Pars (Skyroom)',
+        url: siteConfig.skyroomUrl,
+      },
+      workLocation: {
+        '@type': 'VirtualLocation',
+        name: 'Remote & Infrastructure Advisory',
+      },
+      knowsLanguage: ['fa', 'en'],
+      knowsAbout: [
+        'Network Operations Center (NOC)',
+        'Zabbix',
+        'Prometheus',
+        'Grafana',
+        'ELK Stack',
+        'VMware vSphere',
+        'VMware vCenter',
+        'VMware ESXi',
+        'VMware vSAN',
+        'HPE ProLiant Servers',
+        'Storage Virtualization',
+        'Networking',
+        'Docker',
+        'Kubernetes',
+        'GitLab CI/CD',
+        'ArgoCD',
+        'GitOps',
+        'Network Security (CEH)',
+      ],
+      hasCredential: showcase.certifications.items.map((cert) => ({
+        '@type': 'EducationalOccupationalCredential',
+        name: cert.title,
+        credentialCategory: 'certificate',
+        recognizedBy: {
+          '@type': 'Organization',
+          name: cert.provider,
+        },
+      })),
+      sameAs: siteConfig.socials
+        .filter((s) => !s.isPlaceholder)
+        .map((s) => s.url),
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Esfarayen University of Technology',
+      },
+    },
+  ],
 };
 ---
 
@@ -49,7 +119,9 @@ const jsonLd = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#050911" />
+    <meta name="theme-color" content="#050911" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f3f7fc" media="(prefers-color-scheme: light)" />
+    <meta name="format-detection" content="telephone=no" />
     <script is:inline>
       (() => {
         try {
@@ -67,8 +139,16 @@ const jsonLd = {
     </script>
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
+    <meta name="keywords" content={seoKeywords} />
     <meta name="author" content="Ali Kamalzadeh" />
-    <meta name="robots" content="index, follow" />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'}
+    />
+    <meta
+      name="googlebot"
+      content={noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'}
+    />
 
     <!-- Canonical & Bilingual Hreflang -->
     <link rel="canonical" href={canonicalUrl} />
@@ -76,11 +156,13 @@ const jsonLd = {
     <link rel="alternate" hreflang="en-US" href={enUrl} />
     <link rel="alternate" hreflang="x-default" href={faUrl} />
 
-    <!-- Favicon -->
+    <!-- Favicon & Web App Manifest -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="profile" />
     <meta property="og:site_name" content={siteConfig.displayDomain} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
@@ -88,13 +170,20 @@ const jsonLd = {
     <meta property="og:locale" content={content.meta.ogLocale} />
     <meta property="og:locale:alternate" content={locale === 'fa' ? 'en_US' : 'fa_IR'} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:secure_url" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={pageTitle} />
+    <meta property="profile:first_name" content="Ali" />
+    <meta property="profile:last_name" content="Kamalzadeh" />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={pageTitle} />
 
     <!-- Typography: Vazirmatn (FA), Inter (EN), JetBrains Mono (Telemetry) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

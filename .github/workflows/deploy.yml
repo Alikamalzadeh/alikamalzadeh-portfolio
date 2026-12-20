@@ -12,6 +12,9 @@ on:
         required: false
         default: false
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 concurrency:
   group: deploy-production
   cancel-in-progress: true
@@ -55,3 +58,21 @@ jobs:
             **/node_modules/**
             .well-known/**
             cgi-bin/**
+
+      - name: Post-deploy live SEO & health smoke test
+        run: |
+          set -e
+          for url in \
+            "https://alikamalzadeh.ir/fa/" \
+            "https://alikamalzadeh.ir/en/" \
+            "https://alikamalzadeh.ir/robots.txt" \
+            "https://alikamalzadeh.ir/sitemap-index.xml" \
+            "https://alikamalzadeh.ir/site.webmanifest" \
+            "https://alikamalzadeh.ir/llms.txt"; do
+            code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 15 "$url")
+            echo "$url -> HTTP $code"
+            if [ "$code" -ne 200 ]; then
+              echo "Smoke test failed for $url (HTTP $code)"
+              exit 1
+            fi
+          done
