@@ -382,7 +382,7 @@ export const profileContent: Record<Locale, LocaleContent> = {
       downloadCvPrimaryCta: 'دانلود رزومه PDF (فارسی)',
       downloadCvAltCta: 'نسخه انگلیسی (ATS)',
       quickStats: [
-        { value: '+10', label: 'سال تجربه فناوری اطلاعات و تکنولوژی' },
+        { value: '+10', label: 'سال تجربه' },
         { value: '99.98%', label: 'تطبیق با شاخص‌های SLA سازمانی' },
         { value: '0-SPOF', label: 'معماری پایدار و بدون نقطه شکست واحد' },
       ],
