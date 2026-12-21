@@ -231,6 +231,8 @@ export const siteConfig = {
   phoneHref: 'tel:+989156277919',
   skyroomUrl: 'https://www.skyroom.online',
   ogImage: '/og-image.jpg',
+  portraitImage: '/images/ali-kamalzadeh-portrait.webp',
+  portraitImageJpg: '/images/ali-kamalzadeh-portrait.jpg',
   cvFiles: {
     fa: '/cv/Ali-Kamalzadeh-CV-FA.pdf',
     en: '/cv/Ali-Kamalzadeh-CV-EN.pdf',

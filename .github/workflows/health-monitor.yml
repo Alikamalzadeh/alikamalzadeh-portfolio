@@ -29,6 +29,7 @@ jobs:
             "https://alikamalzadeh.ir/fonts/vazirmatn-arabic.woff2" \
             "https://alikamalzadeh.ir/fonts/inter-latin.woff2" \
             "https://alikamalzadeh.ir/fonts/jetbrains-mono-latin.woff2" \
+            "https://alikamalzadeh.ir/images/ali-kamalzadeh-portrait.webp" \
             "https://alikamalzadeh.ir/sitemap-index.xml" \
             "https://alikamalzadeh.ir/llms.txt"; do
             stats=$(curl -sS -o /dev/null -w "%{http_code} %{time_total}s" --max-time 20 "$url")

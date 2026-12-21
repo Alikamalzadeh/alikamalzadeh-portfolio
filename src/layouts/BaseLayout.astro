@@ -24,6 +24,7 @@ const canonicalUrl = `${siteConfig.domain}/${locale}/`;
 const faUrl = `${siteConfig.domain}/fa/`;
 const enUrl = `${siteConfig.domain}/en/`;
 const ogImageUrl = `${siteConfig.domain}${siteConfig.ogImage}`;
+const portraitImageUrl = `${siteConfig.domain}${siteConfig.portraitImageJpg}`;
 const seoKeywords =
   locale === 'fa'
     ? 'علی کمال‌زاده, مهندس ارشد زیرساخت, مهندس مجازی‌سازی, مشاهده‌پذیری سازمانی, Enterprise Observability, Apache Kafka, ELK Stack, Kibana Dashboard-as-Code, FortiGate, Zabbix Enterprise, Prometheus, Grafana, VMware vSphere, vCenter, ESXi, vSAN, HPE ProLiant Gen9 Gen10, iLO, Hardened Veeam, Immutable Backup, Terraform, Terrakube, Ansible, PowerCLI, PowerShell 7, اسکای‌روم, مهبانگ فناوری‌های پارس, VCP-DCV, CEH, Network+'
@@ -58,7 +59,13 @@ const jsonLd = {
       name: locale === 'fa' ? 'علی کمال‌زاده' : 'Ali Kamalzadeh',
       alternateName: locale === 'fa' ? 'Ali Kamalzadeh' : 'علی کمال‌زاده',
       url: canonicalUrl,
-      image: ogImageUrl,
+      image: {
+        '@type': 'ImageObject',
+        url: portraitImageUrl,
+        width: 512,
+        height: 512,
+        caption: locale === 'fa' ? 'علی کمال‌زاده — مهندس ارشد زیرساخت و مشاهده‌پذیری' : 'Ali Kamalzadeh — Senior Infrastructure & Observability Engineer',
+      },
       email: `mailto:${siteConfig.email}`,
       telephone: siteConfig.phoneDisplay,
       jobTitle: content.hero.headline,

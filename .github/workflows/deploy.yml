@@ -86,7 +86,8 @@ jobs:
             "https://alikamalzadeh.ir/fonts/vazirmatn-arabic.woff2" \
             "https://alikamalzadeh.ir/fonts/vazirmatn-latin.woff2" \
             "https://alikamalzadeh.ir/fonts/inter-latin.woff2" \
-            "https://alikamalzadeh.ir/fonts/jetbrains-mono-latin.woff2"; do
+            "https://alikamalzadeh.ir/fonts/jetbrains-mono-latin.woff2" \
+            "https://alikamalzadeh.ir/images/ali-kamalzadeh-portrait.webp"; do
             code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 15 "$url")
             echo "$url -> HTTP $code"
             if [ "$code" -ne 200 ]; then
