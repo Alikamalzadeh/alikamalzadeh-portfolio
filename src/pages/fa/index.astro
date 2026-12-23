@@ -11,20 +11,28 @@ import EducationSection from '@components/EducationSection.astro';
 import TechNotesSection from '@components/TechNotesSection.astro';
 import QuickConnect from '@components/QuickConnect.astro';
 import Footer from '@components/Footer.astro';
+import CommandPalette from '@components/CommandPalette.astro';
+import MobileQuickDock from '@components/MobileQuickDock.astro';
 ---
 
 <BaseLayout locale="fa">
   <Navbar locale="fa" />
   <main id="main-content">
     <Hero locale="fa" />
+    <div class="noc-section-divider" aria-hidden="true"></div>
     <BentoSkills locale="fa" />
     <SlaCalculator locale="fa" />
+    <div class="noc-section-divider" aria-hidden="true"></div>
     <CaseStudiesSection locale="fa" />
+    <div class="noc-section-divider" aria-hidden="true"></div>
     <ExperienceTimeline locale="fa" />
     <CertificationsSection locale="fa" />
     <EducationSection locale="fa" />
     <TechNotesSection locale="fa" />
+    <div class="noc-section-divider" aria-hidden="true"></div>
     <QuickConnect locale="fa" />
   </main>
   <Footer locale="fa" />
+  <MobileQuickDock locale="fa" />
+  <CommandPalette locale="fa" />
 </BaseLayout>

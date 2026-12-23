@@ -173,6 +173,85 @@
   unicode-bidi: isolate;
 }
 
+/* ==========================================================================
+   Visual Rhythm: Hairline Gradient Section Dividers & Ambient Chapter Glows
+   ========================================================================== */
+.noc-section-divider {
+  position: relative;
+  margin-inline: auto;
+  max-width: 64rem;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(16, 185, 129, 0.24) 28%,
+    rgba(6, 182, 212, 0.36) 50%,
+    rgba(16, 185, 129, 0.24) 72%,
+    transparent 100%
+  );
+}
+
+.noc-section-divider::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 1.5px;
+  background: #10b981;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.65);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.noc-section-ambient {
+  position: relative;
+}
+
+.noc-section-ambient::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 45% at 50% 18%, rgba(6, 182, 212, 0.065), transparent 72%),
+    radial-gradient(ellipse 50% 40% at 82% 75%, rgba(16, 185, 129, 0.05), transparent 70%);
+}
+
+/* Live data pulse in architecture topology strip */
+@keyframes nocFlowPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.82);
+  }
+}
+
+.noc-flow-dot {
+  animation: nocFlowPulse 2s ease-in-out infinite;
+}
+
+/* Active section highlight in sticky Navbar (Scroll-Spy) */
+a[data-nav-link][data-active="true"] {
+  background-color: rgba(16, 185, 129, 0.12);
+  color: #6ee7b7;
+  box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.3);
+}
+
+/* Top reading progress bar */
+#scroll-progress-bar {
+  transform: scaleX(var(--scroll-progress, 0));
+  will-change: transform;
+}
+
+/* Open state polish for Runbook details cards */
+details.noc-runbook-card[open] {
+  border-color: rgba(16, 185, 129, 0.34);
+}
+
 /* Custom subtle scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
@@ -213,52 +292,95 @@
 }
 
 /* ==========================================================================
-   Daylight Telemetry Theme (Light Mode Toggle)
+   Calibrated Daylight Executive Theme (Light Mode)
    ========================================================================== */
 html.light {
   color-scheme: light;
-  --noc-bg: #f3f7fc;
+  --noc-bg: #f4f7fb;
   --noc-surface: #ffffff;
   --noc-surface-elevated: #f8fafc;
-  --noc-border: rgba(15, 23, 42, 0.11);
-  background-color: #f3f7fc;
+  --noc-border: rgba(15, 23, 42, 0.09);
+  background-color: #f4f7fb;
   color: #0f172a;
 }
 
 html.light body {
-  background-color: #f3f7fc !important;
+  background-color: #f4f7fb !important;
   color: #0f172a !important;
   background-image:
-    radial-gradient(ellipse 80% 50% at 50% -12%, rgba(6, 182, 212, 0.14), transparent 72%),
-    radial-gradient(ellipse 55% 40% at 88% 12%, rgba(16, 185, 129, 0.10), transparent 68%) !important;
+    radial-gradient(ellipse 85% 48% at 50% -10%, rgba(6, 182, 212, 0.12), transparent 72%),
+    radial-gradient(ellipse 55% 38% at 88% 10%, rgba(16, 185, 129, 0.09), transparent 68%),
+    radial-gradient(ellipse 50% 35% at 10% 45%, rgba(14, 165, 233, 0.06), transparent 70%) !important;
+}
+
+html.light ::-webkit-scrollbar-track {
+  background: #eef3f9;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
 }
 
 html.light header {
-  background-color: rgba(248, 250, 252, 0.88) !important;
-  border-color: rgba(15, 23, 42, 0.1) !important;
+  background-color: rgba(255, 255, 255, 0.84) !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 4px 20px -12px rgba(15, 23, 42, 0.1) !important;
 }
 
 html.light footer {
-  background-color: #eef3f9 !important;
-  border-color: rgba(15, 23, 42, 0.1) !important;
+  background-color: #eaf0f7 !important;
+  border-color: rgba(15, 23, 42, 0.09) !important;
+}
+
+html.light .noc-section-divider {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(5, 150, 105, 0.22) 28%,
+    rgba(2, 132, 199, 0.3) 50%,
+    rgba(5, 150, 105, 0.22) 72%,
+    transparent 100%
+  );
+}
+
+html.light .noc-section-divider::after {
+  background: #059669;
+  box-shadow: 0 0 8px rgba(5, 150, 105, 0.4);
+}
+
+html.light .noc-section-ambient::before {
+  background:
+    radial-gradient(ellipse 65% 45% at 50% 18%, rgba(2, 132, 199, 0.055), transparent 72%),
+    radial-gradient(ellipse 50% 40% at 82% 75%, rgba(5, 150, 105, 0.045), transparent 70%);
 }
 
 html.light .noc-card {
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 250, 252, 0.96) 100%) !important;
-  border-color: rgba(15, 23, 42, 0.1) !important;
+  background: linear-gradient(165deg, #ffffff 0%, #f9fbfd 100%) !important;
+  border-color: rgba(15, 23, 42, 0.085) !important;
   box-shadow:
-    0 14px 34px -18px rgba(15, 23, 42, 0.16),
-    0 2px 6px rgba(15, 23, 42, 0.05),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.95) !important;
+    0 18px 38px -20px rgba(15, 23, 42, 0.12),
+    0 2px 6px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 0 #ffffff !important;
 }
 
 html.light .noc-card:hover {
-  border-color: rgba(5, 150, 105, 0.35) !important;
+  border-color: rgba(5, 150, 105, 0.34) !important;
+  box-shadow:
+    0 22px 44px -18px rgba(15, 23, 42, 0.16),
+    0 0 0 1px rgba(2, 132, 199, 0.12),
+    inset 0 1px 0 0 #ffffff !important;
 }
 
 html.light .noc-console-surface {
-  background-color: rgba(255, 255, 255, 0.96) !important;
-  background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px) !important;
+  background-color: #ffffff !important;
+  background-image:
+    radial-gradient(rgba(15, 23, 42, 0.065) 1px, transparent 1px),
+    linear-gradient(165deg, #ffffff 0%, #f6f9fc 100%) !important;
+  background-size: 20px 20px, 100% 100% !important;
 }
 
 html.light .text-white {
@@ -283,19 +405,24 @@ html.light .text-slate-400 {
   color: #475569 !important;
 }
 
-html.light .text-slate-500 {
+html.light .text-slate-500,
+html.light .text-slate-600 {
   color: #64748b !important;
 }
 
 html.light .text-emerald-400,
 html.light .text-emerald-300 {
-  color: #059669 !important;
+  color: #047857 !important;
 }
 
 html.light .text-cyan-400,
 html.light .text-cyan-300,
 html.light .text-sky-300 {
-  color: #0284c7 !important;
+  color: #0369a1 !important;
+}
+
+html.light .text-amber-400 {
+  color: #b45309 !important;
 }
 
 html.light [class*="bg-[#0"],
@@ -303,18 +430,53 @@ html.light [class*="bg-slate-800"] {
   background-color: #f1f5f9 !important;
 }
 
+html.light .noc-topology-strip {
+  background-color: #f5f8fc !important;
+  border-color: rgba(15, 23, 42, 0.09) !important;
+}
+
+html.light .noc-topology-node {
+  background-color: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.13) !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+}
+
+html.light a[data-nav-link][data-active="true"] {
+  background-color: rgba(5, 150, 105, 0.11) !important;
+  color: #047857 !important;
+  box-shadow: inset 0 0 0 1px rgba(5, 150, 105, 0.28) !important;
+}
+
 html.light [class*="border-slate-800"],
 html.light [class*="border-slate-700"] {
-  border-color: rgba(15, 23, 42, 0.12) !important;
+  border-color: rgba(15, 23, 42, 0.11) !important;
 }
 
 html.light .bento-icon-3d {
-  background: linear-gradient(145deg, rgba(16, 185, 129, 0.16) 0%, rgba(6, 182, 212, 0.14) 60%, #ffffff 100%) !important;
-  color: #059669 !important;
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.15) 0%, rgba(6, 182, 212, 0.12) 60%, #ffffff 100%) !important;
+  border-color: rgba(2, 132, 199, 0.22) !important;
+  color: #047857 !important;
+  box-shadow: 0 8px 18px -8px rgba(2, 132, 199, 0.2), inset 0 1px 0 #ffffff !important;
+}
+
+html.light .noc-glass-modal {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 28px 64px -16px rgba(15, 23, 42, 0.24) !important;
+}
+
+html.light .noc-mobile-dock {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 16px 36px -10px rgba(15, 23, 42, 0.2) !important;
 }
 
 html.light #noc-toast {
   background-color: rgba(15, 23, 42, 0.95) !important;
+  color: #f8fafc !important;
+}
+
+html.light #noc-toast span {
   color: #f8fafc !important;
 }
 
@@ -325,7 +487,10 @@ html.light #noc-toast {
   header,
   footer,
   #noc-toast,
+  #noc-cmd-backdrop,
+  #mobile-quick-dock,
   #sla-calculator,
+  .noc-section-divider,
   [data-no-print] {
     display: none !important;
   }

@@ -18,6 +18,7 @@ export interface CaseStudyItem {
   category: string;
   title: string;
   context: string;
+  topology: string[];
   challenge: string;
   solutions: string[];
   outcomes: string[];
@@ -47,6 +48,7 @@ export interface ShowcaseLocaleContent {
     eyebrow: string;
     title: string;
     subtitle: string;
+    topologyLabel: string;
     challengeLabel: string;
     solutionLabel: string;
     outcomesLabel: string;
@@ -147,6 +149,7 @@ export const showcaseContent: Record<Locale, ShowcaseLocaleContent> = {
       title: 'مطالعات موردی و معماری‌های عملیاتی',
       subtitle:
         'معماری‌های واقعی پیاده‌سازی‌شده در محیط Production برای حذف گلوگاه‌های پایش، تضمین Zero-Downtime و خودکارسازی کامل زیرساخت.',
+      topologyLabel: 'DATA & CONTROL FLOW',
       challengeLabel: 'چالش عملیاتی',
       solutionLabel: 'راه‌حل مهندسی‌شده',
       outcomesLabel: 'دستاوردهای قابل اندازه‌گیری',
@@ -157,6 +160,7 @@ export const showcaseContent: Record<Locale, ShowcaseLocaleContent> = {
           category: 'Observability & Log Pipeline',
           title: 'معماری پایپ‌لاین متمرکز تله‌متری و لاگ‌های سازمانی (Kafka + ELK + FortiGate + Dashboards-as-Code)',
           context: 'Log Aggregation at Scale • Enterprise NOC',
+          topology: ['FortiGate / iLO', 'Isolated Syslog', 'Kafka Buffer', 'ELK + Git NDJSON'],
           challenge:
             'خستگی هشدار (Alert Fatigue)، از دست رفتن لاگ‌های حساس دیوایس‌های لبه شبکه (FortiGate و سوییچ‌ها) در زمان پیک ترافیک، و وابستگی به ساخت دستی داشبوردها.',
           solutions: [
@@ -176,6 +180,7 @@ export const showcaseContent: Record<Locale, ShowcaseLocaleContent> = {
           category: 'Compute, Storage & Hardened DR',
           title: 'مهندسی کلاسترهای VMware vSphere، سخت‌افزار HPE ProLiant و معماری پشتیبان‌گیری ایمن (Hardened Veeam)',
           context: 'Zero-SPOF Virtualization & Immutable Backup',
+          topology: ['HPE iLO / RAID', 'vSphere HA/DRS', 'Immutable Veeam', 'Verified DR Drill'],
           challenge:
             'نگهداری و ارتقای بدون قطعی کلاسترهای حساس سازمانی، پایش پیشگیرانه خرابی قطعات سخت‌افزاری سرورها، و مصون‌سازی مخازن پشتیبان‌گیری در برابر باج‌افزارها و قطعی‌های ناگهانی.',
           solutions: [
@@ -195,6 +200,7 @@ export const showcaseContent: Record<Locale, ShowcaseLocaleContent> = {
           category: 'Infrastructure Automation & IaC',
           title: 'مدرن‌سازی مدیریت زیرساخت با رویکرد Infrastructure as Code (Terraform & Ansible)',
           context: 'Immutable Infrastructure & Zero Configuration Drift',
+          topology: ['Git PR', 'Terrakube + TF', 'vSphere Provision', 'Ansible + PowerCLI'],
           challenge:
             'اتلاف زمان در ساخت دستی ماشین‌های مجازی، ناهماهنگی در پیکربندی سرورها (Configuration Drift) و زمان‌بر بودن عیب‌یابی تغییرات دستی.',
           solutions: [
@@ -350,6 +356,7 @@ export const showcaseContent: Record<Locale, ShowcaseLocaleContent> = {
       title: 'Production Architecture Case Studies',
       subtitle:
         'Proven enterprise engineering architectures designed to eliminate ingestion bottlenecks, guarantee zero-downtime resilience, and eliminate configuration drift.',
+      topologyLabel: 'DATA & CONTROL FLOW',
       challengeLabel: 'Operational Challenge',
       solutionLabel: 'Engineered Solution',
       outcomesLabel: 'Quantifiable Outcomes',
@@ -360,6 +367,7 @@ export const showcaseContent: Record<Locale, ShowcaseLocaleContent> = {
           category: 'Observability & Log Pipeline',
           title: 'Centralized Enterprise Telemetry & Log Pipeline (Kafka + ELK + FortiGate + Dashboards-as-Code)',
           context: 'Log Aggregation at Scale • Enterprise NOC',
+          topology: ['FortiGate / iLO', 'Isolated Syslog', 'Kafka Buffer', 'ELK + Git NDJSON'],
           challenge:
             'Alert fatigue, dropped security logs from edge devices (FortiGate firewalls & switches) during traffic peaks, and brittle manual dashboard maintenance.',
           solutions: [
@@ -379,6 +387,7 @@ export const showcaseContent: Record<Locale, ShowcaseLocaleContent> = {
           category: 'Compute, Storage & Hardened DR',
           title: 'VMware vSphere Clusters, HPE ProLiant Hardware & Hardened Veeam DR Architecture',
           context: 'Zero-SPOF Virtualization & Immutable Backup',
+          topology: ['HPE iLO / RAID', 'vSphere HA/DRS', 'Immutable Veeam', 'Verified DR Drill'],
           challenge:
             'Maintaining and upgrading mission-critical clusters with zero downtime, catching hardware degradation proactively, and shielding backups from ransomware and outages.',
           solutions: [
@@ -398,6 +407,7 @@ export const showcaseContent: Record<Locale, ShowcaseLocaleContent> = {
           category: 'Infrastructure Automation & IaC',
           title: 'Infrastructure Modernization with Infrastructure as Code (Terraform & Ansible)',
           context: 'Immutable Infrastructure & Zero Configuration Drift',
+          topology: ['Git PR', 'Terrakube + TF', 'vSphere Provision', 'Ansible + PowerCLI'],
           challenge:
             'Time-consuming manual VM provisioning, cross-server configuration drift, and slow root-cause tracing of ad-hoc manual changes.',
           solutions: [

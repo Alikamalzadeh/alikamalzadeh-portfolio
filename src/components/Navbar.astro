@@ -9,13 +9,15 @@ const { locale } = Astro.props;
 const content = profileContent[locale];
 const targetLocale: Locale = locale === 'fa' ? 'en' : 'fa';
 const targetHref = `/${targetLocale}/`;
+const cmdLabel = locale === 'fa' ? 'جست‌وجو و فرمان سریع (Ctrl+K)' : 'Quick Command Palette (Ctrl+K)';
+const cmdShort = locale === 'fa' ? 'فرمان سریع' : 'Quick Actions';
 ---
 
 <header
   id="top"
   class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#060a10]/85 backdrop-blur-xl"
 >
-  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6 lg:px-8">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:gap-3.5 sm:px-6 lg:px-8">
     <!-- Brand -->
     <a
       href={`/${locale}/`}
@@ -37,12 +39,13 @@ const targetHref = `/${targetLocale}/`;
       </div>
     </a>
 
-    <!-- Desktop Navigation -->
+    <!-- Desktop Navigation (Scroll-Spy enabled) -->
     <nav class="hidden items-center gap-0.5 lg:flex xl:gap-1" aria-label="Primary">
       {content.nav.links.map((link) => (
         <a
           href={link.href}
-          class="whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-slate-800/70 hover:text-white xl:px-3"
+          data-nav-link={link.href}
+          class="whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm font-medium text-slate-300 transition-all hover:bg-slate-800/70 hover:text-white xl:px-3"
         >
           {link.label}
         </a>
@@ -50,19 +53,35 @@ const targetHref = `/${targetLocale}/`;
     </nav>
 
     <!-- Right Controls -->
-    <div class="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+    <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
       <!-- Live Real-Time Site Status & RTT Latency Probe -->
       <a
         href="#sla-calculator"
-        class="hidden items-center gap-2 rounded-lg border border-slate-800 bg-[#0b111c] px-3 py-1.5 text-xs text-slate-300 transition-colors hover:border-emerald-500/40 xl:flex"
+        title={content.nav.statusText}
+        class="hidden items-center gap-1.5 rounded-lg border border-slate-800 bg-[#0b111c] px-2.5 py-1.5 text-xs text-slate-300 transition-colors hover:border-emerald-500/40 xl:flex"
       >
-        <span class="relative flex h-2 w-2">
+        <span class="relative flex h-2 w-2 shrink-0">
           <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"></span>
           <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
         </span>
-        <span>{content.nav.statusText}</span>
+        <span class="hidden min-[1360px]:inline">{content.nav.statusText}</span>
         <span id="live-rtt-badge" class="ltr-inline font-mono text-[10px] text-emerald-400"></span>
       </a>
+
+      <!-- Command Palette Trigger (Ctrl+K / ⌘K) -->
+      <button
+        type="button"
+        data-open-cmd
+        aria-label={cmdLabel}
+        title={cmdLabel}
+        class="hidden h-10 shrink-0 items-center gap-1.5 rounded-lg border border-slate-700/80 bg-[#0d1524] px-2.5 text-xs font-medium text-slate-300 transition-all hover:border-emerald-500/50 hover:text-emerald-300 min-[390px]:inline-flex sm:h-9"
+      >
+        <svg class="h-3.5 w-3.5 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+        </svg>
+        <kbd class="ltr-inline font-mono text-[10.5px] font-semibold text-slate-300">⌘K</kbd>
+      </button>
 
       <!-- Dark / Light Theme Switcher -->
       <button
@@ -117,15 +136,42 @@ const targetHref = `/${targetLocale}/`;
     </div>
   </div>
 
+  <!-- GPU-Accelerated Reading Progress Line -->
+  <div class="pointer-events-none relative h-[2px] w-full overflow-hidden bg-transparent" aria-hidden="true">
+    <div
+      id="scroll-progress-bar"
+      class:list={[
+        'h-full w-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-sky-400',
+        locale === 'fa' ? 'origin-right' : 'origin-left',
+      ]}
+    />
+  </div>
+
   <!-- Mobile & Tablet Drawer -->
   <div
     id="mobile-nav-drawer"
     class="hidden border-t border-slate-800/80 bg-[#080d16]/95 px-4 py-4 backdrop-blur-xl lg:hidden"
   >
+    <button
+      type="button"
+      data-open-cmd
+      class="mb-2.5 flex min-h-[44px] w-full items-center justify-between rounded-xl border border-slate-700/80 bg-[#0d1524] px-3.5 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-emerald-500/45"
+    >
+      <span class="inline-flex items-center gap-2">
+        <svg class="h-4 w-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+        </svg>
+        <span>{cmdShort}</span>
+      </span>
+      <kbd class="ltr-inline rounded border border-slate-700 bg-[#080d16] px-1.5 py-0.5 font-mono text-[10px] text-cyan-300">Ctrl + K</kbd>
+    </button>
+
     <nav class="flex flex-col gap-1" aria-label="Mobile navigation">
       {content.nav.links.map((link) => (
         <a
           href={link.href}
+          data-nav-link={link.href}
           data-mobile-nav-link
           class="flex min-h-[44px] items-center rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:bg-slate-800/70 hover:text-white"
         >
@@ -147,25 +193,26 @@ const targetHref = `/${targetLocale}/`;
     const openIcon = document.getElementById('menu-icon-open');
     const closeIcon = document.getElementById('menu-icon-close');
 
-    if (toggleBtn && drawer) {
-      const setOpen = (isOpen) => {
-        drawer.classList.toggle('hidden', !isOpen);
-        toggleBtn.setAttribute('aria-expanded', String(isOpen));
-        openIcon?.classList.toggle('hidden', isOpen);
-        closeIcon?.classList.toggle('hidden', !isOpen);
-      };
+    const setDrawerOpen = (isOpen) => {
+      if (!toggleBtn || !drawer) return;
+      drawer.classList.toggle('hidden', !isOpen);
+      toggleBtn.setAttribute('aria-expanded', String(isOpen));
+      openIcon?.classList.toggle('hidden', isOpen);
+      closeIcon?.classList.toggle('hidden', !isOpen);
+    };
 
+    if (toggleBtn && drawer) {
       toggleBtn.addEventListener('click', () => {
         const currentlyOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
-        setOpen(!currentlyOpen);
+        setDrawerOpen(!currentlyOpen);
       });
 
-      drawer.querySelectorAll('[data-mobile-nav-link]').forEach((link) => {
-        link.addEventListener('click', () => setOpen(false));
+      drawer.querySelectorAll('[data-mobile-nav-link], [data-open-cmd]').forEach((el) => {
+        el.addEventListener('click', () => setDrawerOpen(false));
       });
     }
 
-    // Dark / Light Theme Toggle
+    // Dark / Light Theme Toggle (exposed globally so Command Palette can invoke it too)
     const themeBtn = document.getElementById('theme-toggle-btn');
     const sunIcon = document.getElementById('theme-icon-sun');
     const moonIcon = document.getElementById('theme-icon-moon');
@@ -177,7 +224,7 @@ const targetHref = `/${targetLocale}/`;
     };
     syncThemeIcons();
 
-    themeBtn?.addEventListener('click', () => {
+    window.toggleNocTheme = () => {
       const root = document.documentElement;
       const nextIsLight = !root.classList.contains('light');
       root.classList.toggle('light', nextIsLight);
@@ -186,7 +233,9 @@ const targetHref = `/${targetLocale}/`;
         localStorage.setItem('noc-theme', nextIsLight ? 'light' : 'dark');
       } catch (_) {}
       syncThemeIcons();
-    });
+    };
+
+    themeBtn?.addEventListener('click', () => window.toggleNocTheme());
 
     // Live site latency probe (real measured RTT)
     const rttEl = document.getElementById('live-rtt-badge');
@@ -196,7 +245,7 @@ const targetHref = `/${targetLocale}/`;
         .then((res) => {
           if (res.ok) {
             const ms = Math.max(1, Math.round(performance.now() - start));
-            rttEl.textContent = `• ${ms}ms`;
+            rttEl.textContent = `${ms}ms`;
           }
         })
         .catch(() => {});
@@ -210,9 +259,7 @@ const targetHref = `/${targetLocale}/`;
         if (targetLocale) {
           try {
             localStorage.setItem('preferred-locale', targetLocale);
-          } catch (_) {
-            // Ignore storage errors
-          }
+          } catch (_) {}
         }
         if (window.location.hash) {
           event.preventDefault();
@@ -221,5 +268,64 @@ const targetHref = `/${targetLocale}/`;
         }
       });
     }
+
+    // Scroll Progress Bar + Active Section Scroll-Spy (rAF throttled)
+    const progressBar = document.getElementById('scroll-progress-bar');
+    const navLinks = Array.from(document.querySelectorAll('a[data-nav-link]'));
+    const sectionIds = Array.from(
+      new Set(
+        navLinks
+          .map((a) => (a.getAttribute('data-nav-link') || '').replace(/^#/, ''))
+          .filter(Boolean)
+      )
+    );
+
+    let ticking = false;
+    const updateScrollTelemetry = () => {
+      ticking = false;
+      const docEl = document.documentElement;
+      const scrollTop = window.scrollY || docEl.scrollTop || 0;
+      const maxScroll = Math.max(1, docEl.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, scrollTop / maxScroll));
+      if (progressBar) {
+        progressBar.style.setProperty('--scroll-progress', ratio.toFixed(4));
+      }
+
+      // Determine active section (offset 160px below top)
+      const probeY = scrollTop + 160;
+      let activeHash = '';
+      for (const id of sectionIds) {
+        const sec = document.getElementById(id);
+        if (sec && sec.offsetTop <= probeY) {
+          activeHash = `#${id}`;
+        }
+      }
+      // If scrolled right to the bottom, highlight the final nav item (#contact)
+      if (window.innerHeight + scrollTop >= docEl.scrollHeight - 40 && sectionIds.length > 0) {
+        activeHash = `#${sectionIds[sectionIds.length - 1]}`;
+      }
+
+      navLinks.forEach((link) => {
+        const isMatch = activeHash !== '' && link.getAttribute('data-nav-link') === activeHash;
+        if (isMatch) {
+          link.setAttribute('data-active', 'true');
+        } else {
+          link.removeAttribute('data-active');
+        }
+      });
+    };
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateScrollTelemetry);
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener('resize', updateScrollTelemetry, { passive: true });
+    updateScrollTelemetry();
   })();
 </script>

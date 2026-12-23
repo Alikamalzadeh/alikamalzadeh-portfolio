@@ -1,0 +1,454 @@
+---
+import { profileContent, siteConfig, type Locale } from '@data/profile';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const content = profileContent[locale];
+const isFa = locale === 'fa';
+const targetLocale: Locale = isFa ? 'en' : 'fa';
+
+interface CmdItem {
+  id: string;
+  group: 'actions' | 'sections' | 'prefs';
+  label: string;
+  badge: string;
+  keywords: string;
+  kind: 'link' | 'download' | 'copy' | 'theme' | 'lang';
+  href?: string;
+  copyValue?: string;
+  copyToast?: string;
+  trackChannel?: string;
+}
+
+const ui = isFa
+  ? {
+      placeholder: 'جست‌وجوی سریع بخش‌ها، رزومه PDF، ایمیل، معماری‌ها...',
+      closeLabel: 'بستن پنجره فرمان',
+      emptyText: 'موردی با این عبارت پیدا نشد.',
+      groups: {
+        actions: 'رزومه رسمی و ارتباط فوری',
+        sections: 'پرش سریع به بخش‌های صفحه',
+        prefs: 'تنظیمات محیط و زبان',
+      },
+      footerNav: 'جابه‌جایی',
+      footerSelect: 'انتخاب',
+      footerClose: 'بستن',
+    }
+  : {
+      placeholder: 'Jump to section, download ATS PDF resume, copy email...',
+      closeLabel: 'Close command palette',
+      emptyText: 'No matching command found.',
+      groups: {
+        actions: 'Official Resume & Direct Connect',
+        sections: 'Jump to Section',
+        prefs: 'Theme & Language',
+      },
+      footerNav: 'Navigate',
+      footerSelect: 'Select',
+      footerClose: 'Close',
+    };
+
+const items: CmdItem[] = [
+  {
+    id: 'cv-fa',
+    group: 'actions',
+    label: isFa ? 'دانلود رزومه رسمی فارسی (PDF)' : 'Download Persian Official Resume (PDF)',
+    badge: 'PDF • 2P',
+    keywords: 'cv resume pdf persian farsi دانلود رزومه فارسی پی دی اف',
+    kind: 'download',
+    href: siteConfig.cvFiles.fa,
+    trackChannel: 'cv_download_fa',
+  },
+  {
+    id: 'cv-en',
+    group: 'actions',
+    label: isFa ? 'دانلود رزومه رسمی انگلیسی (ATS PDF)' : 'Download English ATS Resume (PDF)',
+    badge: 'ATS • 2P',
+    keywords: 'cv resume pdf english ats دانلود رزومه انگلیسی بین المللی',
+    kind: 'download',
+    href: siteConfig.cvFiles.en,
+    trackChannel: 'cv_download_en',
+  },
+  {
+    id: 'copy-email',
+    group: 'actions',
+    label: isFa ? `کپی ایمیل اصلی (${siteConfig.email})` : `Copy Primary Email (${siteConfig.email})`,
+    badge: 'COPY',
+    keywords: 'email mail copy gmail ایمیل پست الکترونیک کپی',
+    kind: 'copy',
+    copyValue: siteConfig.email,
+    copyToast: content.contact.emailCopiedToast,
+    trackChannel: 'email_primary_copy',
+  },
+  {
+    id: 'copy-phone',
+    group: 'actions',
+    label: isFa ? `کپی شماره تماس (\u2066${siteConfig.phoneDisplay}\u2069)` : `Copy Phone Number (${siteConfig.phoneDisplay})`,
+    badge: 'COPY',
+    keywords: 'phone call mobile copy شماره تماس تلفن همراه موبایل کپی',
+    kind: 'copy',
+    copyValue: siteConfig.phoneDisplay,
+    copyToast: content.contact.phoneCopiedToast,
+    trackChannel: 'phone_copy',
+  },
+  {
+    id: 'telegram',
+    group: 'actions',
+    label: isFa ? 'ارسال پیام در تلگرام (@Alikamalzadeh75)' : 'Message on Telegram (@Alikamalzadeh75)',
+    badge: 'EXT',
+    keywords: 'telegram message chat تلگرام پیام شبکه اجتماعی',
+    kind: 'link',
+    href: 'https://t.me/Alikamalzadeh75',
+    trackChannel: 'social_telegram',
+  },
+  {
+    id: 'linkedin',
+    group: 'actions',
+    label: isFa ? 'مشاهده پروفایل لینکدین (LinkedIn)' : 'Open LinkedIn Profile',
+    badge: 'EXT',
+    keywords: 'linkedin profile network لینکدین پروفایل',
+    kind: 'link',
+    href: 'https://www.linkedin.com/in/ali-kamalzadeh-14874b334/',
+    trackChannel: 'social_linkedin',
+  },
+  // Sections
+  {
+    id: 'sec-specs',
+    group: 'sections',
+    label: isFa ? 'حوزه‌های تخصصی و مهارت‌های فنی' : 'Core Infrastructure Capabilities & Stack',
+    badge: '#01',
+    keywords: 'capabilities skills bento zabbix elk vsphere terraform تخصص مهارت ابزار',
+    kind: 'link',
+    href: '#specializations',
+  },
+  {
+    id: 'sec-sla',
+    group: 'sections',
+    label: isFa ? 'محاسبه‌گر تعاملی سطح دسترس‌پذیری (SLA)' : 'Interactive SLA & Downtime Calculator',
+    badge: '#02',
+    keywords: 'sla uptime availability calculator محاسبه گر پایداری دسترس پذیری',
+    kind: 'link',
+    href: '#sla-calculator',
+  },
+  {
+    id: 'sec-cases',
+    group: 'sections',
+    label: isFa ? 'مطالعات موردی و معماری‌های عملیاتی (Kafka / vSphere / IaC)' : 'Production Architecture Case Studies',
+    badge: '#03',
+    keywords: 'case studies architectures kafka elk fortigate veeam terraform معماری پروژه مطالعه موردی',
+    kind: 'link',
+    href: '#case-studies',
+  },
+  {
+    id: 'sec-exp',
+    group: 'sections',
+    label: isFa ? 'سوابق شغلی و تجربیات حرفه‌ای (اسکای‌روم و ...)' : 'Professional Experience Timeline',
+    badge: '#04',
+    keywords: 'experience work skyroom career سوابق شغلی تجربه اسکای روم',
+    kind: 'link',
+    href: '#experience',
+  },
+  {
+    id: 'sec-certs',
+    group: 'sections',
+    label: isFa ? 'دوره‌های تخصصی و گواهینامه‌ها (VCP-DCV, CEH, Network+, DevOps)' : 'Completed Certifications & Credentials',
+    badge: '#05',
+    keywords: 'certifications courses vcp ceh network zabbix devops گواهینامه دوره مدرک',
+    kind: 'link',
+    href: '#certifications',
+  },
+  {
+    id: 'sec-notes',
+    group: 'sections',
+    label: isFa ? 'چک‌لیست‌های فنی و Runbookهای عملیاتی' : 'Technical Notes & Operational Runbooks',
+    badge: '#06',
+    keywords: 'runbooks notes checklists یادداشت فنی چک لیست ران بوک',
+    kind: 'link',
+    href: '#notes',
+  },
+  {
+    id: 'sec-contact',
+    group: 'sections',
+    label: isFa ? 'راه‌های ارتباط با من' : 'Get in Touch & Direct Channels',
+    badge: '#07',
+    keywords: 'contact connect whatsapp eitaa bale rubika ارتباط تماس واتساپ ایتا بله',
+    kind: 'link',
+    href: '#contact',
+  },
+  // Preferences
+  {
+    id: 'pref-theme',
+    group: 'prefs',
+    label: isFa ? 'تغییر حالت نمایش (تاریک / روشن)' : 'Toggle Dark / Light Theme',
+    badge: 'THEME',
+    keywords: 'theme dark light mode تم تاریک روشن شب روز',
+    kind: 'theme',
+  },
+  {
+    id: 'pref-lang',
+    group: 'prefs',
+    label: isFa ? 'تغییر زبان سایت به انگلیسی (English)' : 'Switch Language to Persian (فارسی)',
+    badge: isFa ? 'EN' : 'FA',
+    keywords: 'language english persian farsi زبان انگلیسی فارسی',
+    kind: 'lang',
+    href: `/${targetLocale}/`,
+  },
+];
+
+const groupOrder: ('actions' | 'sections' | 'prefs')[] = ['actions', 'sections', 'prefs'];
+---
+
+<div
+  id="noc-cmd-backdrop"
+  hidden
+  data-no-print
+  role="dialog"
+  aria-modal="true"
+  aria-label={isFa ? 'پنجره فرمان سریع' : 'Command Palette'}
+  class="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/70 px-3 pt-16 backdrop-blur-sm sm:px-4 sm:pt-24"
+>
+  <div
+    id="noc-cmd-dialog"
+    class="noc-glass-modal w-full max-w-xl overflow-hidden rounded-2xl border border-slate-700/85 bg-[#0a111d]/95 shadow-2xl shadow-black/80 backdrop-blur-xl"
+  >
+    <!-- Search Input Header -->
+    <div class="flex items-center gap-3 border-b border-slate-800/90 px-4 py-3">
+      <svg class="h-4 w-4 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+      </svg>
+      <input
+        id="noc-cmd-input"
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder={ui.placeholder}
+        class="min-w-0 flex-1 bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none"
+      />
+      <button
+        id="noc-cmd-close"
+        type="button"
+        aria-label={ui.closeLabel}
+        class="ltr-inline shrink-0 rounded-md border border-slate-700/80 bg-[#0d1524] px-2 py-1 font-mono text-[10px] font-semibold text-slate-400 transition-colors hover:border-slate-600 hover:text-white"
+      >
+        ESC
+      </button>
+    </div>
+
+    <!-- Command Groups List -->
+    <div id="noc-cmd-list" class="max-h-[62vh] overflow-y-auto p-2 sm:max-h-[370px]">
+      {groupOrder.map((grp) => (
+        <div data-cmd-group={grp} class="mb-2 last:mb-0">
+          <div class="px-2.5 py-1.5 text-[11px] font-semibold text-slate-400">
+            {ui.groups[grp]}
+          </div>
+          <div class="space-y-0.5">
+            {items
+              .filter((it) => it.group === grp)
+              .map((it) => (
+                <button
+                  type="button"
+                  data-cmd-item={it.id}
+                  data-cmd-kind={it.kind}
+                  data-cmd-href={it.href}
+                  data-cmd-copy={it.copyValue}
+                  data-cmd-toast={it.copyToast}
+                  data-cmd-keywords={`${it.label} ${it.keywords}`.toLowerCase()}
+                  data-track-channel={it.trackChannel}
+                  class="flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-start text-xs font-medium text-slate-200 transition-colors hover:bg-emerald-500/12 hover:text-white data-[selected=true]:bg-emerald-500/15 data-[selected=true]:text-emerald-300 sm:text-[13px]"
+                >
+                  <span class="min-w-0 flex-1 truncate">{it.label}</span>
+                  <span class="ltr-inline shrink-0 rounded border border-slate-700/80 bg-[#080d16] px-1.5 py-0.5 font-mono text-[10px] text-cyan-300">
+                    {it.badge}
+                  </span>
+                </button>
+              ))}
+          </div>
+        </div>
+      ))}
+
+      <div id="noc-cmd-empty" hidden class="px-4 py-8 text-center text-xs text-slate-400">
+        {ui.emptyText}
+      </div>
+    </div>
+
+    <!-- Keyboard Hints Footer -->
+    <div class="hidden items-center justify-between border-t border-slate-800/90 bg-[#070c15]/90 px-4 py-2 text-[11px] text-slate-400 sm:flex">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1">
+          <kbd class="ltr-inline rounded border border-slate-700 bg-[#0d1524] px-1.5 py-0.5 font-mono text-[10px] text-slate-300">↑↓</kbd>
+          <span>{ui.footerNav}</span>
+        </span>
+        <span class="inline-flex items-center gap-1">
+          <kbd class="ltr-inline rounded border border-slate-700 bg-[#0d1524] px-1.5 py-0.5 font-mono text-[10px] text-slate-300">↵</kbd>
+          <span>{ui.footerSelect}</span>
+        </span>
+      </div>
+      <span class="ltr-inline font-mono text-[10px] text-emerald-400/90">NOC COMMAND // 2027</span>
+    </div>
+  </div>
+</div>
+
+<script is:inline define:vars={{ targetLocale }}>
+  (() => {
+    const backdrop = document.getElementById('noc-cmd-backdrop');
+    const input = document.getElementById('noc-cmd-input');
+    const closeBtn = document.getElementById('noc-cmd-close');
+    const emptyEl = document.getElementById('noc-cmd-empty');
+    if (!backdrop || !input) return;
+
+    const allItems = Array.from(backdrop.querySelectorAll('[data-cmd-item]'));
+    const allGroups = Array.from(backdrop.querySelectorAll('[data-cmd-group]'));
+    let selectedIdx = 0;
+    let lastFocused = null;
+
+    const getVisibleItems = () => allItems.filter((el) => !el.hasAttribute('hidden'));
+
+    const syncSelection = (idx) => {
+      const visible = getVisibleItems();
+      if (visible.length === 0) {
+        selectedIdx = -1;
+        allItems.forEach((el) => el.setAttribute('data-selected', 'false'));
+        return;
+      }
+      selectedIdx = ((idx % visible.length) + visible.length) % visible.length;
+      allItems.forEach((el) => el.setAttribute('data-selected', 'false'));
+      const active = visible[selectedIdx];
+      if (active) {
+        active.setAttribute('data-selected', 'true');
+        active.scrollIntoView({ block: 'nearest' });
+      }
+    };
+
+    const filterCommands = (query) => {
+      const q = query.trim().toLowerCase();
+      allItems.forEach((btn) => {
+        const hay = btn.getAttribute('data-cmd-keywords') || '';
+        const match = q === '' || hay.includes(q);
+        btn.toggleAttribute('hidden', !match);
+      });
+
+      allGroups.forEach((grp) => {
+        const hasAny = Array.from(grp.querySelectorAll('[data-cmd-item]')).some(
+          (b) => !b.hasAttribute('hidden')
+        );
+        grp.toggleAttribute('hidden', !hasAny);
+      });
+
+      const visibleCount = getVisibleItems().length;
+      if (emptyEl) emptyEl.toggleAttribute('hidden', visibleCount > 0);
+      syncSelection(0);
+    };
+
+    const openPalette = () => {
+      lastFocused = document.activeElement;
+      backdrop.removeAttribute('hidden');
+      input.value = '';
+      filterCommands('');
+      requestAnimationFrame(() => input.focus());
+    };
+
+    const closePalette = () => {
+      if (backdrop.hasAttribute('hidden')) return;
+      backdrop.setAttribute('hidden', '');
+      if (lastFocused && typeof lastFocused.focus === 'function') {
+        lastFocused.focus();
+      }
+    };
+
+    window.openNocCommandPalette = openPalette;
+
+    const executeItem = (btn) => {
+      if (!btn) return;
+      const kind = btn.getAttribute('data-cmd-kind');
+      const href = btn.getAttribute('data-cmd-href') || '';
+      const copyVal = btn.getAttribute('data-cmd-copy') || '';
+      const toastMsg = btn.getAttribute('data-cmd-toast') || '';
+
+      closePalette();
+
+      if (kind === 'copy' && copyVal && window.copyNocText) {
+        window.copyNocText(copyVal, toastMsg);
+      } else if (kind === 'theme' && window.toggleNocTheme) {
+        window.toggleNocTheme();
+      } else if (kind === 'lang' && href) {
+        try {
+          localStorage.setItem('preferred-locale', targetLocale);
+        } catch (_) {}
+        window.location.href = `${href}${window.location.hash || ''}`;
+      } else if (kind === 'download' && href) {
+        const a = document.createElement('a');
+        a.href = href;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.download = href.split('/').pop() || 'Ali-Kamalzadeh-CV.pdf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      } else if (kind === 'link' && href) {
+        if (href.startsWith('#')) {
+          const target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+            history.replaceState(null, '', href);
+          }
+        } else {
+          window.open(href, '_blank', 'noopener,noreferrer');
+        }
+      }
+    };
+
+    document.querySelectorAll('[data-open-cmd]').forEach((trigger) => {
+      trigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        openPalette();
+      });
+    });
+
+    closeBtn?.addEventListener('click', closePalette);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closePalette();
+    });
+
+    input.addEventListener('input', () => filterCommands(input.value));
+
+    allItems.forEach((btn) => {
+      btn.addEventListener('click', () => executeItem(btn));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (backdrop.hasAttribute('hidden')) {
+          openPalette();
+        } else {
+          closePalette();
+        }
+        return;
+      }
+
+      if (backdrop.hasAttribute('hidden')) return;
+
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closePalette();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        syncSelection(selectedIdx + 1);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        syncSelection(selectedIdx - 1);
+      } else if (e.key === 'Enter') {
+        const visible = getVisibleItems();
+        if (visible[selectedIdx]) {
+          e.preventDefault();
+          // Trigger click so telemetry listener in BaseLayout also fires if data-track-channel exists
+          visible[selectedIdx].click();
+        }
+      }
+    });
+  })();
+</script>
